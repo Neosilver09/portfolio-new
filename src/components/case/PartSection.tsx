@@ -1,0 +1,40 @@
+import type { Dictionary, Locale, Part } from "@/content/types";
+import { Reveal, RevealItem } from "@/components/motion/Reveal";
+import { BlockRenderer } from "./BlockRenderer";
+
+export function PartSection({
+  part,
+  index,
+  numbers,
+  lang,
+  ui,
+}: {
+  part: Part;
+  index: number;
+  numbers: number[][];
+  lang: Locale;
+  ui: Dictionary["ui"];
+}) {
+  const num = String(index + 1).padStart(2, "0");
+  const id = `part-${num}`;
+  return (
+    <section aria-labelledby={`${id}-title`} id={id} className="py-12 sm:py-16">
+      <Reveal as="header" className="mx-auto mb-8 w-full max-w-[42rem]">
+        <RevealItem className="flex items-baseline gap-4 border-t border-line pt-6">
+          <span className="font-mono text-sm font-medium text-accent-ink tabular-nums" aria-hidden="true">
+            {num}
+          </span>
+          <h2 id={`${id}-title`} className="font-serif text-[1.875rem] leading-tight tracking-[-0.02em] text-ink sm:text-[2.25rem]">
+            <span className="sr-only">{num} </span>
+            {part.title}
+          </h2>
+        </RevealItem>
+      </Reveal>
+      <div className="space-y-10">
+        {part.blocks.map((block, b) => (
+          <BlockRenderer key={b} block={block} numbers={numbers[b]} lang={lang} ui={ui} />
+        ))}
+      </div>
+    </section>
+  );
+}
