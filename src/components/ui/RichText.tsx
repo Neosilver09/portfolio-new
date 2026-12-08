@@ -3,9 +3,9 @@ import { Fragment } from "react";
 /**
  * Lightweight highlight markup for content strings, rendered without
  * dangerouslySetInnerHTML (server-safe, no client JS):
- *   `**text**` -> <mark class="hl">, a marker stroke in the context hue
- *   `[[text]]` -> <span class="hl-ink">, coloured ink, no background
- * The colour follows the nearest `hue-*` class (lib/projectColors.ts), blue by default.
+ *   `**text**` -> <mark class="hl">, ink, medium weight, a very faint neutral marker
+ *   `[[text]]` -> <span class="hl-ink">, ink, medium weight
+ * At most one per paragraph, on its single most decisive fact.
  * Use `plainText()` wherever a string must stay plain (titles, meta, alt, aria).
  */
 

@@ -5,7 +5,7 @@ import { fr } from "@/content/fr";
 /** Bilingual 404 body (a not-found page cannot read the route params). */
 export function NotFoundBody() {
   return (
-    <div className="mx-auto flex min-h-[70vh] w-full max-w-[1120px] flex-col justify-center px-5 pt-28 sm:px-8">
+    <div className="mx-auto flex min-h-[70dvh] w-full max-w-[1120px] flex-col justify-center px-5 pt-28 sm:px-8">
       <p className="label-mono text-accent-ink">404</p>
       <div className="mt-6 grid gap-10 md:grid-cols-2">
         <div lang="en">

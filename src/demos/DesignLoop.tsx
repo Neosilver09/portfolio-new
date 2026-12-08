@@ -51,7 +51,7 @@ function Badge({ kind, label, title }: { kind: "pass" | "fail" | "nm"; label: st
         ? "bg-fail-soft text-fail-ink"
         : "bg-paper text-muted ring-1 ring-line";
   return (
-    <span title={title} className={`inline-flex min-w-[3.25rem] justify-center rounded-full px-2 py-0.5 font-mono text-[10.5px] font-medium tracking-[0.08em] ${cls}`}>
+    <span title={title} className={`inline-flex min-w-[3.25rem] justify-center rounded-full px-2 py-0.5 font-mono text-xs font-medium tracking-[0.08em] ${cls}`}>
       {label}
     </span>
   );
@@ -81,7 +81,7 @@ function Verification({ run, lang }: { run: RoadsterRun; lang: Locale }) {
   ];
   return (
     <div className="mt-3 overflow-hidden rounded-xl border border-line bg-surface">
-      <div className="hidden grid-cols-[1.6fr_1fr_0.9fr_1fr_auto] gap-2 border-b border-line px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-muted sm:grid">
+      <div className="hidden grid-cols-[1.6fr_1fr_0.9fr_1fr_auto] gap-2 border-b border-line px-3 py-1.5 font-mono text-xs uppercase tracking-[0.1em] text-muted sm:grid">
         <span>{t.cols.req}</span>
         <span>{t.cols.measured}</span>
         <span>{t.cols.limit}</span>
@@ -102,7 +102,7 @@ function Verification({ run, lang }: { run: RoadsterRun; lang: Locale }) {
           </span>
           <span className="hidden font-mono text-[12px] text-muted sm:block">{r.limit}</span>
           <span className={`hidden font-mono text-[12px] sm:block ${r.verdict === "fail" ? "text-fail-ink" : "text-muted"}`}>{r.margin}</span>
-          <span className="col-span-2 flex gap-3 font-mono text-[11.5px] text-muted sm:hidden">
+          <span className="col-span-2 flex gap-3 font-mono text-xs text-muted sm:hidden">
             <span>
               {t.cols.limit} {r.limit}
             </span>
@@ -116,8 +116,8 @@ function Verification({ run, lang }: { run: RoadsterRun; lang: Locale }) {
         </div>
       ))}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-paper/60 px-3 py-1.5">
-        <span className="font-mono text-[11px] text-ink">{t.met(run.met, REQUIREMENTS_TOTAL)}</span>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-muted">
+        <span className="font-mono text-xs text-ink">{t.met(run.met, REQUIREMENTS_TOTAL)}</span>
+        <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-muted">
           <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true">
             <path d="M2 6.5 4.8 9 10 3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -134,7 +134,7 @@ function ResultCard({ run, lang, title, sub }: { run: RoadsterRun; lang: Locale;
     <div className="rounded-2xl border border-line bg-surface/80 p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-mono text-[12px] uppercase tracking-[0.1em] text-ink">{title}</h3>
-        {sub && <span className="font-mono text-[10.5px] text-muted">{sub}</span>}
+        {sub && <span className="font-mono text-xs text-muted">{sub}</span>}
       </div>
       <p className="mt-1.5 text-sm leading-relaxed text-muted">{t.events[run.id]}</p>
       <Verification run={run} lang={lang} />
@@ -161,7 +161,7 @@ function ProposalOrb() {
     const t = window.setTimeout(() => setBusy(false), 1100);
     return () => window.clearTimeout(t);
   }, []);
-  return <AiOrb size={12} state={reduced ? "idle" : busy ? "thinking" : "done"} />;
+  return <AiOrb calm size={12} state={busy && !reduced ? "thinking" : "idle"} />;
 }
 
 export function DesignLoop({ lang }: { lang: Locale }) {
@@ -241,26 +241,26 @@ export function DesignLoop({ lang }: { lang: Locale }) {
       {/* window bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/70 px-4 py-2.5">
         <div className="flex items-center gap-2">
-          <AiOrb size={12} state={s.phase === "running" ? "thinking" : "idle"} />
-          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink">{t.app}</span>
-          <span className="hidden font-mono text-[11px] text-muted sm:inline">· {t.project}</span>
+          <AiOrb calm size={12} state={s.phase === "running" ? "thinking" : "idle"} />
+          <span className="font-mono text-xs uppercase tracking-[0.12em] text-ink">{t.app}</span>
+          <span className="hidden font-mono text-xs text-muted sm:inline">· {t.project}</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-0.5 font-mono text-[10.5px] text-accent-ink">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-paper px-2.5 py-0.5 font-mono text-xs text-ink ring-1 ring-line">
             <svg viewBox="0 0 10 10" className="h-2 w-2" aria-hidden="true">
               <circle cx="5" cy="5" r="4" fill="none" stroke="currentColor" strokeWidth="1.5" />
               <circle cx="5" cy="5" r="1.8" fill="currentColor" />
             </svg>
             {t.recorded}
           </span>
-          <span className="rounded-full bg-paper px-2.5 py-0.5 font-mono text-[10.5px] text-muted ring-1 ring-line">{t.req}</span>
+          <span className="rounded-full bg-paper px-2.5 py-0.5 font-mono text-xs text-muted ring-1 ring-line">{t.req}</span>
         </div>
       </div>
 
       <div className="grid gap-4 p-3 sm:p-4 lg:grid-cols-[1.2fr_1fr]">
         {/* chart */}
         <div className="order-1 rounded-2xl border border-line bg-surface/70 p-3 lg:order-2 lg:self-start">
-          <div className="mb-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">{t.chartTitle}</div>
+          <div className="mb-1 font-mono text-xs uppercase tracking-[0.12em] text-muted">{t.chartTitle}</div>
           <TireLoadPlot lang={lang} slots={slots} show compact baselineKN={baseline.tireLoadN! / 1000} />
         </div>
 
@@ -268,7 +268,7 @@ export function DesignLoop({ lang }: { lang: Locale }) {
         <div className="order-2 flex flex-col gap-3 lg:order-1">
           {earlier.length > 0 && (
             <div className="rounded-2xl border border-line bg-surface/50 px-4 py-2.5">
-              <div className="mb-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">{t.history}</div>
+              <div className="mb-1 font-mono text-xs uppercase tracking-[0.12em] text-muted">{t.history}</div>
               <ul className="space-y-1">
                 {earlier.map((r) => (
                   <li key={r.id} className="flex flex-wrap items-center justify-between gap-x-3 text-[13px]">
@@ -309,8 +309,8 @@ export function DesignLoop({ lang }: { lang: Locale }) {
             >
               <div className="flex items-center gap-2">
                 <ProposalOrb />
-                <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent-ink">{t.proposal}</h3>
-                <span className="font-mono text-[11px] text-muted">· P{s.step + 1}</span>
+                <h3 className="font-mono text-xs uppercase tracking-[0.12em] text-ink">{t.proposal}</h3>
+                <span className="font-mono text-xs text-muted">· P{s.step + 1}</span>
               </div>
               <ul className="mt-2.5 space-y-1">
                 {p.changes.map(([k, v]) => (
@@ -321,10 +321,10 @@ export function DesignLoop({ lang }: { lang: Locale }) {
                 ))}
               </ul>
               <p className="mt-2.5 text-[13px] leading-relaxed text-muted">
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink">{t.because}</span>{" "}
+                <span className="font-mono text-xs uppercase tracking-[0.1em] text-ink">{t.because}</span>{" "}
                 <StreamText text={p.because} delay={reduced ? 0 : 120} step={28} total={520} />
               </p>
-              <blockquote className="mt-2 border-l-2 border-violet/40 pl-3 text-sm leading-relaxed text-ink">
+              <blockquote className="mt-2 border-l-2 border-line-strong pl-3 text-sm leading-relaxed text-ink">
                 <span className="sr-only">{t.reason}: </span>
                 <StreamText text={`“${p.reason}”`} delay={reduced ? 0 : 560} step={34} total={480} />
               </blockquote>
@@ -340,7 +340,7 @@ export function DesignLoop({ lang }: { lang: Locale }) {
                       ref={actionRef}
                       type="button"
                       onClick={() => approve(false)}
-                      className="rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-accent-ink"
+                      className="min-h-11 md:min-h-9 rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-accent-ink"
                     >
                       {t.approve}
                     </button>
@@ -348,7 +348,7 @@ export function DesignLoop({ lang }: { lang: Locale }) {
                       <button
                         type="button"
                         onClick={() => approve(true)}
-                        className="rounded-full bg-surface px-4 py-1.5 text-sm font-medium text-ink ring-1 ring-ink/70 transition-colors hover:bg-paper"
+                        className="min-h-11 md:min-h-9 rounded-full bg-surface px-4 py-1.5 text-sm font-medium text-ink ring-1 ring-ink/70 transition-colors hover:bg-paper"
                       >
                         {t.edit}
                       </button>
@@ -356,7 +356,7 @@ export function DesignLoop({ lang }: { lang: Locale }) {
                     <button
                       type="button"
                       onClick={reject}
-                      className="rounded-full px-4 py-1.5 text-sm text-muted ring-1 ring-line-strong transition-colors hover:text-ink"
+                      className="min-h-11 md:min-h-9 rounded-full px-4 py-1.5 text-sm text-muted ring-1 ring-line-strong transition-colors hover:text-ink"
                     >
                       {t.reject}
                     </button>
@@ -401,7 +401,7 @@ export function DesignLoop({ lang }: { lang: Locale }) {
                 ref={actionRef}
                 type="button"
                 onClick={restart}
-                className="mt-3.5 rounded-full bg-surface px-4 py-1.5 text-sm font-medium text-ink ring-1 ring-line-strong transition-colors hover:bg-paper"
+                className="min-h-11 md:min-h-9 mt-3.5 rounded-full bg-surface px-4 py-1.5 text-sm font-medium text-ink ring-1 ring-line-strong transition-colors hover:bg-paper"
               >
                 ↺ {t.restart}
               </button>

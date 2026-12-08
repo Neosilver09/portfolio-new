@@ -10,12 +10,7 @@ export function Contact({ dict }: { dict: Dictionary }) {
   const c = dict.contact;
   return (
     <section id="contact" aria-labelledby="contact-title" className="mx-auto w-full max-w-[1120px] px-5 py-20 sm:px-8 sm:py-28">
-      <Reveal className="glass glass-rim relative overflow-hidden rounded-[2rem] px-6 py-14 sm:px-14 sm:py-20" amount={0.25}>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full opacity-60"
-          style={{ background: "radial-gradient(closest-side, rgb(124 92 255 / 0.18), transparent)" }}
-        />
+      <Reveal className="card relative rounded-[2rem] px-6 py-14 sm:px-14 sm:py-20" amount={0.25}>
         <RevealItem>
           <Eyebrow>{c.eyebrow}</Eyebrow>
         </RevealItem>
@@ -31,7 +26,7 @@ export function Contact({ dict }: { dict: Dictionary }) {
         <RevealItem className="mt-6 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
           <a
             href={`mailto:${c.email}`}
-            className="font-mono text-[0.9375rem] break-all text-accent-ink underline decoration-accent/30 underline-offset-4 hover:decoration-accent sm:text-lg"
+            className="inline-block py-2 font-mono text-[0.9375rem] break-all text-accent-ink underline decoration-accent/30 underline-offset-4 hover:decoration-accent sm:text-lg"
           >
             {c.email}
           </a>

@@ -12,7 +12,6 @@ import { MediaView } from "@/components/media/MediaView";
 import { Reveal, RevealItem } from "@/components/motion/Reveal";
 import { MetricCard } from "@/components/ui/MetricCard";
 import { numberFigures } from "@/lib/figures";
-import { projectHueClass } from "@/lib/projectColors";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -68,7 +67,7 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
   const next = dict.projects[(i + 1) % dict.projects.length];
 
   return (
-    <article className={`${projectHueClass(project.slug)} mx-auto w-full max-w-[1120px] px-5 sm:px-8`}>
+    <article className="mx-auto w-full max-w-[1120px] px-5 sm:px-8">
       <CaseHeader project={project} lang={lang} ui={ui} />
       <Abstract project={project} ui={ui} />
 

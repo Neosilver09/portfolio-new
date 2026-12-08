@@ -21,7 +21,9 @@ export function MediaView({ id, lang, ui, sizes, className = "", eager = false, 
     return (
       <AutoVideo
         src={m.src}
+        srcSmall={m.srcSmall}
         poster={m.poster}
+        sizes={sizes}
         width={m.width}
         height={m.height}
         label={m.alt[lang]}

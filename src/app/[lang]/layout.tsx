@@ -17,6 +17,8 @@ export function generateStaticParams() {
 export const viewport: Viewport = {
   themeColor: "#f7f6f2",
   colorScheme: "light",
+  // Edge to edge on notched phones; the nav, footer and body pad by the safe areas.
+  viewportFit: "cover",
 };
 
 const HOME_IMAGE = { url: "/media/engineering-studio/hero-poster.jpg", width: 1600, height: 634 };

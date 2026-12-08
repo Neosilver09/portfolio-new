@@ -25,6 +25,7 @@ interface GalleryProps {
 export function Gallery({ items, lang, figureLabel, closeLabel, previousLabel, nextLabel }: GalleryProps) {
   const reduced = useReduced();
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const swipeX = useRef<number | null>(null);
   const [index, setIndex] = useState<number | null>(null);
 
   const open = (i: number) => {
@@ -96,7 +97,7 @@ export function Gallery({ items, lang, figureLabel, closeLabel, previousLabel, n
                   )}
                 </span>
                 <span className="mt-2 block text-sm leading-snug text-muted">
-                  <span className="font-mono text-xs font-medium text-hue-ink">
+                  <span className="font-mono text-xs font-medium text-ink">
                     {figureLabel} {item.n}
                   </span>{" "}
                   <span className="line-clamp-2">{item.caption}</span>
@@ -110,18 +111,34 @@ export function Gallery({ items, lang, figureLabel, closeLabel, previousLabel, n
       <dialog
         ref={dialogRef}
         aria-label={current ? `${figureLabel} ${current.n}` : undefined}
-        className="m-auto max-h-[92vh] w-[min(1100px,94vw)] overflow-visible bg-transparent p-0 backdrop:bg-ink/55 backdrop:backdrop-blur-sm"
+        className="m-auto max-h-[92dvh] w-[min(1100px,94vw)] overflow-visible bg-transparent p-0 backdrop:bg-ink/55 backdrop:backdrop-blur-sm"
         onClick={(e) => {
           if (e.target === e.currentTarget) close();
         }}
       >
         {current && cm && (
           <figure className="glass overflow-hidden rounded-card p-2 sm:p-3">
-            <div className="overflow-hidden rounded-xl bg-ink/5">
+            <div
+              className="touch-pan-y overflow-hidden rounded-xl bg-ink/5"
+              // Swipe left / right on touch screens to change figure.
+              onPointerDown={(e) => {
+                if (e.pointerType !== "mouse") swipeX.current = e.clientX;
+              }}
+              onPointerUp={(e) => {
+                const x0 = swipeX.current;
+                swipeX.current = null;
+                if (x0 === null) return;
+                const dx = e.clientX - x0;
+                if (Math.abs(dx) > 48) step(dx < 0 ? 1 : -1);
+              }}
+              onPointerCancel={() => {
+                swipeX.current = null;
+              }}
+            >
               {cm.kind === "video" ? (
                 <video
                   key={current.id}
-                  className="mx-auto block max-h-[70vh] w-auto max-w-full"
+                  className="mx-auto block max-h-[70dvh] w-auto max-w-full"
                   width={cm.width}
                   height={cm.height}
                   poster={cm.poster}
@@ -143,13 +160,13 @@ export function Gallery({ items, lang, figureLabel, closeLabel, previousLabel, n
                   height={cm.height}
                   sizes="94vw"
                   quality={85}
-                  className="mx-auto block h-auto max-h-[70vh] w-auto max-w-full object-contain"
+                  className="mx-auto block h-auto max-h-[70dvh] w-auto max-w-full object-contain"
                 />
               )}
             </div>
             <figcaption className="flex flex-wrap items-start justify-between gap-3 px-2 pt-3 pb-1">
               <p className="max-w-[68ch] text-sm leading-relaxed text-muted">
-                <span className="font-mono text-xs font-medium text-hue-ink">
+                <span className="font-mono text-xs font-medium text-ink">
                   {figureLabel} {current.n} —
                 </span>{" "}
                 {current.caption}
@@ -159,7 +176,7 @@ export function Gallery({ items, lang, figureLabel, closeLabel, previousLabel, n
                   type="button"
                   onClick={() => step(-1)}
                   aria-label={`${previousLabel}, ${figureLabel} ${items[(index! - 1 + items.length) % items.length].n}`}
-                  className="inline-flex size-9 items-center justify-center rounded-full text-ink hover:bg-ink/5"
+                  className="inline-flex size-11 items-center justify-center rounded-full border border-line text-ink hover:bg-ink/5 md:size-9"
                 >
                   <span aria-hidden="true">←</span>
                 </button>
@@ -170,7 +187,7 @@ export function Gallery({ items, lang, figureLabel, closeLabel, previousLabel, n
                   type="button"
                   onClick={() => step(1)}
                   aria-label={`${nextLabel}, ${figureLabel} ${items[(index! + 1) % items.length].n}`}
-                  className="inline-flex size-9 items-center justify-center rounded-full text-ink hover:bg-ink/5"
+                  className="inline-flex size-11 items-center justify-center rounded-full border border-line text-ink hover:bg-ink/5 md:size-9"
                 >
                   <span aria-hidden="true">→</span>
                 </button>
@@ -178,7 +195,7 @@ export function Gallery({ items, lang, figureLabel, closeLabel, previousLabel, n
                   type="button"
                   onClick={close}
                   autoFocus
-                  className="ml-1 rounded-pill border border-line-strong px-3 py-1.5 text-sm font-medium text-ink hover:bg-ink/5"
+                  className="ml-1 min-h-11 rounded-pill border border-line-strong px-4 py-1.5 text-sm md:min-h-9 font-medium text-ink hover:bg-ink/5"
                 >
                   {closeLabel}
                 </button>

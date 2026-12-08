@@ -50,6 +50,8 @@ export interface MediaAsset {
   src: string;
   /** Video only: poster image path (`.jpg`). */
   poster?: string;
+  /** Video only: a lighter encode for phones (`(max-width: 767px)`). */
+  srcSmall?: string;
   width: number;
   height: number;
   /** Size on disk, in bytes (informative). */

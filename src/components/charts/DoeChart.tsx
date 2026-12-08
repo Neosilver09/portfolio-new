@@ -17,7 +17,7 @@ function Card({ title, children, factor }: { title: string; children: React.Reac
   return (
     <div className="flex flex-col rounded-2xl border border-line bg-surface p-4">
       <div className="mb-3 flex items-baseline justify-between gap-2">
-        <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">{title}</span>
+        <span className="font-mono text-xs uppercase tracking-[0.12em] text-muted">{title}</span>
         <span className="font-mono text-sm font-medium text-ink">{factor}</span>
       </div>
       {children}
@@ -45,7 +45,7 @@ export function DoeChart({ lang }: { lang: Locale }) {
       <div className="grid gap-3 md:grid-cols-[1.5fr_1fr_1fr]">
         <motion.div {...appear(0)}>
           <Card title={t.teams} factor={`${DOE.teamConfigs}`}>
-            <table className="w-full table-fixed border-collapse text-[11px]">
+            <table className="w-full table-fixed border-collapse text-xs">
               <thead>
                 <tr>
                   <th className="w-[22%] pb-1.5 text-left font-normal text-muted" scope="col">
@@ -136,7 +136,18 @@ export function DoeChart({ lang }: { lang: Locale }) {
 
       {/* one square per run */}
       <div className="mt-4">
-        <svg viewBox={`0 -20 ${SW} ${SH + 22}`} width="100%" className="block h-auto" aria-hidden="true">
+        {/* Labels in HTML, so they stay readable when the grid shrinks on phones. */}
+        <div
+          className="mb-1.5 grid text-xs leading-snug text-muted"
+          style={{ gridTemplateColumns: `${DOE.teamConfigs * CELL}fr ${GAP_X}fr ${DOE.teamConfigs * CELL}fr` }}
+        >
+          {[0, 1].map((k) => (
+            <span key={k} style={{ gridColumn: k === 0 ? 1 : 3 }}>
+              {t.tacticNames[k]} · {DOE.teamConfigs} × {DOE.windConfigs}
+            </span>
+          ))}
+        </div>
+        <svg viewBox={`0 0 ${SW} ${SH}`} width="100%" className="block h-auto" aria-hidden="true">
           <defs>
             <pattern id={`doe-cell-${uid}`} width={CELL} height={CELL} patternUnits="userSpaceOnUse">
               <rect x={0.6} y={0.6} width={CELL - 1.2} height={CELL - 1.2} rx={1} fill="var(--color-accent)" opacity={0.75} />
@@ -147,8 +158,8 @@ export function DoeChart({ lang }: { lang: Locale }) {
             <clipPath id={`doe-reveal-${uid}`}>
               <motion.rect
                 x={0}
-                y={-20}
-                height={SH + 22}
+                y={0}
+                height={SH}
                 initial={{ width: 0 }}
                 animate={{ width: show ? SW : 0 }}
                 transition={{ duration: d * 1.4, delay: d * 0.7, ease: "linear" }}
@@ -159,9 +170,6 @@ export function DoeChart({ lang }: { lang: Locale }) {
             const x0 = k * (DOE.teamConfigs * CELL + GAP_X);
             return (
               <g key={k}>
-                <text x={x0} y={-7} className="fill-muted" fontSize={10.5}>
-                  {t.tacticNames[k]} · {DOE.teamConfigs} × {DOE.windConfigs}
-                </text>
                 <rect x={x0} y={0} width={DOE.teamConfigs * CELL} height={SH} fill="var(--color-line)" opacity={0.5} rx={2} />
                 <rect
                   x={x0}
@@ -175,7 +183,7 @@ export function DoeChart({ lang }: { lang: Locale }) {
             );
           })}
         </svg>
-        <p className="mt-2 font-mono text-[11px] text-muted">{t.legend(DOE.teamConfigs, DOE.windConfigs)}</p>
+        <p className="mt-2 font-mono text-xs text-muted">{t.legend(DOE.teamConfigs, DOE.windConfigs)}</p>
       </div>
     </div>
   );

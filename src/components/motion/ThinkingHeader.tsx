@@ -6,8 +6,8 @@ import { observeOnce, prefersReducedMotion } from "./observe";
 import { ShimmerText } from "./ShimmerText";
 
 /**
- * A heading row with the orb: when it enters view, the orb turns and a short
- * status ("Summarizing…") shimmers for `ms`, then the orb settles and the
+ * A heading row with the orb: when it enters view, the orb speeds up and a short
+ * status ("Summarizing…") shimmers for `ms`, then the orb calms down and the
  * status fades away. The status is decorative (aria-hidden) and absent from
  * the server HTML, so without JavaScript only the heading shows.
  */
@@ -42,7 +42,7 @@ export function ThinkingHeader({
 
   return (
     <div ref={ref} className={`flex items-center gap-2.5 ${className}`}>
-      <AiOrb tone="hue" size={16} state={phase === "working" ? "thinking" : phase === "done" ? "done" : "idle"} />
+      <AiOrb calm size={16} state={phase === "working" ? "thinking" : "idle"} />
       {children}
       <span
         aria-hidden="true"

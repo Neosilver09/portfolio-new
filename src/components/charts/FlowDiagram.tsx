@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
 import type { DiagramId, Locale } from "@/content/types";
 import { DIAGRAMS, type Box, type DiagramSpec, type Layout, type NodeKind } from "./diagrams";
@@ -45,7 +45,7 @@ function tokenPath(spec: DiagramSpec, lay: Layout): string {
 
 const STYLE: Record<NodeKind, { fill: string; stroke: string; width: number; tag: string }> = {
   data: { fill: "var(--color-surface)", stroke: "var(--color-line-strong)", width: 1, tag: "var(--color-muted)" },
-  ai: { fill: "var(--color-surface)", stroke: "AI", width: 1.5, tag: "var(--color-violet)" },
+  ai: { fill: "var(--color-surface)", stroke: "var(--color-muted)", width: 1.4, tag: "var(--color-muted)" },
   human: { fill: "var(--color-surface)", stroke: "var(--color-ink)", width: 1.6, tag: "var(--color-ink)" },
   code: { fill: "var(--color-surface)", stroke: "var(--color-line-strong)", width: 1, tag: "var(--color-muted)" },
   pass: { fill: "var(--color-pass-soft)", stroke: "var(--color-pass)", width: 1.2, tag: "var(--color-pass-ink)" },
@@ -78,8 +78,6 @@ function DiagramSvg({
   const visible = useInView(svgRef, { amount: 0.05 });
   const reduced = useReduced();
   const [ready, setReady] = useState(false);
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const gradId = `ai-${uid}`;
   const show = seen || reduced;
   const n = spec.nodes.length;
   const order = new Map(spec.nodes.map((nd, i) => [nd.id, i]));
@@ -109,17 +107,6 @@ function DiagramSvg({
       aria-label={spec.aria[lang]}
       className="block h-auto overflow-visible"
     >
-      <defs>
-        <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="var(--color-accent)" />
-          <stop offset="55%" stopColor="var(--color-violet)" />
-          <stop offset="100%" stopColor="var(--color-teal)" />
-        </linearGradient>
-        <filter id={`glow-${uid}`} x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="8" />
-        </filter>
-      </defs>
-
       {/* edges */}
       {spec.edges.map(([a, b]) => {
         const e = edge(lay.boxes[a], lay.boxes[b]);
@@ -187,7 +174,6 @@ function DiagramSvg({
       {spec.nodes.map((nd, i) => {
         const b = lay.boxes[nd.id];
         const st = STYLE[nd.kind];
-        const stroke = st.stroke === "AI" ? `url(#${gradId})` : st.stroke;
         const lines = nd.label[lang];
         const hasTag = !!nd.tag;
         const tagH = hasTag ? 16 : 0;
@@ -203,19 +189,7 @@ function DiagramSvg({
             animate={{ opacity: show ? 1 : 0.18 }}
             transition={{ duration: reduced ? 0 : 0.5, delay: reduced ? 0 : i * STEP, ease: EASE_OUT }}
           >
-            {nd.kind === "ai" && (
-              <rect
-                x={b.x + 6}
-                y={b.y + 8}
-                width={b.w - 12}
-                height={b.h - 8}
-                rx={16}
-                fill={`url(#${gradId})`}
-                opacity={0.22}
-                filter={`url(#glow-${uid})`}
-              />
-            )}
-            <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={14} fill={st.fill} stroke={stroke} strokeWidth={st.width} />
+            <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={14} fill={st.fill} stroke={st.stroke} strokeWidth={st.width} />
             {nd.kind === "human" && <PersonIcon x={b.x + 10} y={b.y + 9} />}
             {hasTag && (
               <text
@@ -225,7 +199,7 @@ function DiagramSvg({
                 className="font-mono"
                 fontSize={9.5}
                 letterSpacing="0.12em"
-                fill={nd.kind === "ai" ? `url(#${gradId})` : st.tag}
+                fill={st.tag}
                 fontWeight={nd.kind === "ai" || nd.kind === "focus" ? 600 : 500}
               >
                 {nd.tag![lang].toUpperCase()}

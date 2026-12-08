@@ -20,11 +20,11 @@ export function FigureFrame({
 }) {
   return (
     <Reveal as="figure" self amount={0.1} className={className} id={`fig-${n}`}>
-      <div className={glass ? "glass glass-rim rounded-[1.25rem] p-1.5 sm:p-2" : "rounded-[1.25rem] border border-line bg-surface/90 p-4 sm:p-6"}>
+      <div className={glass ? "glass glass-rim rounded-[1.25rem] p-1.5 sm:p-2" : "card rounded-[1.25rem] p-3 sm:p-6"}>
         <div className={glass ? "overflow-hidden rounded-[0.85rem] bg-surface" : ""}>{children}</div>
       </div>
       <figcaption className="mt-3 max-w-[68ch] px-1 text-sm leading-relaxed text-muted">
-        <span className="font-mono text-xs font-medium tracking-wide text-hue-ink">
+        <span className="font-mono text-xs font-medium tracking-wide text-ink">
           {figureLabel} {n}
         </span>
         <span aria-hidden="true"> — </span>

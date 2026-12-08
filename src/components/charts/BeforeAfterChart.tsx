@@ -26,7 +26,7 @@ export function BeforeAfterChart({ lang }: { lang: Locale }) {
           {/* before */}
           <div>
             <div className="mb-1.5 flex items-baseline justify-between gap-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">{t.before}</span>
+              <span className="font-mono text-xs uppercase tracking-[0.12em] text-muted">{t.before}</span>
               <span className="font-mono text-xs text-ink">
                 <CountUp value={AF.personDaysPerMonth} lang={lang} start={show} /> {t.personDays}
                 <span className="text-muted"> ≈ {beforeH} h</span>
@@ -44,7 +44,7 @@ export function BeforeAfterChart({ lang }: { lang: Locale }) {
           {/* after */}
           <div>
             <div className="mb-1.5 flex items-baseline justify-between gap-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent-ink">{t.after}</span>
+              <span className="font-mono text-xs uppercase tracking-[0.12em] text-accent-ink">{t.after}</span>
               <span className="font-mono text-xs text-ink">{t.underThree}</span>
             </div>
             <div className="relative h-7 w-full rounded-md bg-paper ring-1 ring-line">
@@ -55,7 +55,7 @@ export function BeforeAfterChart({ lang }: { lang: Locale }) {
                 animate={{ opacity: show ? 1 : 0 }}
                 transition={{ duration: d * 0.4, delay: d * 0.8 }}
               />
-              <span className="absolute inset-y-0 left-3 flex items-center font-mono text-[11px] text-muted">
+              <span className="absolute inset-y-0 left-3 flex items-center font-mono text-xs text-muted">
                 {t.pipeline}
               </span>
             </div>
@@ -72,7 +72,7 @@ export function BeforeAfterChart({ lang }: { lang: Locale }) {
       </div>
 
       <div className="mt-5 flex flex-col gap-3 border-t border-line pt-4 @md:flex-row @md:items-center @md:justify-between">
-        <p className="font-mono text-[11px] leading-relaxed text-muted">{t.note(AF.personDaysPerMonth, AF.hoursPerDay, beforeH)}</p>
+        <p className="font-mono text-xs leading-relaxed text-muted">{t.note(AF.personDaysPerMonth, AF.hoursPerDay, beforeH)}</p>
         <motion.span
           className="inline-flex w-fit items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-sm text-accent-ink"
           initial={{ opacity: 0, y: 4 }}

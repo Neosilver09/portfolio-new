@@ -4,6 +4,7 @@ export const media: Record<MediaId, MediaAsset> = {
   "es-hero": {
     kind: "video",
     src: "/media/engineering-studio/hero.mp4",
+    srcSmall: "/media/engineering-studio/hero-sm.mp4", // 800 px wide, 378,753 bytes
     poster: "/media/engineering-studio/hero-poster.jpg",
     width: 1600,
     height: 634,

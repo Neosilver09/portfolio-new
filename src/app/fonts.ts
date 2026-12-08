@@ -3,7 +3,7 @@ import { Geist_Mono, Inter, Newsreader } from "next/font/google";
 export const newsreader = Newsreader({
   subsets: ["latin"],
   variable: "--font-newsreader",
-  style: ["normal", "italic"],
+  style: ["normal"], // no italic is used on the site
   display: "swap",
 });
 
@@ -26,10 +26,10 @@ export const fontVariables = `${newsreader.variable} ${inter.variable} ${geistMo
  * text is visible, streams are complete, skeletons resolved, runs finished.
  */
 export const noJsCss = [
-  "[data-reveal],.hero-in,.hero-type{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}",
-  ".hero-caret,.hero-think{animation:none!important;opacity:0!important}",
+  "[data-reveal],.hero-in,.morph-w{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}",
+  ".hero-think{animation:none!important;opacity:0!important}.ai-glow,.ai-bloom{display:none!important}",
   "[data-stream] .sw{opacity:1!important;filter:none!important}",
-  "[data-stream] .hl{background-size:100% 100%!important}",
+  "[data-stream] .hl{background-size:100% 0.38em!important}",
   "[data-skel] .skel-val{opacity:1!important}[data-skel] .skel-bar{display:none!important}",
   ".status-run .sp-label{opacity:0!important}.status-run .sp-result{opacity:1!important;transform:none!important}",
   ".status-run .sp-check,[data-plan] .plan-check{stroke-dashoffset:0!important}",

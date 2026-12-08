@@ -28,7 +28,7 @@ export function About({ dict }: { dict: Dictionary }) {
                     <span className="font-mono text-xs tracking-wide text-muted">{l.level}</span>
                   ) : (
                     <span
-                      className={`${/native|maternelle/i.test(l.level) ? "hue-violet" : "hue-teal"} inline-flex items-center rounded-pill bg-hue-soft px-2 py-0.5 font-mono text-xs tracking-wide text-hue-ink`}
+                      className="inline-flex items-center rounded-pill border border-line bg-surface/80 px-2 py-0.5 font-mono text-xs tracking-wide text-ink"
                     >
                       {l.level}
                     </span>

@@ -25,3 +25,19 @@ export function useReduced(): boolean {
 }
 
 export const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+const PHONE = "(max-width: 639px)";
+const subscribePhone = (cb: () => void) => {
+  const mq = window.matchMedia(PHONE);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+
+/** Phone-width viewport (false on the server and at hydration). */
+export function usePhone(): boolean {
+  return useSyncExternalStore(
+    subscribePhone,
+    () => window.matchMedia(PHONE).matches,
+    () => false,
+  );
+}

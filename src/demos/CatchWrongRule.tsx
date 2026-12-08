@@ -38,7 +38,7 @@ function Segmented<T extends string | number>({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">{label}</span>
+      <span className="font-mono text-xs uppercase tracking-[0.12em] text-muted">{label}</span>
       <div role="group" aria-label={label} className="inline-flex w-fit rounded-full bg-paper p-0.5 ring-1 ring-line">
         {options.map((o) => (
           <button
@@ -46,7 +46,7 @@ function Segmented<T extends string | number>({
             type="button"
             aria-pressed={o.value === value}
             onClick={() => onChange(o.value)}
-            className={`rounded-full px-3 py-1 text-[13px] transition-colors ${
+            className={`min-h-10 rounded-full px-3.5 py-1 text-[13px] transition-colors md:min-h-8 ${
               o.value === value ? "bg-surface text-ink shadow-sm ring-1 ring-line-strong" : "text-muted hover:text-ink"
             }`}
           >
@@ -78,7 +78,7 @@ function DaaArithmetic({ sz, vz, lang }: { sz: number; vz: number; lang: Locale 
   const l = -sz * vz;
   const r = TCOA * vz * vz;
   return (
-    <div className="mt-2 space-y-1 font-mono text-[11.5px] leading-relaxed">
+    <div className="mt-2 space-y-1 font-mono text-xs leading-relaxed">
       <div className="text-ink">
         <span className="text-muted">{t.origSays}{t.colon}</span>−sz ÷ vz = <span className="text-fail-ink">{exact(q)}</span>{" "}
         {q <= TCOA ? "≤" : ">"} {TCOA} → {decisionWord(CASES.daidalus.original({ sz, vz }), lang)}
@@ -186,7 +186,7 @@ export function CatchWrongRule({ lang }: { lang: Locale }) {
               setCaseId(id);
               reset();
             }}
-            className={`rounded-full px-3.5 py-1.5 text-[13px] transition-colors ${
+            className={`min-h-11 md:min-h-9 rounded-full px-3.5 py-1.5 text-[13px] transition-colors ${
               id === caseId ? "bg-ink text-white" : "bg-surface text-muted ring-1 ring-line hover:text-ink"
             }`}
           >
@@ -199,10 +199,10 @@ export function CatchWrongRule({ lang }: { lang: Locale }) {
         {/* code vs card */}
         <div className="grid gap-3 md:grid-cols-2">
           <div className="min-w-0 rounded-2xl border border-line bg-surface p-4">
-            <div className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">{t.original}</div>
-            <pre className="overflow-x-auto font-mono text-[11.5px] leading-[1.7] text-ink">
+            <div className="mb-2 font-mono text-xs uppercase tracking-[0.12em] text-muted">{t.original}</div>
+            <pre className="overflow-x-auto font-mono text-xs leading-[1.7] text-ink">
               {c.code.map((ln, k) => (
-                <div key={k} className={k === c.hl ? "-mx-1.5 rounded bg-accent-soft px-1.5" : ""}>
+                <div key={k} className={k === c.hl ? "-mx-1.5 rounded bg-ink/[0.06] px-1.5" : ""}>
                   {ln || " "}
                 </div>
               ))}
@@ -210,21 +210,21 @@ export function CatchWrongRule({ lang }: { lang: Locale }) {
           </div>
           <div className="min-w-0 rounded-2xl border border-line bg-surface p-4">
             <div className="mb-2 flex items-center justify-between gap-2">
-              <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-accent-ink">{t.card}</span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted">
-                <AiOrb size={10} />
+              <span className="font-mono text-xs uppercase tracking-[0.12em] text-muted">{t.card}</span>
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted">
+                <AiOrb calm size={12} />
                 {t.cardChip}
               </span>
             </div>
             <p className="text-sm leading-relaxed text-ink">{c.statement}</p>
-            <div className="mt-3 font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted">{t.condition}</div>
-            <code className="mt-1 block overflow-x-auto rounded-lg bg-surface/80 px-2.5 py-1.5 font-mono text-[11.5px] text-ink ring-1 ring-line">
+            <div className="mt-3 font-mono text-xs uppercase tracking-[0.1em] text-muted">{t.condition}</div>
+            <code className="mt-1 block overflow-x-auto rounded-lg bg-surface/80 px-2.5 py-1.5 font-mono text-xs text-ink ring-1 ring-line">
               {c.cond}
             </code>
             {caseId === "daidalus" && (
               <div className="mt-3 border-t border-line pt-2.5">
                 <p className="text-[12px] leading-snug text-muted">{t.witness}</p>
-                <div className="mt-1 font-mono text-[11.5px] text-ink">{t.fmtDaa(exact(w.sz), exact(w.vz))}</div>
+                <div className="mt-1 font-mono text-xs text-ink">{t.fmtDaa(exact(w.sz), exact(w.vz))}</div>
                 <DaaArithmetic sz={w.sz} vz={w.vz} lang={lang} />
               </div>
             )}
@@ -257,7 +257,7 @@ export function CatchWrongRule({ lang }: { lang: Locale }) {
           <button
             type="button"
             onClick={run}
-            className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-accent-ink"
+            className="min-h-11 md:min-h-9 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-accent-ink"
           >
             <svg viewBox="0 0 10 10" className="h-2.5 w-2.5" aria-hidden="true">
               <path d="M2 1.2v7.6L8.6 5Z" fill="currentColor" />
@@ -295,11 +295,11 @@ export function CatchWrongRule({ lang }: { lang: Locale }) {
                 );
               })}
             </svg>
-            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11.5px]">
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs">
               {result ? (
                 <>
                   <span className="inline-flex items-center gap-1.5">
-                    <AiOrb size={10} state={done ? "done" : "thinking"} />
+                    <AiOrb calm size={12} state={done ? "idle" : "thinking"} />
                     <ShimmerText active={!done} restClassName="text-ink">
                       {fmt(shown, 0, lang)} {t.tested}
                     </ShimmerText>
@@ -328,7 +328,7 @@ export function CatchWrongRule({ lang }: { lang: Locale }) {
                   transition={{ duration: reduced ? 0 : 0.3, ease: EASE_OUT }}
                   className="rounded-2xl border border-fail/40 bg-fail-soft/60 p-4"
                 >
-                  <div className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-fail-ink">{t.first(result.first + 1)}</div>
+                  <div className="font-mono text-xs uppercase tracking-[0.12em] text-fail-ink">{t.first(result.first + 1)}</div>
                   <p className="mt-1.5 break-words font-mono text-[12px] leading-relaxed text-ink">{formatInput(caseId, cex, lang)}</p>
                   <p className="mt-1.5 text-sm text-ink">
                     → {t.origSays}{t.colon}<strong className="font-medium">{decisionWord(CASES[caseId].original(cex), lang)}</strong> · {t.cardSays}{t.colon}

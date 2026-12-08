@@ -35,7 +35,7 @@ export function Abstract({ project, ui }: { project: Project; ui: Dictionary["ui
         className="mt-10 overflow-hidden rounded-card border border-line bg-surface/90 shadow-[0_1px_2px_rgb(16_24_40/0.04),0_16px_40px_-28px_rgb(16_24_40/0.35)]"
       >
         <div className="flex items-center gap-2.5 border-b border-line px-5 py-3">
-          <AiOrb tone="hue" size={14} />
+          <AiOrb calm size={14} />
           <p className="label-mono text-ink">{ui.overview}</p>
         </div>
         <dl className="divide-y divide-line">
@@ -45,7 +45,7 @@ export function Abstract({ project, ui }: { project: Project; ui: Dictionary["ui
               className="plan-item px-5 py-4 sm:grid sm:grid-cols-[10rem_1fr] sm:gap-4"
               style={{ "--i": i } as CSSProperties}
             >
-              <dt className="label-mono flex items-center gap-2.5 self-start pt-[0.2rem] text-hue-ink">
+              <dt className="label-mono flex items-center gap-2.5 self-start pt-[0.2rem] text-ink">
                 <span aria-hidden="true" className="plan-box">
                   <svg viewBox="0 0 12 12" className="plan-check">
                     <path d="M2.4 6.3 5 8.8 9.7 3.4" pathLength={1} />
@@ -62,7 +62,7 @@ export function Abstract({ project, ui }: { project: Project; ui: Dictionary["ui
         <div className="flex justify-end border-t border-line bg-paper/50 px-5 py-3">
           <a
             href="#part-01"
-            className="inline-flex h-9 items-center gap-2 rounded-pill bg-ink px-4 text-sm font-medium text-paper transition-transform duration-300 ease-soft hover:-translate-y-0.5"
+            className="inline-flex h-11 items-center gap-2 rounded-pill bg-ink px-4 text-sm font-medium text-paper transition-transform duration-300 ease-soft hover:-translate-y-0.5"
           >
             {ui.readDetails}
             <span aria-hidden="true">↓</span>

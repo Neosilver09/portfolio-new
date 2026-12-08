@@ -59,11 +59,11 @@ export function Nav({ lang, nav, label }: { lang: Locale; nav: Dictionary["nav"]
   ];
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:pt-4">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-[max(0.75rem,env(safe-area-inset-left))] pt-[max(0.75rem,env(safe-area-inset-top))] sm:pt-[max(1rem,env(safe-area-inset-top))]">
       <nav
         ref={navRef}
         aria-label={label}
-        className={`glass glass-rim pointer-events-auto relative flex w-full max-w-[44rem] items-center justify-between rounded-pill transition-[padding,max-width,box-shadow] duration-500 ease-soft ${
+        className={`glass glass-live glass-rim pointer-events-auto relative flex w-full max-w-[44rem] items-center justify-between rounded-pill transition-[padding,max-width,box-shadow] duration-500 ease-soft ${
           scrolled ? "py-1 pr-1 pl-2 md:max-w-[40rem]" : "py-1.5 pr-1.5 pl-2.5"
         }`}
       >
@@ -74,7 +74,7 @@ export function Nav({ lang, nav, label }: { lang: Locale; nav: Dictionary["nav"]
         >
           <span
             aria-hidden="true"
-            className="bg-ai inline-flex size-8 items-center justify-center rounded-full font-serif text-[0.9rem] font-medium tracking-tight text-white"
+            className="inline-flex size-8 items-center justify-center rounded-full bg-ink font-serif text-[0.9rem] font-medium tracking-tight text-white"
           >
             AS
           </span>
@@ -105,7 +105,7 @@ export function Nav({ lang, nav, label }: { lang: Locale; nav: Dictionary["nav"]
             aria-expanded={open}
             aria-controls="nav-sheet"
             onClick={() => setOpen((o) => !o)}
-            className="inline-flex h-9 items-center gap-2 rounded-pill px-3 text-sm font-medium text-ink hover:bg-ink/5"
+            className="inline-flex h-11 items-center gap-2 rounded-pill px-3 text-sm font-medium text-ink hover:bg-ink/5"
           >
             <span>{open ? nav.close : nav.menu}</span>
             <svg viewBox="0 0 16 16" className="size-4" aria-hidden="true">

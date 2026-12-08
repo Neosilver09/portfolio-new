@@ -22,12 +22,12 @@ export function PartSection({
       {/* A node on a thin rail beside the text column; the rail draws as the
           part scrolls in (CSS scroll-driven, simply shown without support). */}
       <span aria-hidden="true" className="pointer-events-none absolute top-[7.1rem] bottom-0 -z-10 left-[calc(50%-23.5rem)] hidden w-px lg:block">
-        <span className="part-rail absolute inset-0 bg-gradient-to-b from-hue/60 via-hue/20 to-transparent" />
-        <span className="part-node absolute -top-[4px] -left-[4px] size-[9px] rounded-full border-2 border-paper bg-hue shadow-[0_0_0_1px_color-mix(in_srgb,var(--hue)_35%,transparent)]" />
+        <span className="part-rail absolute inset-0 bg-gradient-to-b from-line-strong via-line to-transparent" />
+        <span className="part-node absolute -top-[4px] -left-[4px] size-[9px] rounded-full border-2 border-paper bg-ink shadow-[0_0_0_1px_var(--color-line-strong)]" />
       </span>
       <Reveal as="header" className="mx-auto mb-8 w-full max-w-[42rem]">
         <RevealItem className="flex items-baseline gap-4 border-t border-line pt-6">
-          <span className="font-mono text-sm font-medium text-hue-ink tabular-nums" aria-hidden="true">
+          <span className="font-mono text-sm font-medium text-muted tabular-nums" aria-hidden="true">
             {num}
           </span>
           <h2 id={`${id}-title`} className="font-serif text-[1.875rem] leading-tight tracking-[-0.02em] text-ink sm:text-[2.25rem]">

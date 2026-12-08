@@ -7,7 +7,7 @@ import { observeOnce, prefersReducedMotion } from "./observe";
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /**
- * Small white pill with a dot of the context hue. Its label morphs through
+ * Small white pill with a grey dot (ink once done). Its label morphs through
  * `labels` (crossfade, the white background follows the label's width with a
  * clip-path, so nothing around it moves), shimmers on a working step and ends
  * on the result with a check whose stroke draws. Controlled by `step`.
@@ -25,7 +25,7 @@ export function StatusPill({
   labels: string[];
   /** Index of the label shown. */
   step: number;
-  /** The last label is a result: hue ink, a check that draws, no shimmer. */
+  /** The last label is a result: ink, semibold, a check that draws, no shimmer. */
   result?: boolean;
   /** Shimmer on the current label (something is running). */
   working?: boolean;
@@ -77,7 +77,7 @@ export function StatusPill({
 /**
  * A mini agent run (ref: an agent timeline): a thin line with one node per
  * step draws while the StatusPill steps through the working labels and lands
- * on the result, in the context hue. Plays once when in view.
+ * on the result, in ink. Plays once when in view.
  * Server HTML shows the first step; without JavaScript or under reduced
  * motion, CSS shows the finished run (`.status-run` in globals.css).
  */

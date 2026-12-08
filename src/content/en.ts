@@ -90,7 +90,7 @@ export const en = {
       title: "Engineering Studio",
       kicker: "Graduate research · Georgia Tech ASDL",
       tagline:
-        "An LLM proposes design changes from a SysML v2 model, an engineer approves, physics code runs, and [[plain code gives the verdict]]. On a stunt car, landing tire load fell by **94%** in four runs.", // src: story.md §2, §5
+        "An LLM proposes design changes from a SysML v2 model, an engineer approves, physics code runs, and plain code gives the verdict. On a stunt car, landing tire load fell by **94%** in four runs.", // src: story.md §2, §5
       size: "large",
       steps: ["Reading the SysML model…", "Running the simulation…", "Tire load −94%"], // src: story.md §2, §5
       cover: { kind: "media", media: { id: "es-clip-baseline" } },
@@ -119,14 +119,14 @@ export const en = {
         ], // src: README, R-NV
       },
       abstract:
-        "An AI that suggests engineering design changes is only useful if an engineer can check it. Here an LLM reads a SysML v2 model and proposes changes. A named engineer approves each run, PyChrono simulates the physics, and [[plain code, not the AI]], rules each requirement met or not met. On a stunt-car model, landing tire load fell from **349.5 kN to 20.0 kN** in four runs, and the loop showed why 30 s of airtime is out of reach.", // src: story.md §2, §5, §7
+        "An AI that suggests engineering design changes is only useful if an engineer can check it. Here an LLM reads a SysML v2 model and proposes changes. A named engineer approves each run, PyChrono simulates the physics, and plain code, not the AI, rules each requirement met or not met. On a stunt-car model, landing tire load fell from **349.5 kN to 20.0 kN** in four runs, and the loop showed why 30 s of airtime is out of reach.", // src: story.md §2, §5, §7
       summary: {
         problem:
           "An AI can suggest design changes, but nobody should accept its word that a requirement is met.",
         built:
-          "A loop where the AI proposes, an engineer approves, PyChrono simulates and [[code checks 9 requirements]], with every value traced to its line in the model.", // src: story.md §2
+          "A loop where the AI proposes, an engineer approves, PyChrono simulates and code checks 9 requirements, with every value traced to its line in the model.", // src: story.md §2
         result:
-          "Tire load at landing down **94%** (349.5 → 20.0 kN). Requirements met: **3 of 9 → 7 of 9**. The final design still misses two.", // src: story.md §2, §5
+          "Tire load at landing down **94%** (349.5 → 20.0 kN). Requirements met: 3 of 9 → 7 of 9. The final design still misses two.", // src: story.md §2, §5
       },
       keyMetrics: [
         {
@@ -158,8 +158,8 @@ export const en = {
             {
               type: "text",
               paragraphs: [
-                "Engineers describe a system and its requirements in a SysML v2 model. Checking a design against them means running simulations and reading the results by hand. An LLM could speed up that loop. But a language model can be wrong, and [[it must not decide that a requirement is met]].",
-                "The test case is a roadster stunt car. It climbs a half loop, holds upside down, leaves the loop, hovers on cold-gas thrusters and lands. [[Nine requirements]] are checked, such as airtime of at least 30 s, tire load at landing of at most 18 kN and tire deflection of at most 0.060 m.", // src: story.md §2, §5
+                "Engineers describe a system and its requirements in a SysML v2 model. Checking a design against them means running simulations and reading the results by hand. An LLM could speed up that loop. But a language model can be wrong, and it must not decide that a requirement is met.",
+                "The test case is a roadster stunt car. It climbs a half loop, holds upside down, leaves the loop, hovers on cold-gas thrusters and lands. Nine requirements are checked, such as airtime of at least 30 s, tire load at landing of at most 18 kN and tire deflection of at most 0.060 m.", // src: story.md §2, §5
               ],
             },
           ],
@@ -170,7 +170,7 @@ export const en = {
             {
               type: "text",
               paragraphs: [
-                "The loop goes round in steps. The AI reads the model and, after each run, proposes a change to a value. [[A named engineer approves, edits or rejects it]]. PyChrono runs the physics. Plain code measures each requirement and says met or not met. Every run, value and decision is traced to who made it and to its line in the model.",
+                "The loop goes round in steps. The AI reads the model and, after each run, proposes a change to a value. A named engineer approves, edits or rejects it. PyChrono runs the physics. Plain code measures each requirement and says met or not met. Every run, value and decision is traced to who made it and to its line in the model.",
               ],
             },
             {
@@ -182,16 +182,16 @@ export const en = {
             {
               type: "list",
               items: [
-                "**At most 2 values** change in one run. The platform refuses more.", // src: story.md §6
-                "Verdicts come from [[deterministic code]]. The AI explains failures and proposes changes. It does not rule on requirements.",
-                "Local models run through Ollama, so [[engineering data can stay on site]]. A hosted model is possible only if the engineer picks it.", // src: README, R-NV
-                "Workflows run on LangGraph with [[human approval gates]].", // src: README
+                "At most 2 values change in one run. The platform refuses more.", // src: story.md §6
+                "Verdicts come from deterministic code. The AI explains failures and proposes changes. It does not rule on requirements.",
+                "Local models run through Ollama, so engineering data can stay on site. A hosted model is possible only if the engineer picks it.", // src: README, R-NV
+                "Workflows run on LangGraph with human approval gates.", // src: README
               ],
             },
             {
               type: "text",
               paragraphs: [
-                "Why these guardrails: an earlier test on a US safety regulation (49 CFR 571.126), with the same local model (Qwen2.5-Coder 7B) and the same text. The guarded workflow read **27 of 27 parameters** correctly, each with a quote from the source. A direct prompt got 25, 27 and 25 right in three tries, and twice returned yaw limits [[100× too lax]]. [[None of its 3 SysML files parsed]], with 56 to 112 syntax errors each.", // src: RESULTS §4
+                "Why these guardrails: an earlier test on a US safety regulation (49 CFR 571.126), with the same local model (Qwen2.5-Coder 7B) and the same text. The guarded workflow read **27 of 27 parameters** correctly, each with a quote from the source. A direct prompt got 25, 27 and 25 right in three tries, and twice returned yaw limits 100× too lax. None of its 3 SysML files parsed, with 56 to 112 syntax errors each.", // src: RESULTS §4
               ],
             },
           ],
@@ -218,7 +218,7 @@ export const en = {
             {
               type: "text",
               paragraphs: [
-                "In the recorded session, the AI proposed a bigger tank (0.6 → 1.5 m³) and a 50 kg gas reserve. The engineer approved. The car became 673 kg heavier and [[stalled on the loop at 118°]]. Only **1 of 9** requirements was met, and 7 could not be measured.", // src: story.md §3
+                "In the recorded session, the AI proposed a bigger tank (0.6 → 1.5 m³) and a 50 kg gas reserve. The engineer approved. The car became 673 kg heavier and stalled on the loop at 118°. Only **1 of 9** requirements was met, and 7 could not be measured.", // src: story.md §3
               ],
             },
             {
@@ -234,8 +234,8 @@ export const en = {
             {
               type: "text",
               paragraphs: [
-                "The second proposal went back to the original tank and added stiffer tires (280 → 350 kPa). The engineer approved. The result was 3 of 9 again, with a tire load of [[326.7 kN]], because the cause was untouched: **no gas was kept for the descent**.", // src: story.md §4
-                "The third recorded proposal named that cause: a landing reserve of 100 kg. The engineer changed it to 90 kg and approved. The car now descends on its thrusters and touches down at 2.2 m/s. Tire load falls to **20.0 kN, 94% below run 1**. [[Seven of 9]] requirements are met.", // src: story.md §5
+                "The second proposal went back to the original tank and added stiffer tires (280 → 350 kPa). The engineer approved. The result was 3 of 9 again, with a tire load of 326.7 kN, because the cause was untouched: **no gas was kept for the descent**.", // src: story.md §4
+                "The third recorded proposal named that cause: a landing reserve of 100 kg. The engineer changed it to 90 kg and approved. The car now descends on its thrusters and touches down at 2.2 m/s. Tire load falls to **20.0 kN, 94% below run 1**. Seven of 9 requirements are met.", // src: story.md §5
               ],
             },
             {
@@ -284,8 +284,8 @@ export const en = {
             {
               type: "text",
               paragraphs: [
-                "[[Airtime never passes]]. It is 7.02 s in run 1 and 4.19 s in run 4, against 30 s. The reserve that fixes the landing ends the hover early.", // src: story.md §2, §5
-                "The cause is the mass of gas. A 30 s hover needs **about 1,013 kg of gas** and the model tank holds [[209 kg]]. A bigger tank makes the car heavier, so it needs even more gas. At 1.5 m³ and 48 MPa the tank holds 603 kg, the 3,023 kg car stalls on the loop, and the gas would support about 13 s of hover.", // src: story.md §1, §7
+                "Airtime never passes. It is 7.02 s in run 1 and 4.19 s in run 4, against 30 s. The reserve that fixes the landing ends the hover early.", // src: story.md §2, §5
+                "The cause is the mass of gas. A 30 s hover needs about 1,013 kg of gas and the model tank holds 209 kg. A bigger tank makes the car heavier, so it needs even more gas. At 1.5 m³ and 48 MPa the tank holds 603 kg, the 3,023 kg car stalls on the loop, and the gas would support about 13 s of hover.", // src: story.md §1, §7
                 "So the tool does not solve the stunt. It shows, with traced numbers, that **30 s of airtime cannot be reached** within the allowed values, and why.", // src: story.md §7
               ],
             },
@@ -301,7 +301,7 @@ export const en = {
                 "No real AI model has completed the whole task end to end yet (building the simulation from the SysML model). End-to-end runs so far use a labelled scripted stand-in on real PyChrono. Earlier live attempts with Gemma are on record, including one that failed acceptance.", // src: README
                 "The final design still fails [[2 of 9 requirements]]: tire load is 2.0 kN over the limit and airtime is 25.8 s short.", // src: story.md §5
                 "The AI proposed 100 kg and the engineer edited it to 90 kg. Both give 7 of 9. The reason for 90 kg is not recorded.", // src: story.md §5
-                "One simulated vehicle model. The 94% describes this model, [[not a real car]].", // src: story.md §2
+                "One simulated vehicle model. The 94% describes this model, not a real car.", // src: story.md §2
                 "Near a limit, results depend on the simulation time step. In the earlier regulation study, the first failure moved by 18% between 2 ms and 1 ms steps, while the FAIL verdicts held.", // src: RESULTS §7
               ],
             },
@@ -329,7 +329,7 @@ export const en = {
       title: "Checking AI explanations of simulation code",
       kicker: "AE 8900 special problem · Georgia Tech",
       tagline:
-        "An LLM can turn code into a rule and get it wrong. Running each rule against the original code caught **13 of 14** wrong ones, including a rounding change in [[NASA collision-avoidance software]].", // src: AE-draft p.11
+        "An LLM can turn code into a rule and get it wrong. Running each rule against the original code caught **13 of 14** wrong ones, including a rounding change in NASA collision-avoidance software.", // src: AE-draft p.11
       size: "large",
       steps: ["Writing Rule Cards…", "Testing them against the code…", "13 of 14 wrong ones caught"], // src: AE-draft p.11
       cover: { kind: "media", media: { id: "ae-demo" } },
@@ -359,14 +359,14 @@ export const en = {
         ], // src: R-NV, AE-script s.18, s.22, s.23
       },
       abstract:
-        "An LLM can read simulation code and write its decision rule as a structured Rule Card. The card may still be wrong: a missed condition, a changed calculation. This study runs the card and the original code on the same inputs and compares their decisions. On a grid simulator and two NASA aircraft-software packages, it caught **13 of 14 wrong cards** and [[flagged no correct one]].", // src: AE-draft p.11, AE-script s.27
+        "An LLM can read simulation code and write its decision rule as a structured Rule Card. The card may still be wrong: a missed condition, a changed calculation. This study runs the card and the original code on the same inputs and compares their decisions. On a grid simulator and two NASA aircraft-software packages, it caught **13 of 14 wrong cards** and flagged no correct one.", // src: AE-draft p.11, AE-script s.27
       summary: {
         problem:
           "An LLM's explanation of code reads just as confidently when it is wrong. Engineers need a way to tell.",
         built:
-          "A method that tests each AI-written rule against the original code on the same input states, and [[keeps every difference as a counterexample]].",
+          "A method that tests each AI-written rule against the original code on the same input states, and keeps every difference as a counterexample.",
         result:
-          "**13 of 14** wrong rules caught (93%) and no correct rule flagged. Boundary-focused test states found errors with probability [[0.90 against 0.64]] for random ones, at 1,000 states.", // src: AE-draft p.11, AE-ES
+          "**13 of 14** wrong rules caught (93%) and no correct rule flagged. Boundary-focused test states found errors with probability 0.90 against 0.64 for random ones, at 1,000 states.", // src: AE-draft p.11, AE-ES
       },
       keyMetrics: [
         {
@@ -398,7 +398,7 @@ export const en = {
             {
               type: "text",
               paragraphs: [
-                "Simulation software hides its decision rules in code. An engineer who wants to reuse that code must first understand it. An LLM can read a function and write its rule in a structured form, called a Rule Card. But it can miss a condition, misread an operator or change the order of a calculation. [[A wrong card reads as confidently as a right one.]]",
+                "Simulation software hides its decision rules in code. An engineer who wants to reuse that code must first understand it. An LLM can read a function and write its rule in a structured form, called a Rule Card. But it can miss a condition, misread an operator or change the order of a calculation. A wrong card reads as confidently as a right one.",
                 "The question came from a wildfire simulation I worked on: some agents stopped making progress, and the reason sat in rules spread across the code.", // src: AE-script s.5
               ],
             },
@@ -410,7 +410,7 @@ export const en = {
             {
               type: "text",
               paragraphs: [
-                "Both sides get the same input state. The original function gives its decision. The Rule Card gives its predicted decision. [[Any difference is kept as a counterexample]] for an engineer to review. Before any test runs, a card must pass two checks: it uses only allowed facts and actions, and the source lines it cites really exist.",
+                "Both sides get the same input state. The original function gives its decision. The Rule Card gives its predicted decision. Any difference is kept as a counterexample for an engineer to review. Before any test runs, a card must pass two checks: it uses only allowed facts and actions, and the source lines it cites really exist.",
               ],
             },
             {
@@ -422,7 +422,7 @@ export const en = {
             {
               type: "text",
               paragraphs: [
-                "Three testbeds share one engine, with one small adapter each. The first is a grid simulator where agents move to goals, with 7 rules. The other two are NASA packages in C++: DAIDALUS, which decides when a drone is too close to other aircraft, and ICAROUS, an autonomy framework. C++ harnesses call the original functions, so [[the reference is the real code]]. Two models wrote the cards: Qwen2.5-Coder 7B, run locally through Ollama, and Claude Sonnet.", // src: AE-script s.18, s.21, s.22, s.23
+                "Three testbeds share one engine, with one small adapter each. The first is a grid simulator where agents move to goals, with 7 rules. The other two are NASA packages in C++: DAIDALUS, which decides when a drone is too close to other aircraft, and ICAROUS, an autonomy framework. C++ harnesses call the original functions, so the reference is the real code. Two models wrote the cards: Qwen2.5-Coder 7B, run locally through Ollama, and Claude Sonnet.", // src: AE-script s.18, s.21, s.22, s.23
               ],
             },
             {
@@ -441,7 +441,7 @@ export const en = {
             {
               type: "text",
               paragraphs: [
-                "A first pilot used two cards on the grid. The movement rule matched all 3,296 applicable simulator decisions over 989 scenarios. The conflict rule gave a wrong next position in **858 of 1,536 scenarios**. In [[672 more]], final positions matched but the decisions differed, so comparing end positions alone would have missed them.", // src: AE-script s.16
+                "A first pilot used two cards on the grid. The movement rule matched all 3,296 applicable simulator decisions over 989 scenarios. The conflict rule gave a wrong next position in **858 of 1,536 scenarios**. In 672 more, final positions matched but the decisions differed, so comparing end positions alone would have missed them.", // src: AE-script s.16
               ],
             },
             {
@@ -453,20 +453,20 @@ export const en = {
             {
               type: "text",
               paragraphs: [
-                "At full scale, 129 extraction attempts gave 125 Rule Cards. 7 were refused by the structural checks, so 118 were tested by execution. 14 were wrong and the tests **caught 13 of them**. [[No correct card was flagged]].", // src: AE-draft p.11, AE-script s.23, s.27
-                "On the grid, the local 7B model wrote each of 7 rules three times. Six cards were refused before execution. Twelve were wrong, and [[all twelve were challenged]]: ten with a wrong decision or position, two because the card gave no answer where the code used the rule. Claude Sonnet made far fewer mistakes. Its only two wrong cards were on DAIDALUS.", // src: AE-script s.22, s.23, AE-ES
+                "At full scale, 129 extraction attempts gave 125 Rule Cards. 7 were refused by the structural checks, so 118 were tested by execution. 14 were wrong and the tests **caught 13 of them**. No correct card was flagged.", // src: AE-draft p.11, AE-script s.23, s.27
+                "On the grid, the local 7B model wrote each of 7 rules three times. Six cards were refused before execution. Twelve were wrong, and all twelve were challenged: ten with a wrong decision or position, two because the card gave no answer where the code used the rule. Claude Sonnet made far fewer mistakes. Its only two wrong cards were on DAIDALUS.", // src: AE-script s.22, s.23, AE-ES
               ],
             },
             {
               type: "text",
               paragraphs: [
-                "One DAIDALUS case shows why running beats reading. The original code divides vertical separation by vertical speed and compares the time with 15 s. For one input it computes **15.000000000000002 s**, just above the limit, so there is no resolution advisory. The AI rewrote the division as a multiplication, which is equal on paper. Its rule lands on exactly 15 and issues an advisory. [[The formula looked right and the decision was different.]]", // src: AE-ES, AE-script s.24
+                "One DAIDALUS case shows why running beats reading. The original code divides vertical separation by vertical speed and compares the time with 15 s. For one input it computes **15.000000000000002 s**, just above the limit, so there is no resolution advisory. The AI rewrote the division as a multiplication, which is equal on paper. Its rule lands on exactly 15 and issues an advisory. The formula looked right and the decision was different.", // src: AE-ES, AE-script s.24
               ],
             },
             {
               type: "text",
               paragraphs: [
-                "How test states are chosen matters. To compare methods, I broke correct cards on purpose: 1,698 mutants, 1,610 of them exposed by at least one set of states. With 1,000 states per card, boundary-focused sampling found the error with probability **0.90** and random sampling 0.64. For errors that turn \"greater or equal\" into \"greater\", it was [[70% against 14%]], because random states rarely land exactly on an edge.", // src: AE-script s.19, s.25, AE-ES
+                "How test states are chosen matters. To compare methods, I broke correct cards on purpose: 1,698 mutants, 1,610 of them exposed by at least one set of states. With 1,000 states per card, boundary-focused sampling found the error with probability **0.90** and random sampling 0.64. For errors that turn \"greater or equal\" into \"greater\", it was 70% against 14%, because random states rarely land exactly on an edge.", // src: AE-script s.19, s.25, AE-ES
               ],
             },
             {
@@ -490,7 +490,7 @@ export const en = {
               type: "list",
               items: [
                 "The tests cover single functions, not full flight scenarios.",
-                "[[Bounded testing is not formal verification]]. \"No difference found\" means the card was not refuted in the tested states. It does not prove the card correct.",
+                "Bounded testing is not formal verification. \"No difference found\" means the card was not refuted in the tested states. It does not prove the card correct.",
                 "The one wrong card the tests missed was a rounding error that only appeared once extra inputs were added.", // src: AE-script s.23
                 "The comparison of test-selection methods uses errors I introduced, and most use a wrong variable. It says little about other kinds of error.", // src: AE-script s.26
                 "On the harder NASA functions the AI often could not write a valid card. Splitting long formulas into named steps is the next step.", // src: AE-script s.28
@@ -515,7 +515,7 @@ export const en = {
       title: "Air France Industries: cost allocation with rules plus machine learning",
       kicker: "Industry · Air France Industries, Paris",
       tagline:
-        "Business rules left many cost-allocation rows unresolved. Two classifiers and a dashboard replaced [[40 person-days]] of monthly manual work and saved **€100K** in the first deployment.", // src: R-NV, R-TT
+        "Business rules left many cost-allocation rows unresolved. Two classifiers and a dashboard replaced 40 person-days of monthly manual work and saved **€100K** in the first deployment.", // src: R-NV, R-TT
       size: "medium",
       steps: ["Applying business rules…", "Classifying unresolved rows…", "€100K saved"], // src: R-NV, R-TT
       cover: { kind: "chart", id: "af-before-after" },
@@ -536,14 +536,14 @@ export const en = {
         stack: ["Python", "scikit-learn", "pandas", "Streamlit"], // src: R-NV, R-TT
       },
       abstract:
-        "Hand-coded business rules could not resolve part of the cost-allocation data, and people filled the gap by hand for 40 person-days each month. A hybrid system keeps the rules and sends only the unresolved rows to two classifiers, with a dashboard on top. It runs in [[under 3 hours]] and saved **€100K** in the first deployment.", // src: R-NV, R-TT
+        "Hand-coded business rules could not resolve part of the cost-allocation data, and people filled the gap by hand for 40 person-days each month. A hybrid system keeps the rules and sends only the unresolved rows to two classifiers, with a dashboard on top. It runs in under 3 hours and saved **€100K** in the first deployment.", // src: R-NV, R-TT
       summary: {
         problem:
           "Business rules left some cost-allocation rows unresolved. A manual process of **40 person-days per month** covered them.", // src: R-NV, R-TT
         built:
-          "A Python pipeline: [[rules first]], then two random forest classifiers for the unresolved rows, then a Streamlit dashboard.",
+          "A Python pipeline: rules first, then two random forest classifiers for the unresolved rows, then a Streamlit dashboard.",
         result:
-          "**F1 of 0.99** on the main target and 0.88 on a rare class. The monthly run takes under 3 hours. **€100K saved** in the first deployment.", // src: R-TT
+          "F1 of 0.99 on the main target and 0.88 on a rare class. The monthly run takes under 3 hours. **€100K saved** in the first deployment.", // src: R-TT
       },
       keyMetrics: [
         {
@@ -574,8 +574,8 @@ export const en = {
             {
               type: "text",
               paragraphs: [
-                "Cost-allocation labels were assigned by business rules written by hand. The rules could not resolve every row. A manual process of [[40 person-days per month]] handled the rest.", // src: R-NV, R-TT
-                "The history was large: **350K+ rows** covering **€87M+** of operations. That is enough data to learn from, if the system stays within what the rules already do well.", // src: R-NV, R-TT
+                "Cost-allocation labels were assigned by business rules written by hand. The rules could not resolve every row. A manual process of 40 person-days per month handled the rest.", // src: R-NV, R-TT
+                "The history was large: **350K+ rows** covering €87M+ of operations. That is enough data to learn from, if the system stays within what the rules already do well.", // src: R-NV, R-TT
               ],
             },
           ],
@@ -592,7 +592,7 @@ export const en = {
             {
               type: "text",
               paragraphs: [
-                "The rules stay in charge where they work. [[Only unresolved rows reach the models]]. Two independent RandomForestClassifier models (scikit-learn) do text classification on the cost-allocation labels. They were trained on the 350K+ historical rows with a stratified 80/20 split. A Streamlit dashboard replaced the manual process.", // src: R-TT
+                "The rules stay in charge where they work. Only unresolved rows reach the models. Two independent RandomForestClassifier models (scikit-learn) do text classification on the cost-allocation labels. They were trained on the 350K+ historical rows with a stratified 80/20 split. A Streamlit dashboard replaced the manual process.", // src: R-TT
                 "Checks used confusion matrices and a feature-importance analysis, read against the controllers' business logic.", // src: R-TT
               ],
             },
@@ -637,8 +637,8 @@ export const en = {
               type: "list",
               items: [
                 "The F1 scores come from a split of historical data. They are not a live comparison.", // src: R-TT
-                "The rare class scores lower ([[0.88 against 0.99]]), so it is the part to watch.", // src: R-TT
-                "The €100K covers the [[initial deployment phase only]].", // src: R-TT
+                "The rare class scores lower (0.88 against 0.99), so it is the part to watch.", // src: R-TT
+                "The €100K covers the initial deployment phase only.", // src: R-TT
                 "This page shows no company data, only totals.",
               ],
             },
@@ -679,7 +679,7 @@ export const en = {
         stack: ["Angular", "TypeScript", "PostgreSQL", "Docker"], // src: R-NV
       },
       abstract:
-        "PilotEat is a multi-tenant web platform for restaurants. It is [[live at piloteat.com]] and used by a real restaurant. Access control is enforced on the server, orders are tracked in real time, and the code is covered by **740 unit tests and 85 end-to-end tests**.", // src: R-NV
+        "PilotEat is a multi-tenant web platform for restaurants. It is live at piloteat.com and used by a real restaurant. Access control is enforced on the server, orders are tracked in real time, and the code is covered by **740 unit tests and 85 end-to-end tests**.", // src: R-NV
       summary: {
         problem:
           "A restaurant needs one place to take orders and follow them live. Several restaurants should be able to share one platform without seeing each other's data.",
@@ -710,7 +710,7 @@ export const en = {
             {
               type: "text",
               paragraphs: [
-                "A restaurant needs to take orders and follow each one while it moves through the kitchen. A platform shared by several restaurants adds a second need: [[each restaurant must see only its own data]].",
+                "A restaurant needs to take orders and follow each one while it moves through the kitchen. A platform shared by several restaurants adds a second need: each restaurant must see only its own data.",
               ],
             },
           ],
@@ -722,7 +722,7 @@ export const en = {
               type: "list",
               items: [
                 "Multi-tenant design: one platform, many restaurants.",
-                "Access control [[enforced on the server]], not only in the browser.",
+                "Access control enforced on the server, not only in the browser.",
                 "Real-time order tracking.",
                 "Angular and TypeScript front end, PostgreSQL database, Docker for packaging.", // src: R-NV
               ],
@@ -797,12 +797,12 @@ export const en = {
         stack: ["Python", "COLOSSUS", "ROS2", "Gazebo", "ORB-SLAM", "LiDAR and cameras"], // src: R-NV, R-TT
       },
       abstract:
-        "Wildfire response: how do drone observation and the mix of firefighting assets change suppression in a simulated fire? A designed experiment of **2,592 runs** gave answers. Navigation: a visual-odometry module in a ROS2 boat stack, tested in Gazebo. Both were presented to the lab's [[External Advisory Board]].", // src: R-NV, R-TT, EAB p.43-44
+        "Wildfire response: how do drone observation and the mix of firefighting assets change suppression in a simulated fire? A designed experiment of **2,592 runs** gave answers. Navigation: a visual-odometry module in a ROS2 boat stack, tested in Gazebo. Both were presented to the lab's External Advisory Board.", // src: R-NV, R-TT, EAB p.43-44
       summary: {
         problem:
           "Fire spread is uncertain, and so is where and when to send firefighting resources. A second team asked how a boat navigates without GPS.",
         built:
-          "A COLOSSUS wildfire simulation extended with UAV observation and a **2,592-run** experiment. A ROS2 navigation stack with an ORB-SLAM visual-odometry module.", // src: R-NV, R-TT
+          "A COLOSSUS wildfire simulation extended with UAV observation and a 2,592-run experiment. A ROS2 navigation stack with an ORB-SLAM visual-odometry module.", // src: R-NV, R-TT
         result:
           "Drone observation **improved suppression and lowered operating cost**. The mix of assets changed burnt area strongly. The navigation module was validated in Gazebo.", // src: EAB p.50-54, R-TT
       },
@@ -837,7 +837,7 @@ export const en = {
               type: "text",
               paragraphs: [
                 "WAARDEN, sponsored by SAAB, asks how to detect wildfires and deploy firefighting assets when the fire's spread is uncertain. The team wanted to know how drone observation, and the number and type of suppression agents, change suppression performance in an agent-based simulation.",
-                "The reference case is the Perdiguera fire in Spain in July 2019. It burned for three days over **868.56 hectares**.", // src: EAB p.41
+                "The reference case is the Perdiguera fire in Spain in July 2019. It burned for three days over 868.56 hectares.", // src: EAB p.41
               ],
             },
           ],
@@ -848,7 +848,7 @@ export const en = {
             {
               type: "text",
               paragraphs: [
-                "The team used COLOSSUS, an agent-based wildfire toolkit with a cellular-automata fire model that reacts to wind and terrain. [[I extended it with UAV observation]] and implemented the decision logic that assigns resources under uncertainty.", // src: R-NV, R-TT, EAB p.33
+                "The team used COLOSSUS, an agent-based wildfire toolkit with a cellular-automata fire model that reacts to wind and terrain. I extended it with UAV observation and implemented the decision logic that assigns resources under uncertainty.", // src: R-NV, R-TT, EAB p.33
                 "The experiment crosses 2 observation tactics with 81 team configurations: 3 team sizes for each of 4 asset types (helicopters, amphibious aircraft, fire squads, bulldozers). That gives 162 alternatives. Each runs under 16 wind configurations (4 speeds × 4 directions). **162 × 16 = 2,592 runs**.", // src: EAB p.40-44
               ],
             },
@@ -870,7 +870,7 @@ export const en = {
                 "Drone integration **consistently lowers operating cost**.", // src: EAB p.51
                 "The team's asset mix has a **strong effect on burnt area**, so choosing it well reduces damage.", // src: EAB p.54
                 "The two observation tactics gave similar burnt area across wind direction, wind speed and fire size.", // src: EAB p.52
-                "The best team is not always the right one, because it can cost too much. The dashboard ranks teams so a planner can [[weigh burnt area against cost]].", // src: EAB p.56
+                "The best team is not always the right one, because it can cost too much. The dashboard ranks teams so a planner can weigh burnt area against cost.", // src: EAB p.56
               ],
             },
           ],
@@ -881,7 +881,7 @@ export const en = {
             {
               type: "text",
               paragraphs: [
-                "The second challenge, sponsored by ONR, was navigation for an autonomous boat without GPS. [[I led the ORB-SLAM module]], which estimates the boat's motion from camera images, inside a ROS2 stack. LiDAR and camera perception and sensor fusion close the loop. The stack was validated in Gazebo simulation, and the results went to the same advisory board.", // src: R-NV, R-TT
+                "The second challenge, sponsored by ONR, was navigation for an autonomous boat without GPS. I led the ORB-SLAM module, which estimates the boat's motion from camera images, inside a ROS2 stack. LiDAR and camera perception and sensor fusion close the loop. The stack was validated in Gazebo simulation, and the results went to the same advisory board.", // src: R-NV, R-TT
               ],
             },
             {
@@ -898,7 +898,7 @@ export const en = {
             {
               type: "list",
               items: [
-                "The wildfire results were presented as [[preliminary]], on one reference fire.", // src: EAB p.41, p.49
+                "The wildfire results were presented as preliminary, on one reference fire.", // src: EAB p.41, p.49
                 "Only two observation tactics were tested. The team's next steps include more tactics, drone battery limits, other terrains and night operations.", // src: EAB p.52, p.57
                 "This page gives the wildfire findings in words. It quotes no values that the sources do not state as numbers.",
                 "The navigation work was validated in simulation (Gazebo).", // src: R-NV, R-TT
@@ -922,11 +922,11 @@ export const en = {
     items: [
       {
         title: "Bubblerob — EKF/SLAM localization",
-        text: "A ROS2 mobile robot. An extended Kalman filter [[fuses odometry, IMU and LiDAR]] into one pose estimate. A scan-matching SLAM front end builds the map and detects loop closures.", // src: R-TT
+        text: "A ROS2 mobile robot. An extended Kalman filter fuses odometry, IMU and LiDAR into one pose estimate. A scan-matching SLAM front end builds the map and detects loop closures.", // src: R-TT
       },
       {
         title: "Regulation to simulation prototype",
-        text: "A local LLM reads a US safety regulation (49 CFR 571.126), two SysML v2 models are generated and validated, PyChrono simulates, and code gives the verdicts. **27 of 27 parameters** were read correctly and **26 of 26 simulation runs** completed.", // src: RESULTS §2
+        text: "A local LLM reads a US safety regulation (49 CFR 571.126), two SysML v2 models are generated and validated, PyChrono simulates, and code gives the verdicts. **27 of 27 parameters** were read correctly and 26 of 26 simulation runs completed.", // src: RESULTS §2
       },
     ],
   },
@@ -941,9 +941,9 @@ export const en = {
         period: "Jan 2026 – Present", // src: R-NV
         place: "Atlanta, GA",
         bullets: [
-          "Advisors: Prof. Dimitri Mavris and Dr. Michael Balchanos. Focus: [[AI-enabled, MBSE-based MDAO]].",
-          "Engineering Studio (research prototype): a harness that guides an LLM to propose PyChrono simulation changes from a SysML v2 model; **the engineer approves every change**.",
-          "AE 8900: built a method that catches errors in LLM explanations of code by running them against the original code. Applied it to **NASA DAIDALUS and ICAROUS**.",
+          "Advisors: Prof. Dimitri Mavris and Dr. Michael Balchanos. Focus: AI-enabled, MBSE-based MDAO.",
+          "Engineering Studio (research prototype): a harness that guides an LLM to propose PyChrono simulation changes from a SysML v2 model; the engineer approves every change.",
+          "AE 8900: built a method that catches errors in LLM explanations of code by running them against the original code. Applied it to NASA DAIDALUS and ICAROUS.",
           "Grand Challenges: wildfire response (SAAB) and GPS-denied navigation (ONR), in teams of 5.", // src: R-TT
         ],
         metrics: [
@@ -965,9 +965,9 @@ export const en = {
         period: "May 2025 – Dec 2025", // src: R-NV
         place: "Paris, France",
         bullets: [
-          "Designed a [[hybrid rules and machine learning system]] (scikit-learn) for cost-allocation data that the business rules could not resolve.",
-          "Trained on **350K+ historical records** covering €87M+ of operations. **F1 of 0.99** on the main target and 0.88 on a rare class.", // src: R-NV, R-TT
-          "Replaced a [[40 person-day]] monthly manual process with a Python pipeline and Streamlit dashboard that runs in **under 3 hours**.", // src: R-NV
+          "Designed a hybrid rules and machine learning system (scikit-learn) for cost-allocation data that the business rules could not resolve.",
+          "Trained on 350K+ historical records covering €87M+ of operations. **F1 of 0.99** on the main target and 0.88 on a rare class.", // src: R-NV, R-TT
+          "Replaced a 40 person-day monthly manual process with a Python pipeline and Streamlit dashboard that runs in **under 3 hours**.", // src: R-NV
         ],
         metrics: [
           {
@@ -986,7 +986,7 @@ export const en = {
         period: "Jun 2024 – Aug 2024", // src: R-NV
         place: "Toulouse, France",
         bullets: [
-          "Automated compliance analysis of [[safety-critical flight systems]] (ATA22 auto flight, ATA27 flight controls) in Python.",
+          "Automated compliance analysis of safety-critical flight systems (ATA22 auto flight, ATA27 flight controls) in Python.",
           "Delivered reusable data-processing and traceability tools for the validation team.", // src: R-NV
         ],
         metrics: [
@@ -1080,8 +1080,8 @@ export const en = {
     eyebrow: "About",
     title: "Engineer first, then software",
     paragraphs: [
-      "I studied computer science in Toulouse, then [[aerospace engineering at Georgia Tech]]. I have worked on flight-systems validation at Airbus, on machine learning at Air France Industries, and on research at Georgia Tech's Aerospace Systems Design Laboratory.",
-      "Engineers will use AI for design and testing only if they can check it. So I build tools where the AI proposes and **a person decides**, and where [[plain code, not the AI, gives the verdict]]. Every claim on this site comes with its number, its source and its limits.",
+      "I studied computer science in Toulouse, then aerospace engineering at Georgia Tech. I have worked on flight-systems validation at Airbus, on machine learning at Air France Industries, and on research at Georgia Tech's Aerospace Systems Design Laboratory.",
+      "Engineers will use AI for design and testing only if they can check it. So I build tools where the AI proposes and a person decides, and where plain code, not the AI, gives the verdict. Every claim on this site comes with its number, its source and its limits.",
     ],
     languagesTitle: "Languages",
     languages: [

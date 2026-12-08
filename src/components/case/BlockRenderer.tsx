@@ -39,7 +39,7 @@ export function BlockRenderer({
         <Reveal as="ul" className={`${TEXT} space-y-3`} stagger={0.05}>
           {block.items.map((it) => (
             <RevealItem as="li" key={it} className="relative pl-6 text-[1.0625rem] leading-[1.7] text-ink/90">
-              <span aria-hidden="true" className="absolute top-[0.72em] left-0 size-1.5 rounded-full bg-hue" />
+              <span aria-hidden="true" className="absolute top-[0.72em] left-0 size-1.5 rounded-full bg-faint" />
               <RichText text={it} />
             </RevealItem>
           ))}

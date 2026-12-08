@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import type { Locale } from "@/content/types";
 import { TIRE_LIMIT_N, type RoadsterRun } from "./data";
 import { fmt, MINUS } from "./lib";
-import { EASE_OUT, useMounted, useReduced } from "./hooks";
+import { EASE_OUT, useMounted, usePhone, useReduced } from "./hooks";
 import { CHART_STRINGS } from "./strings";
 
 export interface TireSlot {
@@ -43,9 +43,12 @@ export function TireLoadPlot({
   // Animate from 0 only after mount, so bars present at hydration also grow.
   const mounted = useMounted();
   const show = showProp && mounted;
-  const W = compact ? 420 : 640;
-  const H = compact ? 300 : 330;
-  const m = { l: 44, r: 12, t: 34, b: compact ? 58 : 56 };
+  // Phones: a narrower drawing so its text stays >= ~11 px once scaled, and
+  // the change labels move below it as an HTML list (they would collide).
+  const phone = usePhone();
+  const W = phone ? 340 : compact ? 420 : 640;
+  const H = phone ? 280 : compact ? 300 : 330;
+  const m = { l: 44, r: 12, t: 34, b: phone ? 30 : compact ? 58 : 56 };
   const pw = W - m.l - m.r;
   const ph = H - m.t - m.b;
   const uh = ph * 0.28;
@@ -59,7 +62,7 @@ export function TireLoadPlot({
   const bw = Math.min(compact ? 40 : 54, sw * 0.42);
   const cx = (i: number) => m.l + sw * (i + 0.5);
   const limitKN = TIRE_LIMIT_N / 1000;
-  const fs = compact ? 11 : 11.5;
+  const fs = phone ? 12.5 : compact ? 11 : 11.5;
   const dur = reduced ? 0 : 0.9;
 
   const measured = slots.filter((s) => s.run?.tireLoadN != null);
@@ -77,7 +80,10 @@ export function TireLoadPlot({
       .join(" "),
   );
 
+  const notes = slots.filter((s) => s.change.length > 0);
+
   return (
+    <>
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={aria} className="block h-auto overflow-visible">
       {/* axis title */}
       <text x={m.l - 38} y={14} className="fill-muted font-mono" fontSize={fs - 0.5} letterSpacing="0.04em">
@@ -152,7 +158,7 @@ export function TireLoadPlot({
             >
               {t.run(s.n)}
             </text>
-            {s.change.map((line, k) => (
+            {!phone && s.change.map((line, k) => (
               <text
                 key={k}
                 x={cx(i)}
@@ -262,5 +268,15 @@ export function TireLoadPlot({
         );
       })}
     </svg>
+    {phone && notes.length > 0 && (
+      <ul className="mt-2 space-y-0.5 text-xs leading-snug text-muted">
+        {notes.map((s) => (
+          <li key={s.n}>
+            <span className="font-mono text-ink">{t.run(s.n)}</span> · {s.change.join(" ")}
+          </li>
+        ))}
+      </ul>
+    )}
+    </>
   );
 }

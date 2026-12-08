@@ -1,9 +1,15 @@
+"use client";
+
+import dynamic from "next/dynamic";
 import type { ChartId, DiagramId, Locale } from "@/content/types";
-import { TireLoadChart } from "./TireLoadChart";
-import { DetectionCurveChart } from "./DetectionCurveChart";
-import { BeforeAfterChart } from "./BeforeAfterChart";
-import { DoeChart } from "./DoeChart";
-import { FlowDiagram } from "./FlowDiagram";
+
+// One chunk per chart: a page loads only the charts it shows (server rendered
+// as usual, so the figure is in the HTML and there is no layout shift).
+const TireLoadChart = dynamic(() => import("./TireLoadChart").then((m) => m.TireLoadChart));
+const DetectionCurveChart = dynamic(() => import("./DetectionCurveChart").then((m) => m.DetectionCurveChart));
+const BeforeAfterChart = dynamic(() => import("./BeforeAfterChart").then((m) => m.BeforeAfterChart));
+const DoeChart = dynamic(() => import("./DoeChart").then((m) => m.DoeChart));
+const FlowDiagram = dynamic(() => import("./FlowDiagram").then((m) => m.FlowDiagram));
 
 /** Figure body of a chart (the page renders the caption). Usable from Server Components. */
 export function Chart({ id, lang }: { id: ChartId; lang: Locale }) {

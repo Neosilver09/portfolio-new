@@ -25,7 +25,7 @@ export function LangSwitch({
       href={href}
       hrefLang={other}
       onClick={onNavigate}
-      className="inline-flex h-9 items-center gap-1 rounded-pill px-3 font-mono text-xs tracking-wider text-muted transition-colors hover:bg-ink/5 hover:text-ink"
+      className="inline-flex h-11 items-center md:h-9 gap-1 rounded-pill px-3 font-mono text-xs tracking-wider text-muted transition-colors hover:bg-ink/5 hover:text-ink"
     >
       <span className={lang === "en" ? "font-semibold text-ink" : ""}>EN</span>
       <span aria-hidden="true" className="text-line-strong">

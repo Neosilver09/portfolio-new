@@ -29,7 +29,7 @@ export function CopyEmail({ email, copy, copied }: { email: string; copy: string
     <button
       type="button"
       onClick={onCopy}
-      className="hue-teal inline-flex h-11 items-center gap-2 rounded-pill border border-line-strong bg-surface/80 px-4 text-[0.9375rem] font-medium text-ink transition-colors hover:bg-surface"
+      className="inline-flex h-11 items-center gap-2 rounded-pill border border-line-strong bg-surface/80 px-4 text-[0.9375rem] font-medium text-ink transition-colors hover:bg-surface"
     >
       <span aria-hidden="true" className="relative grid size-4 place-items-center">
         <svg
@@ -39,7 +39,7 @@ export function CopyEmail({ email, copy, copied }: { email: string; copy: string
           <rect x="5" y="5" width="8.5" height="8.5" rx="2" stroke="currentColor" strokeWidth="1.4" fill="none" />
           <path d="M3 10.5V4a1.5 1.5 0 0 1 1.5-1.5H11" stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round" />
         </svg>
-        <svg viewBox="0 0 16 16" className="col-start-1 row-start-1 size-4 text-hue-ink">
+        <svg viewBox="0 0 16 16" className="col-start-1 row-start-1 size-4 text-pass-ink">
           <path
             d="M3 8.5 6.5 12 13 4.5"
             pathLength={1}
@@ -59,7 +59,7 @@ export function CopyEmail({ email, copy, copied }: { email: string; copy: string
           {copy}
         </span>
         <span
-          className={`col-start-1 row-start-1 text-hue-ink transition-[opacity,transform] duration-300 ease-soft ${done ? "" : "translate-y-1 opacity-0"}`}
+          className={`col-start-1 row-start-1 text-ink transition-[opacity,transform] duration-300 ease-soft ${done ? "" : "translate-y-1 opacity-0"}`}
         >
           {copied}
         </span>

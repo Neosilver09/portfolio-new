@@ -9,13 +9,12 @@ export function CaseHeader({ project, lang, ui }: { project: Project; lang: Loca
       <div>
         <Link
           href={`/${lang}#work`}
-          className="inline-flex items-center gap-1.5 rounded-pill py-1 text-sm text-muted transition-colors hover:text-ink"
+          className="-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-pill px-2 text-sm text-muted transition-colors hover:text-ink"
         >
           <span aria-hidden="true">←</span> {ui.backToWork}
         </Link>
       </div>
-      <p className="label-mono mt-8 inline-flex items-center gap-3 text-hue-ink">
-        <span aria-hidden="true" className="inline-block h-[3px] w-8 rounded-full bg-hue" />
+      <p className="label-mono mt-8 text-muted">
         {project.kicker}
       </p>
       <div>

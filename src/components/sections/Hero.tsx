@@ -2,15 +2,13 @@ import Link from "next/link";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import type { Dictionary, Locale } from "@/content/types";
 import { RichSegments, parseRich, type RichSegment } from "@/components/ui/RichText";
-import { heroFactHues, hueClass } from "@/lib/projectColors";
 import { HeroPrompt } from "./HeroPrompt";
 
-// Timeline in ms from first paint. Pure CSS (globals.css, `.hero-type`,
-// `.hero-think` and `.hero-in`), so it starts with the server HTML, not after
-// hydration, and everything is fully visible by about 1.45 s.
-const TYPE_START = 40;
-const TYPE_MS = 240; // the whole prompt
-const THINK_START = 300; // a short "Thinking…" beat
+// Timeline in ms from first paint. Pure CSS (globals.css, `.morph-line`,
+// `.ai-bar[data-intro]`, `.hero-think` and `.hero-in`), so it starts with the
+// server HTML, not after hydration, and everything is fully visible by about 1.45 s.
+const PROMPT_START = 40; // the question arrives word by word
+const THINK_START = 260; // a short "Thinking…" beat
 const HEAD_START = 560;
 const HEAD_WORD_MS = 42;
 const SUB_START = 800;
@@ -58,18 +56,8 @@ export function Hero({
   return (
     <section aria-labelledby="hero-title" className="relative mx-auto w-full max-w-[1120px] px-5 pt-28 sm:px-8 sm:pt-36">
       <div className="relative max-w-[48rem]">
-        {/* Prompt bar, on a soft warm -> cool aura (radial gradients, no blur layer) */}
-        <div className="relative isolate">
-          <div aria-hidden="true" className="hero-aura hero-in pointer-events-none absolute -inset-x-6 -inset-y-10 -z-10 sm:-inset-x-12" />
-          <HeroPrompt
-            lang={lang}
-            prompt={hero.prompt}
-            questions={hero.questions}
-            askLabel={hero.askLabel}
-            typeStart={TYPE_START}
-            typeMs={TYPE_MS}
-          />
-        </div>
+        {/* Prompt bar: glows while the answer is generated */}
+        <HeroPrompt lang={lang} prompt={hero.prompt} questions={hero.questions} askLabel={hero.askLabel} introDelay={PROMPT_START} />
 
         {/* Answer */}
         <div className="relative mt-8 sm:mt-10">
@@ -110,20 +98,17 @@ export function Hero({
           </p>
 
           <ul className="mt-6 flex flex-wrap gap-2">
-            {hero.facts.map((f, i) => {
-              const hue = heroFactHues[i] ?? "blue";
-              return (
-                <li
-                  key={f}
-                  className={`${hueClass[hue]} hero-in inline-flex items-center gap-2 rounded-pill border bg-hue-soft ${i === 0 ? "border-hue/50" : "border-hue/25"} px-3 py-1 font-mono text-xs text-hue-ink [&_.hl]:m-0 [&_.hl]:bg-transparent [&_.hl]:p-0 [&_.hl]:font-semibold`}
-                  style={at(FACTS_START + i * FACT_MS)}
-                >
-                  <span>
-                    <RichSegments segments={parseRich(f)} />
-                  </span>
-                </li>
-              );
-            })}
+            {hero.facts.map((f, i) => (
+              <li
+                key={f}
+                className="hero-in inline-flex items-center rounded-pill border border-line bg-surface/80 px-3 py-1.5 font-mono text-xs text-ink/80 [&_.hl]:bg-none [&_.hl]:font-semibold [&_.hl]:text-ink"
+                style={at(FACTS_START + i * FACT_MS)}
+              >
+                <span>
+                  <RichSegments segments={parseRich(f)} />
+                </span>
+              </li>
+            ))}
           </ul>
 
           <div className="hero-in mt-8 flex flex-wrap gap-3" style={at(CTA_START)}>
