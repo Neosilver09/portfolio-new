@@ -96,7 +96,7 @@ export function Gallery({ items, lang, figureLabel, closeLabel, previousLabel, n
                   )}
                 </span>
                 <span className="mt-2 block text-sm leading-snug text-muted">
-                  <span className="font-mono text-xs font-medium text-ink">
+                  <span className="font-mono text-xs font-medium text-hue-ink">
                     {figureLabel} {item.n}
                   </span>{" "}
                   <span className="line-clamp-2">{item.caption}</span>
@@ -149,7 +149,7 @@ export function Gallery({ items, lang, figureLabel, closeLabel, previousLabel, n
             </div>
             <figcaption className="flex flex-wrap items-start justify-between gap-3 px-2 pt-3 pb-1">
               <p className="max-w-[68ch] text-sm leading-relaxed text-muted">
-                <span className="font-mono text-xs font-medium text-ink">
+                <span className="font-mono text-xs font-medium text-hue-ink">
                   {figureLabel} {current.n} —
                 </span>{" "}
                 {current.caption}

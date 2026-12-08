@@ -21,7 +21,7 @@ export function PartSection({
     <section aria-labelledby={`${id}-title`} id={id} className="py-12 sm:py-16">
       <Reveal as="header" className="mx-auto mb-8 w-full max-w-[42rem]">
         <RevealItem className="flex items-baseline gap-4 border-t border-line pt-6">
-          <span className="font-mono text-sm font-medium text-accent-ink tabular-nums" aria-hidden="true">
+          <span className="font-mono text-sm font-medium text-hue-ink tabular-nums" aria-hidden="true">
             {num}
           </span>
           <h2 id={`${id}-title`} className="font-serif text-[1.875rem] leading-tight tracking-[-0.02em] text-ink sm:text-[2.25rem]">

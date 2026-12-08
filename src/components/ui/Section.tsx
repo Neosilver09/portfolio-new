@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Reveal, RevealItem } from "@/components/motion/Reveal";
 import { Eyebrow } from "./Eyebrow";
+import { RichText } from "./RichText";
 
 /** Page section with the shared container, eyebrow, serif title and intro. */
 export function Section({
@@ -34,7 +35,9 @@ export function Section({
         </RevealItem>
         {intro && (
           <RevealItem>
-            <p className="mt-4 text-lg leading-relaxed text-muted">{intro}</p>
+            <p className="mt-4 text-lg leading-relaxed text-muted">
+              <RichText text={intro} />
+            </p>
           </RevealItem>
         )}
       </Reveal>

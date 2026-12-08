@@ -1,6 +1,7 @@
 import type { Dictionary } from "@/content/types";
 import { Reveal, RevealItem } from "@/components/motion/Reveal";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { RichText } from "@/components/ui/RichText";
 import { CopyEmail } from "./CopyEmail";
 
 export function Contact({ dict }: { dict: Dictionary }) {
@@ -22,7 +23,7 @@ export function Contact({ dict }: { dict: Dictionary }) {
           </h2>
         </RevealItem>
         <RevealItem as="p" className="mt-5 max-w-[38rem] text-lg leading-relaxed text-muted">
-          {c.text}
+          <RichText text={c.text} />
         </RevealItem>
         <RevealItem className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
           <a

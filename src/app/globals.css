@@ -27,6 +27,28 @@
   --color-fail-ink: #a8381f;
   --color-fail-soft: #fbe9e4;
 
+  /*
+   * Highlight palette: one hue per project, used with intent on key facts.
+   * `-ink` is for text (>= 5:1 on paper, white and its own `-soft`),
+   * `-soft` for marker backgrounds and chips, the bare hue (mid tone) for
+   * bars, dots and glows only (decorative, never text).
+   */
+  --color-blue: #2457d6;
+  --color-blue-ink: #1b43a8;
+  --color-blue-soft: #e8eefc;
+  /* --color-violet (#7c5cff) above is the violet mid tone. */
+  --color-violet-ink: #5a35d6;
+  --color-violet-soft: #efeaff;
+  /* --color-teal (#14b8a6) above is the teal mid tone. */
+  --color-teal-ink: #0b6b60;
+  --color-teal-soft: #dcf3ee;
+  --color-amber: #f59e0b;
+  --color-amber-ink: #9a4508;
+  --color-amber-soft: #fdf0dc;
+  --color-coral: #f26b45;
+  --color-coral-ink: #b23a12;
+  --color-coral-soft: #fde8df;
+
   --radius-card: 1.25rem;
   --radius-pill: 999px;
 
@@ -55,6 +77,11 @@
   --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Context hue: set by a `hue-*` class (project, job, skill group), blue by default. */
+  --color-hue: var(--hue);
+  --color-hue-ink: var(--hue-ink);
+  --color-hue-soft: var(--hue-soft);
 }
 
 /* ------------------------------------------------------------ base */
@@ -154,6 +181,14 @@
 }
 @utility text-ai {
   background-image: linear-gradient(120deg, var(--color-accent), var(--color-violet) 55%, var(--color-teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The AI gradient in its text-safe inks (each stop >= 5.9:1 on paper), for highlighted words. */
+@utility text-ai-ink {
+  background-image: linear-gradient(110deg, var(--color-blue-ink), var(--color-violet-ink) 55%, var(--color-teal-ink));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -355,5 +390,111 @@
   }
   .hero-caret {
     opacity: 0 !important;
+  }
+}
+
+/* ===================================================== highlight colour */
+
+@layer base {
+  :root {
+    --hue: var(--color-blue);
+    --hue-ink: var(--color-blue-ink);
+    --hue-soft: var(--color-blue-soft);
+  }
+}
+
+/* Set the context hue for everything inside (lib/projectColors.ts). */
+@utility hue-blue {
+  --hue: var(--color-blue);
+  --hue-ink: var(--color-blue-ink);
+  --hue-soft: var(--color-blue-soft);
+}
+@utility hue-violet {
+  --hue: var(--color-violet);
+  --hue-ink: var(--color-violet-ink);
+  --hue-soft: var(--color-violet-soft);
+}
+@utility hue-teal {
+  --hue: var(--color-teal);
+  --hue-ink: var(--color-teal-ink);
+  --hue-soft: var(--color-teal-soft);
+}
+@utility hue-amber {
+  --hue: var(--color-amber);
+  --hue-ink: var(--color-amber-ink);
+  --hue-soft: var(--color-amber-soft);
+}
+@utility hue-coral {
+  --hue: var(--color-coral);
+  --hue-ink: var(--color-coral-ink);
+  --hue-soft: var(--color-coral-soft);
+}
+
+/*
+ * Inline highlights from content strings (components/ui/RichText.tsx):
+ * `**text**` -> .hl, a marker stroke in the context hue;
+ * `[[text]]` -> .hl-ink, coloured ink without background.
+ */
+.hl {
+  color: var(--hue-ink);
+  background-color: var(--hue-soft);
+  font-weight: 500;
+  padding: 0.04em 0.22em;
+  margin: 0 -0.08em;
+  border-radius: 0.32em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.hl-ink {
+  color: var(--hue-ink);
+  font-weight: 500;
+}
+
+/* The same card rim as `rim-hover`, in the context hue. */
+@utility rim-hue {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--hue) 70%, transparent),
+      color-mix(in srgb, var(--hue) 25%, transparent) 55%,
+      color-mix(in srgb, var(--hue) 55%, transparent)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s var(--ease-soft);
+    pointer-events: none;
+  }
+  &:hover::after,
+  &:focus-within::after {
+    opacity: 1;
+  }
+}
+
+/* "Live" dot: a soft ring that breathes (static under reduced motion). */
+@keyframes live-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--hue) 45%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--hue) 0%, transparent); }
+}
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--hue);
+  animation: live-ring 2.4s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-dot {
+    animation: none !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--hue) 22%, transparent);
   }
 }

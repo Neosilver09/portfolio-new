@@ -1,6 +1,8 @@
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import type { Dictionary, Locale } from "@/content/types";
+import { RichSegments, parseRich, type RichSegment } from "@/components/ui/RichText";
+import { heroFactHues, hueClass } from "@/lib/projectColors";
 
 // Timeline in ms from first paint. Pure CSS (globals.css, `.hero-type` and
 // `.hero-in`), so it starts with the server HTML, not after hydration, and
@@ -18,6 +20,18 @@ const MEDIA_START = 760;
 
 const at = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
 
+/** Split marked-up text into words, each word keeping its highlight segments. */
+function richWords(text: string): RichSegment[][] {
+  const words: RichSegment[][] = [[]];
+  for (const seg of parseRich(text)) {
+    seg.text.split(" ").forEach((part, j) => {
+      if (j > 0) words.push([]);
+      if (part) words[words.length - 1].push({ text: part, kind: seg.kind });
+    });
+  }
+  return words.filter((w) => w.length > 0);
+}
+
 /**
  * The "AI answer" moment. The full final text is in the server HTML: the prompt
  * types itself, then the answer streams in word by word. Reduced motion shows
@@ -34,7 +48,8 @@ export function Hero({
   /** The media window, rendered by the server. */
   children: ReactNode;
 }) {
-  const headWords = hero.headline.split(" ");
+  // The one highlight of the headline (`**…**` in the content) gets the AI gradient.
+  const headWords = richWords(hero.headline);
   const subWords = hero.subline.split(" ");
 
   return (
@@ -84,7 +99,15 @@ export function Hero({
             {headWords.map((w, i) => (
               <span key={i}>
                 <span className="hero-in hero-word inline-block" style={at(HEAD_START + i * HEAD_WORD_MS)}>
-                  {w}
+                  {w.map((seg, k) =>
+                    seg.kind === "plain" ? (
+                      <Fragment key={k}>{seg.text}</Fragment>
+                    ) : (
+                      <span key={k} className="text-ai-ink">
+                        {seg.text}
+                      </span>
+                    ),
+                  )}
                 </span>
                 {i < headWords.length - 1 ? " " : ""}
               </span>
@@ -103,15 +126,21 @@ export function Hero({
           </p>
 
           <ul className="mt-6 flex flex-wrap gap-2">
-            {hero.facts.map((f, i) => (
-              <li
-                key={f}
-                className="hero-in rounded-pill border border-line bg-surface/70 px-3 py-1 font-mono text-xs text-ink"
-                style={at(FACTS_START + i * FACT_MS)}
-              >
-                {f}
-              </li>
-            ))}
+            {hero.facts.map((f, i) => {
+              const hue = heroFactHues[i] ?? "blue";
+              return (
+                <li
+                  key={f}
+                  className={`${hueClass[hue]} hero-in inline-flex items-center gap-2 rounded-pill border bg-hue-soft ${i === 0 ? "border-hue/50" : "border-hue/25"} px-3 py-1 font-mono text-xs text-hue-ink [&_.hl]:m-0 [&_.hl]:bg-transparent [&_.hl]:p-0 [&_.hl]:font-semibold`}
+                  style={at(FACTS_START + i * FACT_MS)}
+                >
+                  {hue === "teal" && <span aria-hidden="true" className="live-dot" />}
+                  <span>
+                    <RichSegments segments={parseRich(f)} />
+                  </span>
+                </li>
+              );
+            })}
           </ul>
 
           <div className="hero-in mt-8 flex flex-wrap gap-3" style={at(CTA_START)}>

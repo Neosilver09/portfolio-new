@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { Dictionary, Locale, Project } from "@/content/types";
+import { RichText } from "@/components/ui/RichText";
+import { projectHueClass } from "@/lib/projectColors";
 import { VisualView } from "./VisualView";
 
 export function ProjectCard({ project, lang, dict }: { project: Project; lang: Locale; dict: Dictionary }) {
@@ -10,7 +12,7 @@ export function ProjectCard({ project, lang, dict }: { project: Project; lang: L
   return (
     <article
       aria-labelledby={titleId}
-      className={`rim-hover group flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface/85 shadow-[0_1px_2px_rgb(16_24_40/0.04)] transition-[transform,box-shadow] duration-500 ease-soft hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgb(36_87_214/0.28)] ${
+      className={`${projectHueClass(project.slug)} rim-hue group flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface/85 shadow-[0_1px_2px_rgb(16_24_40/0.04)] transition-[transform,box-shadow] duration-500 ease-soft hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_color-mix(in_srgb,var(--hue)_38%,transparent)] ${
         large ? "lg:grid lg:grid-cols-[1.25fr_1fr]" : ""
       }`}
     >
@@ -29,8 +31,9 @@ export function ProjectCard({ project, lang, dict }: { project: Project; lang: L
         </div>
       </div>
 
-      <div className={`flex flex-1 flex-col p-6 ${large ? "sm:p-8 lg:order-1" : ""}`}>
-        <p className="label-mono text-muted">{project.kicker}</p>
+      <div className={`relative flex flex-1 flex-col p-6 ${large ? "sm:p-8 lg:order-1" : ""}`}>
+        <span aria-hidden="true" className={`absolute top-0 h-[3px] w-14 rounded-b-full bg-hue ${large ? "left-6 sm:left-8" : "left-6"}`} />
+        <p className="label-mono text-hue-ink">{project.kicker}</p>
         <h3
           id={titleId}
           className={`mt-3 font-serif leading-[1.15] tracking-[-0.015em] text-ink ${large ? "text-[1.75rem] sm:text-[2rem]" : "text-[1.5rem]"}`}
@@ -39,19 +42,21 @@ export function ProjectCard({ project, lang, dict }: { project: Project; lang: L
             {project.title}
           </Link>
         </h3>
-        <p className="mt-3 text-[0.9875rem] leading-relaxed text-muted">{project.tagline}</p>
+        <p className="mt-3 text-[0.9875rem] leading-relaxed text-muted">
+          <RichText text={project.tagline} />
+        </p>
 
         <dl className="mt-6 grid grid-cols-2 gap-4">
           {project.cardMetrics.map((m) => (
-            <div key={m.label} className="flex flex-col-reverse justify-end border-t border-line pt-3">
+            <div key={m.label} className="flex flex-col-reverse justify-end border-t border-hue/25 pt-3">
               <dt className="mt-1 text-sm leading-snug text-muted">{m.label}</dt>
-              <dd className={`whitespace-nowrap font-mono font-medium tracking-tight text-ink ${m.value.length > 8 ? "text-base" : "text-xl"}`}>{m.value}</dd>
+              <dd className={`whitespace-nowrap font-mono font-medium tracking-tight text-hue-ink ${m.value.length > 8 ? "text-base" : "text-xl"}`}>{m.value}</dd>
             </div>
           ))}
         </dl>
 
         <p className="mt-auto pt-6">
-          <span className="inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-accent-ink">
+          <span className="inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-hue-ink">
             {dict.work.readMore}
             <span aria-hidden="true" className="transition-transform duration-300 ease-soft group-hover:translate-x-1">
               →

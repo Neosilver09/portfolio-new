@@ -3,6 +3,7 @@ import { Demo } from "@/demos";
 import { MediaView } from "@/components/media/MediaView";
 import { Reveal, RevealItem } from "@/components/motion/Reveal";
 import { MetricCard } from "@/components/ui/MetricCard";
+import { RichText } from "@/components/ui/RichText";
 import { media } from "@/content/media";
 import type { Block, Dictionary, Locale } from "@/content/types";
 import { FigureFrame } from "./FigureFrame";
@@ -27,7 +28,7 @@ export function BlockRenderer({
         <Reveal className={`${TEXT} space-y-5`} stagger={0.06}>
           {block.paragraphs.map((p) => (
             <RevealItem as="p" key={p} className="text-[1.0625rem] leading-[1.75] text-ink/90">
-              {p}
+              <RichText text={p} />
             </RevealItem>
           ))}
         </Reveal>
@@ -38,8 +39,8 @@ export function BlockRenderer({
         <Reveal as="ul" className={`${TEXT} space-y-3`} stagger={0.05}>
           {block.items.map((it) => (
             <RevealItem as="li" key={it} className="relative pl-6 text-[1.0625rem] leading-[1.7] text-ink/90">
-              <span aria-hidden="true" className="bg-ai absolute top-[0.72em] left-0 size-1.5 rounded-full" />
-              {it}
+              <span aria-hidden="true" className="absolute top-[0.72em] left-0 size-1.5 rounded-full bg-hue" />
+              <RichText text={it} />
             </RevealItem>
           ))}
         </Reveal>

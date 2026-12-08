@@ -1,5 +1,6 @@
 import type { Dictionary, Locale } from "@/content/types";
 import { Reveal, RevealItem } from "@/components/motion/Reveal";
+import { RichText } from "@/components/ui/RichText";
 import { Section } from "@/components/ui/Section";
 import { ProjectCard } from "./ProjectCard";
 
@@ -34,7 +35,9 @@ export function Work({ dict, lang }: { dict: Dictionary; lang: Locale }) {
                   it.title
                 )}
               </p>
-              <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">{it.text}</p>
+              <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">
+                <RichText text={it.text} />
+              </p>
             </RevealItem>
           ))}
         </ul>
