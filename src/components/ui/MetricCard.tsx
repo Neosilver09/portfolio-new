@@ -1,20 +1,25 @@
 import type { Metric } from "@/content/types";
 import { CountUp } from "@/components/motion/CountUp";
+import { StreamText } from "@/components/motion/StreamText";
 
 /**
  * Big mono number (counts up), label, tiny source line. The number, a thin top
  * bar and a soft glow take the context hue (a `hue-*` class on a parent).
+ * `generated`: the number resolves from a shimmering placeholder, then counts
+ * up; the source line streams in afterwards, in mono (proof strip).
  */
 export function MetricCard({
   metric,
   sourceLabel,
   glass = true,
   size = "lg",
+  generated = false,
 }: {
   metric: Metric;
   sourceLabel: string;
   glass?: boolean;
   size?: "lg" | "md";
+  generated?: boolean;
 }) {
   // Long values ("40 days → 3 h") get a smaller size so they stay on one line.
   const long = metric.value.length > 8;
@@ -38,16 +43,17 @@ export function MetricCard({
       />
       <CountUp
         value={metric.value}
+        skeleton={generated}
         className={`whitespace-nowrap font-mono font-medium leading-tight tracking-tight text-hue-ink ${
           size === "lg" ? lgSize : long ? "text-xl" : "text-2xl"
         }`}
       />
       <p className="mt-2 text-[0.9375rem] leading-snug text-ink">{metric.label}</p>
       {metric.source && (
-        <p className="mt-auto pt-3 text-xs leading-snug text-muted">
+        <p className={`mt-auto pt-3 leading-snug text-muted ${generated ? "font-mono text-[0.6875rem]" : "text-xs"}`}>
           <span className="font-mono uppercase tracking-wider">{sourceLabel}</span>
           <span aria-hidden="true"> · </span>
-          {metric.source}
+          {generated ? <StreamText text={metric.source} delay={560} step={22} total={420} /> : metric.source}
         </p>
       )}
     </div>

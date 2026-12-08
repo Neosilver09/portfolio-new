@@ -17,6 +17,9 @@ import { fmt } from "@/components/charts/lib";
 import { EASE_OUT, useReduced } from "@/components/charts/hooks";
 import { CHART_STRINGS } from "@/components/charts/strings";
 import { TireLoadPlot, type TireSlot } from "@/components/charts/TireLoadPlot";
+import { AiOrb } from "@/components/motion/AiOrb";
+import { StatusPill } from "@/components/motion/StatusPill";
+import { StreamText } from "@/components/motion/StreamText";
 import { DEMO_STRINGS } from "./strings";
 
 type ProposalId = "p1" | "p2" | "p3";
@@ -139,12 +142,36 @@ function ResultCard({ run, lang, title, sub }: { run: RoadsterRun; lang: Locale;
   );
 }
 
+/** While a run replays: "Approved by the engineer" morphs into the working step. */
+function RunningPill({ first, working }: { first: string; working: string }) {
+  const reduced = useReduced();
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    const t = window.setTimeout(() => setStep(1), reduced ? 0 : 320);
+    return () => window.clearTimeout(t);
+  }, [reduced]);
+  return <StatusPill labels={[first, working]} step={step} working={step === 1} result={false} />;
+}
+
+/** The proposal's orb turns while its text streams in, then settles. */
+function ProposalOrb() {
+  const reduced = useReduced();
+  const [busy, setBusy] = useState(true);
+  useEffect(() => {
+    const t = window.setTimeout(() => setBusy(false), 1100);
+    return () => window.clearTimeout(t);
+  }, []);
+  return <AiOrb size={12} state={reduced ? "idle" : busy ? "thinking" : "done"} />;
+}
+
 export function DesignLoop({ lang }: { lang: Locale }) {
   const t = DEMO_STRINGS[lang].loop;
   const ct = CHART_STRINGS[lang].tire;
   const reduced = useReduced();
   const [s, setS] = useState<State>(INITIAL);
   const [live, setLive] = useState("");
+  // Display only: whether the run now replaying was edited by the engineer.
+  const [runEdited, setRunEdited] = useState(false);
   const timer = useRef<number | null>(null);
   const focusNext = useRef(false);
   const actionRef = useRef<HTMLButtonElement>(null);
@@ -168,6 +195,7 @@ export function DesignLoop({ lang }: { lang: Locale }) {
     if (s.phase === "running" || s.step >= PROPOSALS.length) return;
     const pid = PROPOSALS[s.step];
     const runId = edit && RESULT_OF[pid].edit ? RESULT_OF[pid].edit! : RESULT_OF[pid].approve;
+    setRunEdited(edit);
     setS((p) => ({ ...p, phase: "running" }));
     setLive(t.live.running);
     timer.current = window.setTimeout(() => {
@@ -213,7 +241,7 @@ export function DesignLoop({ lang }: { lang: Locale }) {
       {/* window bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/70 px-4 py-2.5">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-ai" aria-hidden="true" />
+          <AiOrb size={12} state={s.phase === "running" ? "thinking" : "idle"} />
           <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink">{t.app}</span>
           <span className="hidden font-mono text-[11px] text-muted sm:inline">· {t.project}</span>
         </div>
@@ -280,7 +308,7 @@ export function DesignLoop({ lang }: { lang: Locale }) {
               className="rounded-2xl border border-line bg-surface p-4"
             >
               <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-ai" aria-hidden="true" />
+                <ProposalOrb />
                 <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent-ink">{t.proposal}</h3>
                 <span className="font-mono text-[11px] text-muted">· P{s.step + 1}</span>
               </div>
@@ -293,17 +321,18 @@ export function DesignLoop({ lang }: { lang: Locale }) {
                 ))}
               </ul>
               <p className="mt-2.5 text-[13px] leading-relaxed text-muted">
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink">{t.because}</span> {p.because}
+                <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink">{t.because}</span>{" "}
+                <StreamText text={p.because} delay={reduced ? 0 : 120} step={28} total={520} />
               </p>
               <blockquote className="mt-2 border-l-2 border-violet/40 pl-3 text-sm leading-relaxed text-ink">
-                <span className="sr-only">{t.reason}: </span>“{p.reason}”
+                <span className="sr-only">{t.reason}: </span>
+                <StreamText text={`“${p.reason}”`} delay={reduced ? 0 : 560} step={34} total={480} />
               </blockquote>
 
               <div className="mt-3.5 min-h-[2.5rem]">
                 {s.phase === "running" ? (
-                  <div className="flex items-center gap-2.5 py-2" aria-hidden="true">
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                    <span className="text-shimmer font-mono text-[12.5px]">{t.running}</span>
+                  <div className="flex items-center py-1.5" aria-hidden="true">
+                    <RunningPill first={runEdited ? t.editedBy : t.approvedBy} working={t.running} />
                   </div>
                 ) : (
                   <div className="flex flex-wrap items-center gap-2">

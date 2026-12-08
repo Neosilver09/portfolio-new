@@ -54,22 +54,11 @@
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --animate-shimmer: shimmer 2.4s linear infinite;
-  --animate-aurora: aurora 28s ease-in-out infinite alternate;
-  --animate-caret: caret 1s steps(1) infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
 
   @keyframes shimmer {
     from { background-position: 200% 0; }
     to { background-position: -200% 0; }
-  }
-  @keyframes aurora {
-    0% { transform: translate3d(0, 0, 0) scale(1); }
-    50% { transform: translate3d(4%, -3%, 0) scale(1.08); }
-    100% { transform: translate3d(-3%, 4%, 0) scale(0.96); }
-  }
-  @keyframes caret {
-    0%, 49% { opacity: 1; }
-    50%, 100% { opacity: 0; }
   }
 }
 
@@ -351,8 +340,8 @@
   to { opacity: 1; filter: none; transform: none; }
 }
 @keyframes hero-caret {
-  0%, 30%, 70% { opacity: 1; }
-  15%, 50%, 100% { opacity: 0; }
+  0%, 75% { opacity: 1; }
+  100% { opacity: 0; }
 }
 .hero-type {
   display: inline-block;
@@ -366,7 +355,7 @@
 }
 .hero-caret {
   opacity: 0;
-  animation: hero-caret 0.9s linear both;
+  animation: hero-caret 0.42s linear both;
 }
 .hero-in {
   animation: hero-in 0.4s var(--ease-soft) both;
@@ -479,22 +468,460 @@
   }
 }
 
-/* "Live" dot: a soft ring that breathes (static under reduced motion). */
-@keyframes live-ring {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--hue) 45%, transparent); }
-  70%, 100% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--hue) 0%, transparent); }
+/* ===================================================== AI motion
+ *
+ * "Generated" motion, used where something is read, worked on or answered.
+ * Everything plays once when it enters the viewport (components/motion/
+ * inView.ts sets `data-shown`), except the bits that are working right now.
+ * Infinite motion only while working. Final states are forced without
+ * JavaScript (fonts.ts noJsCss) and under reduced motion (end of this block).
+ * Only transform, opacity, filter (short word blur, md up), background-
+ * position/size, clip-path and stroke-dashoffset are animated.
+ */
+
+@keyframes orb-spin {
+  to { transform: rotate(1turn); }
 }
-.live-dot {
+@keyframes orb-settle {
+  from { transform: rotate(-70deg) scale(1.15); }
+  to { transform: none; }
+}
+@keyframes shimmer-pass {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+
+/* ---- AiOrb (components/motion/AiOrb.tsx): a small glassy sphere. */
+.ai-orb {
+  --orb-a: var(--color-accent);
+  --orb-b: var(--color-violet);
+  --orb-c: var(--color-teal);
+  --orb-d: #f3b37a; /* warm stop, decorative */
+  position: relative;
   display: inline-block;
+  flex: none;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 999px;
+  background: var(--orb-b);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.85),
+    0 1px 3px rgb(16 24 40 / 0.18);
+}
+.ai-orb[data-tone="hue"] {
+  --orb-a: var(--hue);
+  --orb-b: color-mix(in srgb, var(--hue) 45%, white);
+  --orb-c: var(--hue-ink);
+  --orb-d: color-mix(in srgb, var(--hue) 20%, white);
+}
+/* The colour body: a conic gradient, larger than the sphere so it can turn. */
+.ai-orb::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  border-radius: 999px;
+  background: conic-gradient(from 200deg, var(--orb-a), var(--orb-b), var(--orb-c), var(--orb-d), var(--orb-a));
+}
+/* Glass: specular highlight, darker lower edge, light inner rim. */
+.ai-orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 33% 27%, rgb(255 255 255 / 0.95) 0 8%, rgb(255 255 255 / 0.4) 20%, transparent 46%),
+    radial-gradient(circle at 50% 40%, transparent 52%, rgb(16 24 40 / 0.2) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.35),
+    inset 0 -1px 2px rgb(16 24 40 / 0.18);
+}
+.ai-orb[data-state="thinking"]::before {
+  animation: orb-spin 1.6s linear infinite;
+}
+.ai-orb[data-state="intro"]::before {
+  animation: orb-spin 1.4s var(--ease-soft) 1 both;
+}
+.ai-orb[data-state="done"]::before {
+  animation: orb-settle 0.5s var(--ease-soft) both;
+}
+
+/* ---- StreamText (components/motion/StreamText.tsx): word by word. */
+[data-stream] .sw {
+  opacity: 0;
+  transition: opacity 0.42s var(--ease-soft) var(--d, 0ms);
+}
+@media (width >= 48rem) {
+  [data-stream] .sw {
+    filter: blur(3px);
+    transition:
+      opacity 0.42s var(--ease-soft) var(--d, 0ms),
+      filter 0.42s var(--ease-soft) var(--d, 0ms);
+  }
+}
+[data-stream][data-shown] .sw {
+  opacity: 1;
+  filter: none;
+}
+/* A highlight draws its marker left to right just after its first word. */
+[data-stream] .hl {
+  background-color: transparent;
+  background-image: linear-gradient(var(--hue-soft), var(--hue-soft));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.5s var(--ease-soft) calc(var(--d, 0ms) + 140ms);
+}
+[data-stream][data-shown] .hl {
+  background-size: 100% 100%;
+}
+
+/* ---- Skeleton -> number (components/motion/CountUp.tsx, `skeleton`). */
+[data-skel] {
+  position: relative;
+  display: inline-block;
+}
+.skel-bar {
+  position: absolute;
+  inset: 18% 0;
+  border-radius: 0.4em;
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--hue) 9%, transparent) 0%,
+    color-mix(in srgb, var(--hue) 26%, transparent) 50%,
+    color-mix(in srgb, var(--hue) 9%, transparent) 100%
+  );
+  background-size: 200% 100%;
+  background-position: 150% 0;
+  pointer-events: none;
+}
+[data-skel] .skel-val {
+  opacity: 0;
+}
+[data-skel][data-phase="load"] .skel-bar {
+  animation: think 0.8s linear infinite;
+}
+[data-skel][data-phase="shown"] .skel-val {
+  opacity: 1;
+  transition: opacity 0.35s var(--ease-soft);
+}
+[data-skel][data-phase="shown"] .skel-bar {
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-soft);
+}
+
+/* ---- StatusPill (components/motion/StatusPill.tsx). */
+.status-pill {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 1.75rem;
+  padding: 0 0.75rem 0 0.625rem;
+  font-size: 0.75rem;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--color-ink);
+  white-space: nowrap;
+  /* The shadow follows the clipped white shape below. */
+  filter: drop-shadow(0 0 0.6px rgb(16 24 40 / 0.38)) drop-shadow(0 2px 5px rgb(16 24 40 / 0.08));
+}
+.status-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(255 255 255 / 0.96);
+  /* The white shape hugs the current label (--pw, set by JS). */
+  clip-path: inset(0 calc(100% - var(--pw, 100%)) 0 0 round 999px);
+  transition: clip-path 0.4s var(--ease-soft);
+}
+.status-pill-dot {
   width: 6px;
   height: 6px;
+  flex: none;
   border-radius: 999px;
   background: var(--hue);
-  animation: live-ring 2.4s ease-out infinite;
 }
+.status-pill-labels {
+  display: grid;
+}
+.sp-label {
+  grid-area: 1 / 1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  opacity: 0;
+  transform: translate3d(0, 5px, 0);
+  transition:
+    opacity 0.3s var(--ease-soft),
+    transform 0.3s var(--ease-soft);
+}
+.sp-label[data-past] {
+  transform: translate3d(0, -5px, 0);
+}
+.sp-label[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.sp-result {
+  color: var(--hue-ink);
+  font-weight: 600;
+}
+.sp-check {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.4s var(--ease-soft) 0.15s;
+}
+.status-pill[data-done] .sp-check {
+  stroke-dashoffset: 0;
+}
+
+/* Mini agent run: a thin line with one node per step, drawn as steps land. */
+.status-run {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.status-run-line {
+  display: flex;
+  align-items: center;
+  flex: 1 1 3rem;
+  min-width: 3rem;
+  max-width: 8rem;
+}
+.run-node {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--hue) 50%, transparent);
+}
+.run-node::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--hue);
+  transform: scale(0);
+  transition: transform 0.3s var(--ease-soft) 0.3s;
+}
+.run-node:first-child::after {
+  transition-delay: 0s;
+}
+.run-node[data-on]::after {
+  transform: none;
+}
+.run-seg {
+  position: relative;
+  flex: 1;
+  height: 1.5px;
+  margin: 0 3px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--hue) 18%, transparent);
+}
+.run-seg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-soft);
+}
+.run-seg[data-on]::after {
+  transform: none;
+}
+
+/* ---- One light pass over a label when it enters view (section eyebrows). */
+.shimmer-once[data-shown] {
+  background-image: linear-gradient(
+    100deg,
+    var(--sh-base) 0 40%,
+    var(--sh-peak) 50%,
+    var(--sh-base) 60% 100%
+  );
+  background-size: 250% 100%;
+  background-position: 0% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-pass 0.9s var(--ease-soft) 0.1s both;
+}
+
+/* ---- Plan overview card (components/case/Abstract.tsx): items land, boxes tick. */
+[data-plan] .plan-item {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  transition:
+    opacity 0.4s var(--ease-soft) calc(var(--i, 0) * 160ms + 350ms),
+    transform 0.4s var(--ease-soft) calc(var(--i, 0) * 160ms + 350ms);
+}
+[data-plan][data-shown] .plan-item {
+  opacity: 1;
+  transform: none;
+}
+.plan-box {
+  position: relative;
+  display: inline-flex;
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.3rem;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--hue) 45%, transparent);
+}
+.plan-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--hue-ink);
+  transform: scale(0);
+  transition: transform 0.3s var(--ease-soft) calc(var(--i, 0) * 160ms + 590ms);
+}
+.plan-check {
+  position: relative;
+  width: 0.7rem;
+  height: 0.7rem;
+  fill: none;
+  stroke: white;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.35s var(--ease-soft) calc(var(--i, 0) * 160ms + 690ms);
+}
+[data-plan][data-shown] .plan-box::before {
+  transform: none;
+}
+[data-plan][data-shown] .plan-check {
+  stroke-dashoffset: 0;
+}
+
+/* ---- Case parts: a node on a thin rail that draws as you scroll.
+   Without scroll-driven animations the rail is simply shown. */
+.part-rail {
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  .part-rail {
+    animation: rail-draw linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 40%;
+  }
+  .part-node {
+    animation: node-in linear both;
+    animation-timeline: view();
+    animation-range: entry 20% entry 100%;
+  }
+}
+@keyframes rail-draw {
+  from { transform: scaleY(0); }
+  to { transform: none; }
+}
+@keyframes node-in {
+  from { transform: scale(0.2); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* ---- Hero: aura behind the prompt bar, a short "Thinking" beat. */
+.hero-aura {
+  /* Each ellipse fades out before the box edge (closest-side), so no seams. */
+  background:
+    radial-gradient(closest-side, rgb(245 158 11 / 0.17), transparent) 0% 50% / 52% 100% no-repeat,
+    radial-gradient(closest-side, rgb(242 107 69 / 0.1), transparent) 35% 40% / 40% 90% no-repeat,
+    radial-gradient(closest-side, rgb(124 92 255 / 0.15), transparent) 78% 50% / 50% 100% no-repeat,
+    radial-gradient(closest-side, rgb(36 87 214 / 0.11), transparent) 100% 60% / 40% 90% no-repeat;
+}
+@keyframes hero-think {
+  0% { opacity: 0; }
+  20%, 75% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.hero-think {
+  opacity: 0;
+  animation: hero-think 0.4s linear both;
+}
+.hero-think-text {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-muted) 0 35%,
+    var(--color-ink) 50%,
+    var(--color-muted) 65% 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-pass 0.4s linear both;
+  animation-delay: inherit;
+}
+
+/* ---- Reduced motion: every piece above in its final state at once. */
 @media (prefers-reduced-motion: reduce) {
-  .live-dot {
+  .text-shimmer,
+  .hero-think-text {
     animation: none !important;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--hue) 22%, transparent);
+    background: none !important;
+    color: var(--color-muted) !important;
+  }
+  .ai-orb::before,
+  .part-rail,
+  .part-node {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .shimmer-once[data-shown] {
+    animation: none !important;
+  }
+  [data-stream] .sw {
+    opacity: 1 !important;
+    filter: none !important;
+  }
+  [data-stream] .hl {
+    background-size: 100% 100% !important;
+  }
+  [data-skel] .skel-val {
+    opacity: 1 !important;
+  }
+  [data-skel] .skel-bar {
+    display: none !important;
+  }
+  .status-run .sp-label {
+    opacity: 0 !important;
+  }
+  .status-run .sp-result {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .status-run .sp-check,
+  [data-plan] .plan-check {
+    stroke-dashoffset: 0 !important;
+  }
+  .status-run .run-node::after,
+  .status-run .run-seg::after,
+  [data-plan] .plan-box::before {
+    transform: none !important;
+  }
+  [data-plan] .plan-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero-think {
+    display: none !important;
   }
 }

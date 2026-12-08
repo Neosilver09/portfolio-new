@@ -2,12 +2,19 @@
 
 import { animate } from "motion/react";
 import { useEffect, useRef } from "react";
+import { observeOnce, prefersReducedMotion } from "./observe";
 
 /**
  * Shows `value` (final text in the HTML) and, on first view, counts its
  * leading number up from 0. Handles "€100K", "−94%", "1,013 kg", "0.90 vs 0.64",
  * "2 592", "0,90". Screen readers get the final value only.
+ * With `skeleton`, a soft placeholder bar shimmers for a moment when the
+ * number enters view, then resolves into it and the count-up starts
+ * (`[data-skel]` in globals.css; final state without JS / reduced motion).
  */
+
+/** How long the placeholder "loads" before the number appears (ms). */
+const SKELETON_MS = 380;
 
 interface Parsed {
   prefix: string;
@@ -52,45 +59,55 @@ function format(n: number, p: Parsed): string {
   return `${p.prefix}${grouped}${frac ? p.decimal + frac : ""}${p.rest}`;
 }
 
-export function CountUp({ value, className }: { value: string; className?: string }) {
+export function CountUp({ value, className, skeleton = false }: { value: string; className?: string; skeleton?: boolean }) {
+  const wrap = useRef<HTMLSpanElement>(null);
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
+    const box = wrap.current;
     const el = ref.current;
     const p = parse(value);
-    if (!el || !p || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!box || !el || prefersReducedMotion()) return;
     let stop: (() => void) | undefined;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        io.disconnect();
-        const controls = animate(0, p.target, {
-          duration: Math.min(1.6, 0.8 + p.target / 2000),
-          ease: [0.22, 1, 0.36, 1],
-          onUpdate: (v) => {
-            el.textContent = format(v, p);
-          },
-          onComplete: () => {
-            el.textContent = value;
-          },
-        });
-        stop = () => controls.stop();
-      },
-      { threshold: 0.6 },
-    );
-    io.observe(el);
+    let timer: number | undefined;
+    const count = () => {
+      if (!p) return;
+      const controls = animate(0, p.target, {
+        duration: Math.min(1.6, 0.8 + p.target / 2000),
+        ease: [0.22, 1, 0.36, 1],
+        onUpdate: (v) => {
+          el.textContent = format(v, p);
+        },
+        onComplete: () => {
+          el.textContent = value;
+        },
+      });
+      stop = () => controls.stop();
+    };
+    const unobserve = observeOnce(box, () => {
+      if (!skeleton) return count();
+      box.setAttribute("data-phase", "load");
+      timer = window.setTimeout(() => {
+        box.setAttribute("data-phase", "shown");
+        count();
+      }, SKELETON_MS);
+    });
     return () => {
-      io.disconnect();
+      unobserve();
+      window.clearTimeout(timer);
       stop?.();
       el.textContent = value;
     };
-  }, [value]);
+  }, [value, skeleton]);
 
   return (
     <span className={className}>
       <span className="sr-only">{value}</span>
-      <span ref={ref} aria-hidden="true" className="tabular-nums">
-        {value}
+      <span ref={wrap} aria-hidden="true" data-skel={skeleton ? "" : undefined}>
+        {skeleton && <span className="skel-bar" />}
+        <span ref={ref} className={`tabular-nums ${skeleton ? "skel-val" : ""}`}>
+          {value}
+        </span>
       </span>
     </span>
   );

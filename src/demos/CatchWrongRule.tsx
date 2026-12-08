@@ -15,6 +15,8 @@ import {
   type Mode,
   type RunResult,
 } from "./cases";
+import { AiOrb } from "@/components/motion/AiOrb";
+import { ShimmerText } from "@/components/motion/ShimmerText";
 import { DEMO_STRINGS } from "./strings";
 
 const CASE_IDS: CaseId[] = ["shift", "drop", "daidalus"];
@@ -210,7 +212,7 @@ export function CatchWrongRule({ lang }: { lang: Locale }) {
             <div className="mb-2 flex items-center justify-between gap-2">
               <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-accent-ink">{t.card}</span>
               <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted">
-                <span className="h-1.5 w-1.5 rounded-full bg-ai" aria-hidden="true" />
+                <AiOrb size={10} />
                 {t.cardChip}
               </span>
             </div>
@@ -296,8 +298,11 @@ export function CatchWrongRule({ lang }: { lang: Locale }) {
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11.5px]">
               {result ? (
                 <>
-                  <span className="text-ink">
-                    {fmt(shown, 0, lang)} {t.tested}
+                  <span className="inline-flex items-center gap-1.5">
+                    <AiOrb size={10} state={done ? "done" : "thinking"} />
+                    <ShimmerText active={!done} restClassName="text-ink">
+                      {fmt(shown, 0, lang)} {t.tested}
+                    </ShimmerText>
                   </span>
                   <span className="text-pass-ink">
                     ● {fmt(sameN, 0, lang)} {t.same}

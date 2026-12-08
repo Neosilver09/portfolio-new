@@ -35,6 +35,13 @@ export const fr: Dictionary = {
 
   hero: {
     prompt: "Que construit Anishan ?",
+    thinking: "Réflexion…",
+    questions: [
+      { text: "Montre-moi une démo qui tourne", href: "/work/engineering-studio#demo-design-loop" },
+      { text: "Qu'a-t-il livré chez Air France ?", href: "/work/air-france-ml" },
+      { text: "Est-il disponible en 2027 ?", href: "#contact" },
+    ],
+    askLabel: "Voir la réponse",
     headline: "Je construis des outils d'IA auxquels les ingénieurs peuvent **se fier**.",
     subline: "Agents LLM pour les outils d'ingénierie, la simulation et le test logiciel.",
     facts: [
@@ -87,6 +94,7 @@ export const fr: Dictionary = {
       tagline:
         "Un LLM propose des modifications de conception à partir d'un modèle SysML v2, un ingénieur valide, un code de physique simule, et [[un code ordinaire rend le verdict]]. Sur une voiture de cascade, la charge sur les pneus à l'atterrissage a baissé de **94 %** en quatre essais.", // src: story.md §2, §5
       size: "large",
+      steps: ["Lecture du modèle SysML…", "Simulation en cours…", "Charge pneus −94 %"], // src: story.md §2, §5
       cover: { kind: "media", media: { id: "es-clip-baseline" } },
       cardMetrics: [
         {
@@ -325,6 +333,7 @@ export const fr: Dictionary = {
       tagline:
         "Un LLM peut transformer du code en règle et se tromper. Exécuter chaque règle face au code d'origine a permis d'en repérer **13 fausses sur 14**, dont un arrondi qui change l'alerte d'un [[logiciel d'évitement de collision de la NASA]].", // src: AE-draft p.11
       size: "large",
+      steps: ["Écriture des Rule Cards…", "Test face au code…", "13 fausses sur 14 repérées"], // src: AE-draft p.11
       cover: { kind: "media", media: { id: "ae-demo" } },
       cardMetrics: [
         {
@@ -510,6 +519,7 @@ export const fr: Dictionary = {
       tagline:
         "Les règles métier laissaient de nombreuses lignes d'allocation de coûts non résolues. Deux classifieurs et un dashboard ont remplacé [[40 jours-homme]] de travail manuel par mois et fait économiser **100 k€** dès le premier déploiement.", // src: R-NV, R-TT
       size: "medium",
+      steps: ["Application des règles métier…", "Classement des lignes…", "100 k€ économisés"], // src: R-NV, R-TT
       cover: { kind: "chart", id: "af-before-after" },
       cardMetrics: [
         {
@@ -653,6 +663,7 @@ export const fr: Dictionary = {
       tagline:
         "Une plateforme web qu'un restaurant utilise aujourd'hui, avec suivi des commandes en temps réel et contrôle d'accès côté serveur, couverte par **740 tests unitaires et 85 tests de bout en bout**.", // src: R-NV
       size: "medium",
+      steps: ["Contrôle d'accès côté serveur…", "Exécution des tests…", "740 unitaires · 85 E2E"], // src: R-NV
       cover: { kind: "media", media: { id: "pe-desktop" } },
       cardMetrics: [
         {
@@ -768,6 +779,7 @@ export const fr: Dictionary = {
       tagline:
         "Deux projets d'équipe de cinq personnes : une étude de **2 592 simulations** sur les drones et les équipes de lutte contre les feux de forêt, et un module d'odométrie visuelle pour un bateau autonome.", // src: R-NV, R-TT, EAB p.43-44
       size: "medium",
+      steps: ["Préparation des scénarios d'incendie…", "Plan d'expériences en cours…", "2 592 simulations"], // src: R-NV, R-TT ; EAB p.43-44
       cover: { kind: "media", media: { id: "gc-waarden-1" } },
       cardMetrics: [
         {
@@ -1092,12 +1104,18 @@ export const fr: Dictionary = {
     github: "https://github.com/Neosilver09",
     copy: "Copier l'e-mail",
     copied: "Copié",
+    write: "Écrire à Anishan…",
+    writeLabel: "Écrire un e-mail à Anishan",
+    suggestions: ["Parler d'un poste en IA appliquée", "Poser une question sur Engineering Studio", "Prendre un café à Atlanta"],
   },
 
   footer: { line: "Anishan Sebanathan · Ingénierie aérospatiale, Georgia Tech" },
 
   ui: {
     abstract: "Résumé",
+    summarizing: "Synthèse en cours…",
+    overview: "Vue d'ensemble",
+    readDetails: "Lire le détail",
     problem: "Problème",
     built: "Ce que j'ai construit",
     result: "Résultat",

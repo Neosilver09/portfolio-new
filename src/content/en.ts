@@ -33,6 +33,13 @@ export const en = {
 
   hero: {
     prompt: "What does Anishan build?",
+    thinking: "Thinking…",
+    questions: [
+      { text: "Show me a working demo", href: "/work/engineering-studio#demo-design-loop" },
+      { text: "What did he ship at Air France?", href: "/work/air-france-ml" },
+      { text: "Is he available in 2027?", href: "#contact" },
+    ],
+    askLabel: "See the answer",
     headline: "I build AI tools engineers can **trust**.",
     subline: "LLM agents for engineering tools, simulation and software testing.",
     facts: [
@@ -85,6 +92,7 @@ export const en = {
       tagline:
         "An LLM proposes design changes from a SysML v2 model, an engineer approves, physics code runs, and [[plain code gives the verdict]]. On a stunt car, landing tire load fell by **94%** in four runs.", // src: story.md §2, §5
       size: "large",
+      steps: ["Reading the SysML model…", "Running the simulation…", "Tire load −94%"], // src: story.md §2, §5
       cover: { kind: "media", media: { id: "es-clip-baseline" } },
       cardMetrics: [
         {
@@ -323,6 +331,7 @@ export const en = {
       tagline:
         "An LLM can turn code into a rule and get it wrong. Running each rule against the original code caught **13 of 14** wrong ones, including a rounding change in [[NASA collision-avoidance software]].", // src: AE-draft p.11
       size: "large",
+      steps: ["Writing Rule Cards…", "Testing them against the code…", "13 of 14 wrong ones caught"], // src: AE-draft p.11
       cover: { kind: "media", media: { id: "ae-demo" } },
       cardMetrics: [
         {
@@ -508,6 +517,7 @@ export const en = {
       tagline:
         "Business rules left many cost-allocation rows unresolved. Two classifiers and a dashboard replaced [[40 person-days]] of monthly manual work and saved **€100K** in the first deployment.", // src: R-NV, R-TT
       size: "medium",
+      steps: ["Applying business rules…", "Classifying unresolved rows…", "€100K saved"], // src: R-NV, R-TT
       cover: { kind: "chart", id: "af-before-after" },
       cardMetrics: [
         {
@@ -651,6 +661,7 @@ export const en = {
       tagline:
         "A web platform that a live restaurant uses today, with real-time order tracking and server-side access control, covered by **740 unit and 85 end-to-end tests**.", // src: R-NV
       size: "medium",
+      steps: ["Checking server-side access…", "Running the test suites…", "740 unit · 85 E2E tests"], // src: R-NV
       cover: { kind: "media", media: { id: "pe-desktop" } },
       cardMetrics: [
         {
@@ -766,6 +777,7 @@ export const en = {
       tagline:
         "Two team projects with five people each: a **2,592-run** study of drones and firefighting teams in a wildfire simulation, and a visual-odometry module for an autonomous boat.", // src: R-NV, R-TT, EAB p.43-44
       size: "medium",
+      steps: ["Building wildfire scenarios…", "Running the designed experiment…", "2,592 runs"], // src: R-NV, R-TT; EAB p.43-44
       cover: { kind: "media", media: { id: "gc-waarden-1" } },
       cardMetrics: [
         {
@@ -1090,12 +1102,18 @@ export const en = {
     github: "https://github.com/Neosilver09",
     copy: "Copy email",
     copied: "Copied",
+    write: "Write to Anishan…",
+    writeLabel: "Email Anishan",
+    suggestions: ["Discuss an Applied AI role", "Ask about Engineering Studio", "Grab a coffee in Atlanta"],
   },
 
   footer: { line: "Anishan Sebanathan · Aerospace engineering, Georgia Tech" },
 
   ui: {
     abstract: "Abstract",
+    summarizing: "Summarizing…",
+    overview: "Overview",
+    readDetails: "Read the details",
     problem: "Problem",
     built: "What I built",
     result: "Result",

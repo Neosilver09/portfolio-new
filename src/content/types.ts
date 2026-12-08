@@ -133,6 +133,11 @@ export interface Project {
   tagline: string;
   /** Card size on the home page. */
   size: "large" | "medium";
+  /**
+   * Mini agent run at the bottom of the home card: two short working steps
+   * ("Reading the SysML model…"), then the result, reusing a sourced number.
+   */
+  steps: [string, string, string];
   cover: Visual;
   /** Two metrics shown on the home card. */
   cardMetrics: Metric[];
@@ -189,6 +194,15 @@ export interface Dictionary {
   hero: {
     /** The question typed into the glass prompt bar. */
     prompt: string;
+    /** Short status shown between the question and the answer, e.g. "Thinking…". */
+    thinking: string;
+    /**
+     * Questions the prompt bar cycles through after the answer. `href` is
+     * relative to the language root: "#contact", "/work/air-france-ml".
+     */
+    questions: { text: string; href: string }[];
+    /** Stable accessible name of the prompt bar's send link. */
+    askLabel: string;
     /** The streamed answer: headline, then subline. */
     headline: string;
     subline: string;
@@ -240,11 +254,23 @@ export interface Dictionary {
     github: string;
     copy: string;
     copied: string;
+    /** Placeholder of the glass message bar, e.g. "Write to Anishan…". */
+    write: string;
+    /** Stable accessible name of the message bar's mailto link. */
+    writeLabel: string;
+    /** Suggestions the bar cycles through; the shown one becomes the email subject. */
+    suggestions: string[];
   };
   footer: { line: string };
   /** Small interface words used by the case-study template and components. */
   ui: {
     abstract: string;
+    /** Status shown while the abstract streams in, e.g. "Summarizing…". */
+    summarizing: string;
+    /** Header of the Problem / What I built / Result card. */
+    overview: string;
+    /** Button of that card, to the first numbered part. */
+    readDetails: string;
     problem: string;
     built: string;
     result: string;

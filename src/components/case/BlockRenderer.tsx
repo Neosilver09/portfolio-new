@@ -96,12 +96,15 @@ export function BlockRenderer({
       );
 
     case "demo":
+      // `#demo-<id>` is the target of the hero's "Show me a working demo".
       return (
-        <FigureFrame n={numbers[0]} figureLabel={ui.figure} caption={block.caption} className={WIDE}>
-          <div className="p-3 sm:p-5">
-            <Demo id={block.id} lang={lang} />
-          </div>
-        </FigureFrame>
+        <div id={`demo-${block.id}`}>
+          <FigureFrame n={numbers[0]} figureLabel={ui.figure} caption={block.caption} className={WIDE}>
+            <div className="p-3 sm:p-5">
+              <Demo id={block.id} lang={lang} />
+            </div>
+          </FigureFrame>
+        </div>
       );
   }
 }

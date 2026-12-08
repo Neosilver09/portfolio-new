@@ -21,6 +21,18 @@ export const geistMono = Geist_Mono({
 
 export const fontVariables = `${newsreader.variable} ${inter.variable} ${geistMono.variable}`;
 
-/** Final state for reveal animations when JavaScript is off. */
-export const noJsCss =
-  "[data-reveal],.hero-in,.hero-type{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}.hero-caret{animation:none!important;opacity:0!important}";
+/**
+ * Final state for reveal and "AI" animations when JavaScript is off: every
+ * text is visible, streams are complete, skeletons resolved, runs finished.
+ */
+export const noJsCss = [
+  "[data-reveal],.hero-in,.hero-type{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}",
+  ".hero-caret,.hero-think{animation:none!important;opacity:0!important}",
+  "[data-stream] .sw{opacity:1!important;filter:none!important}",
+  "[data-stream] .hl{background-size:100% 100%!important}",
+  "[data-skel] .skel-val{opacity:1!important}[data-skel] .skel-bar{display:none!important}",
+  ".status-run .sp-label{opacity:0!important}.status-run .sp-result{opacity:1!important;transform:none!important}",
+  ".status-run .sp-check,[data-plan] .plan-check{stroke-dashoffset:0!important}",
+  ".status-run .run-node::after,.status-run .run-seg::after,[data-plan] .plan-box::before{transform:none!important}",
+  "[data-plan] .plan-item{opacity:1!important;transform:none!important}",
+].join("");

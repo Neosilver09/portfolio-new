@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Dictionary, Locale, Project } from "@/content/types";
+import { StatusRun } from "@/components/motion/StatusPill";
 import { RichText } from "@/components/ui/RichText";
 import { projectHueClass } from "@/lib/projectColors";
 import { VisualView } from "./VisualView";
@@ -54,6 +55,9 @@ export function ProjectCard({ project, lang, dict }: { project: Project; lang: L
             </div>
           ))}
         </dl>
+
+        {/* A mini agent run: two working steps, then the result (plays once in view). */}
+        <StatusRun steps={project.steps} className="mt-6" />
 
         <p className="mt-auto pt-6">
           <span className="inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-hue-ink">

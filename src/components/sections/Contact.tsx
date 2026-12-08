@@ -1,7 +1,9 @@
 import type { Dictionary } from "@/content/types";
 import { Reveal, RevealItem } from "@/components/motion/Reveal";
+import { StreamText } from "@/components/motion/StreamText";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { RichText } from "@/components/ui/RichText";
+import { ContactPrompt } from "./ContactPrompt";
 import { CopyEmail } from "./CopyEmail";
 
 export function Contact({ dict }: { dict: Dictionary }) {
@@ -17,15 +19,16 @@ export function Contact({ dict }: { dict: Dictionary }) {
         <RevealItem>
           <Eyebrow>{c.eyebrow}</Eyebrow>
         </RevealItem>
-        <RevealItem>
-          <h2 id="contact-title" className="mt-4 font-serif text-[2.75rem] leading-[1.02] tracking-[-0.03em] text-ink sm:text-[4.5rem]">
-            {c.title}
-          </h2>
-        </RevealItem>
+        <h2 id="contact-title" className="mt-4 font-serif text-[2.75rem] leading-[1.02] tracking-[-0.03em] text-ink sm:text-[4.5rem]">
+          <StreamText text={c.title} delay={160} step={70} total={420} />
+        </h2>
         <RevealItem as="p" className="mt-5 max-w-[38rem] text-lg leading-relaxed text-muted">
           <RichText text={c.text} />
         </RevealItem>
-        <RevealItem className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+        <RevealItem className="mt-8">
+          <ContactPrompt email={c.email} placeholder={c.write} label={c.writeLabel} suggestions={c.suggestions} />
+        </RevealItem>
+        <RevealItem className="mt-6 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
           <a
             href={`mailto:${c.email}`}
             className="font-mono text-[0.9375rem] break-all text-accent-ink underline decoration-accent/30 underline-offset-4 hover:decoration-accent sm:text-lg"

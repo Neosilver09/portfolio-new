@@ -1,9 +1,13 @@
 import type { ReactNode } from "react";
 import { Reveal, RevealItem } from "@/components/motion/Reveal";
+import { StreamText } from "@/components/motion/StreamText";
 import { Eyebrow } from "./Eyebrow";
 import { RichText } from "./RichText";
 
-/** Page section with the shared container, eyebrow, serif title and intro. */
+/**
+ * Page section with the shared container, eyebrow, serif title and intro.
+ * The title streams in word by word once, as it enters view.
+ */
 export function Section({
   id,
   eyebrow,
@@ -28,11 +32,9 @@ export function Section({
             <Eyebrow>{eyebrow}</Eyebrow>
           </RevealItem>
         )}
-        <RevealItem>
-          <h2 id={headingId} className="mt-3 font-serif text-[2rem] leading-[1.1] tracking-[-0.02em] text-ink sm:text-[2.75rem]">
-            {title}
-          </h2>
-        </RevealItem>
+        <h2 id={headingId} className="mt-3 font-serif text-[2rem] leading-[1.1] tracking-[-0.02em] text-ink sm:text-[2.75rem]">
+          <StreamText text={title} delay={120} step={55} total={480} />
+        </h2>
         {intro && (
           <RevealItem>
             <p className="mt-4 text-lg leading-relaxed text-muted">
