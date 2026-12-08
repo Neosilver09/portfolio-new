@@ -3,7 +3,9 @@ import { CountUp } from "@/components/motion/CountUp";
 import { StreamText } from "@/components/motion/StreamText";
 
 /**
- * Big mono number in ink (counts up), label, small source line.
+ * Big mono number (counts up), label, small source line. The number, a thin
+ * top bar and a soft glow (its colour reflection) take the context hue (a
+ * `hue-*` class on a parent); label and source stay neutral.
  * `generated`: the number resolves from a shimmering placeholder, then counts
  * up; the source line streams in afterwards, in mono (proof strip).
  */
@@ -31,10 +33,19 @@ export function MetricCard({
         glass ? "glass glass-rim" : "card"
       }`}
     >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-6 top-0 -z-10 h-[2px] rounded-full bg-gradient-to-r from-transparent via-hue to-transparent opacity-80"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-14 -left-10 -z-10 h-32 w-48 rounded-full"
+        style={{ background: "radial-gradient(closest-side, var(--hue-soft), transparent)" }}
+      />
       <CountUp
         value={metric.value}
         skeleton={generated}
-        className={`whitespace-nowrap font-mono font-medium leading-tight tracking-tight text-ink ${
+        className={`whitespace-nowrap font-mono font-medium leading-tight tracking-tight text-hue-ink ${
           size === "lg" ? lgSize : long ? "text-xl" : "text-2xl"
         }`}
       />

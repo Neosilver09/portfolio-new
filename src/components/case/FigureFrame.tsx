@@ -24,7 +24,7 @@ export function FigureFrame({
         <div className={glass ? "overflow-hidden rounded-[0.85rem] bg-surface" : ""}>{children}</div>
       </div>
       <figcaption className="mt-3 max-w-[68ch] px-1 text-sm leading-relaxed text-muted">
-        <span className="font-mono text-xs font-medium tracking-wide text-ink">
+        <span className="font-mono text-xs font-medium tracking-wide text-hue-ink">
           {figureLabel} {n}
         </span>
         <span aria-hidden="true"> — </span>

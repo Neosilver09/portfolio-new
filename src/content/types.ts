@@ -36,8 +36,8 @@ export type MediaId =
   | "ae-trace" // Workbench: trace witness of a mismatch
   | "ae-fig-testbed" // figure: the grid testbed
   // PilotEat
-  | "pe-desktop" // screenshot of piloteat.com, desktop
-  | "pe-mobile" // screenshot of piloteat.com, phone
+  | "pe-demo-en" // recording of the public demo, English
+  | "pe-demo-fr" // recording of the public demo, French
   // ASDL Grand Challenges (WAARDEN wildfire, SAAB)
   | "gc-waarden-1"
   | "gc-waarden-2"

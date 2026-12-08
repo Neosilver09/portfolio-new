@@ -1,9 +1,12 @@
 @import "tailwindcss";
 
 /*
- * Design tokens: "scientific content, AI skin", calm and mostly monochrome.
+ * Design tokens: "scientific content, AI skin", calm with a little colour.
  * Paper background, ink text, greys, white liquid glass and hairlines.
- * Colour only where it means something:
+ * Colour where it guides the eye:
+ *   - one hue per project (lib/projectColors.ts): its numbers, accent bar,
+ *     kicker, link, section numbers and a soft glow / rim (the "reflection");
+ *     one coloured focal point per block, text and headings stay ink;
  *   - one blue accent for links, focus and interactive states;
  *   - the AI gradient (warm orange -> pink -> purple -> blue) for AI moments
  *     only: the orb, the prompt bars' glow and the one headline word;
@@ -28,6 +31,28 @@
   --color-fail: #d2492a;
   --color-fail-ink: #a8381f;
   --color-fail-soft: #fbe9e4;
+
+  /*
+   * Highlight palette: one hue per project, used with intent on key facts.
+   * `-ink` is for text (>= 4.5:1 on paper, white and its own `-soft`),
+   * `-soft` for marker backgrounds, chips and glows, the bare hue (mid tone)
+   * for bars, dots and rims only (decorative, never text).
+   */
+  --color-blue: #2457d6;
+  --color-blue-ink: #1b43a8;
+  --color-blue-soft: #e8eefc;
+  --color-violet: #7c5cff;
+  --color-violet-ink: #5a35d6;
+  --color-violet-soft: #efeaff;
+  --color-teal: #14b8a6;
+  --color-teal-ink: #0b6b60;
+  --color-teal-soft: #dcf3ee;
+  --color-amber: #f59e0b;
+  --color-amber-ink: #9a4508;
+  --color-amber-soft: #fdf0dc;
+  --color-coral: #f26b45;
+  --color-coral-ink: #b23a12;
+  --color-coral-soft: #fde8df;
 
   /* The AI gradient, soft and luminous: decorative (orb, glow), never text. */
   --color-ai-1: #ff9d5c;
@@ -60,6 +85,11 @@
   --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Context hue: set by a `hue-*` class (project, job, skill group), blue by default. */
+  --color-hue: var(--hue);
+  --color-hue-ink: var(--hue-ink);
+  --color-hue-soft: var(--hue-soft);
 }
 
 /* ------------------------------------------------------------ base */
@@ -308,26 +338,94 @@
   }
 }
 
+/* ===================================================== highlight colour */
+
+@layer base {
+  :root {
+    --hue: var(--color-blue);
+    --hue-ink: var(--color-blue-ink);
+    --hue-soft: var(--color-blue-soft);
+  }
+}
+
+/* Set the context hue for everything inside (lib/projectColors.ts). */
+@utility hue-blue {
+  --hue: var(--color-blue);
+  --hue-ink: var(--color-blue-ink);
+  --hue-soft: var(--color-blue-soft);
+}
+@utility hue-violet {
+  --hue: var(--color-violet);
+  --hue-ink: var(--color-violet-ink);
+  --hue-soft: var(--color-violet-soft);
+}
+@utility hue-teal {
+  --hue: var(--color-teal);
+  --hue-ink: var(--color-teal-ink);
+  --hue-soft: var(--color-teal-soft);
+}
+@utility hue-amber {
+  --hue: var(--color-amber);
+  --hue-ink: var(--color-amber-ink);
+  --hue-soft: var(--color-amber-soft);
+}
+@utility hue-coral {
+  --hue: var(--color-coral);
+  --hue-ink: var(--color-coral-ink);
+  --hue-soft: var(--color-coral-soft);
+}
+
+/* A card whose rim lights up in the context hue on hover / focus within. */
+@utility rim-hue {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--hue) 60%, transparent),
+      color-mix(in srgb, var(--hue) 15%, transparent) 55%,
+      color-mix(in srgb, var(--hue) 45%, transparent)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s var(--ease-soft);
+    pointer-events: none;
+  }
+  &:hover::after,
+  &:focus-within::after {
+    opacity: 1;
+  }
+}
+
 /*
- * Inline emphasis from content strings (components/ui/RichText.tsx), one per
+ * Inline highlights from content strings (components/ui/RichText.tsx), one per
  * paragraph at most, on the single most decisive fact:
- * `**text**` -> .hl, ink, medium weight, a very faint neutral marker;
- * `[[text]]` -> .hl-ink, ink, medium weight.
+ * `**text**` -> .hl, a marker stroke in the context hue;
+ * `[[text]]` -> .hl-ink, coloured ink without background.
  */
 .hl {
-  color: var(--color-ink);
-  font-weight: 560;
+  color: var(--hue-ink);
+  font-weight: 500;
   background-color: transparent;
-  background-image: linear-gradient(rgb(26 26 26 / 0.065), rgb(26 26 26 / 0.065));
+  background-image: linear-gradient(var(--hue-soft), var(--hue-soft));
   background-repeat: no-repeat;
-  background-position: 0 88%;
-  background-size: 100% 0.38em;
+  background-position: 0 0;
+  background-size: 100% 100%;
+  padding: 0.04em 0.22em;
+  margin: 0 -0.08em;
+  border-radius: 0.32em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
 .hl-ink {
-  color: var(--color-ink);
-  font-weight: 560;
+  color: var(--hue-ink);
+  font-weight: 500;
 }
 
 /* ===================================================== AI motion
@@ -588,13 +686,13 @@
   opacity: 1;
   filter: none;
 }
-/* An emphasis draws its faint marker left to right just after its first word. */
+/* A highlight draws its marker left to right just after its first word. */
 [data-stream] .hl {
-  background-size: 0% 0.38em;
+  background-size: 0% 100%;
   transition: background-size 0.5s var(--ease-soft) calc(var(--d, 0ms) + 140ms);
 }
 [data-stream][data-shown] .hl {
-  background-size: 100% 0.38em;
+  background-size: 100% 100%;
 }
 
 /* ---- Skeleton -> number (components/motion/CountUp.tsx, `skeleton`). */
@@ -837,6 +935,10 @@
   stroke-dashoffset: 1;
   transition: stroke-dashoffset 0.35s var(--ease-soft) calc(var(--i, 0) * 160ms + 690ms);
 }
+/* The result row ticks in the project hue: one coloured tick, the rest ink. */
+.plan-item:last-child .plan-box::before {
+  background: var(--hue-ink);
+}
 [data-plan][data-shown] .plan-box::before {
   transform: none;
 }
@@ -930,7 +1032,7 @@
     filter: none !important;
   }
   [data-stream] .hl {
-    background-size: 100% 0.38em !important;
+    background-size: 100% 100% !important;
   }
   [data-skel] .skel-val {
     opacity: 1 !important;

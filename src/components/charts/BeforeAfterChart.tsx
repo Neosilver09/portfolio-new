@@ -44,12 +44,12 @@ export function BeforeAfterChart({ lang }: { lang: Locale }) {
           {/* after */}
           <div>
             <div className="mb-1.5 flex items-baseline justify-between gap-3">
-              <span className="font-mono text-xs uppercase tracking-[0.12em] text-accent-ink">{t.after}</span>
+              <span className="font-mono text-xs uppercase tracking-[0.12em] text-hue-ink">{t.after}</span>
               <span className="font-mono text-xs text-ink">{t.underThree}</span>
             </div>
             <div className="relative h-7 w-full rounded-md bg-paper ring-1 ring-line">
               <motion.div
-                className="h-full min-w-[3px] rounded-md bg-accent"
+                className="h-full min-w-[3px] rounded-md bg-hue"
                 style={{ width: `${afterFrac * 100}%` }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: show ? 1 : 0 }}
@@ -74,7 +74,7 @@ export function BeforeAfterChart({ lang }: { lang: Locale }) {
       <div className="mt-5 flex flex-col gap-3 border-t border-line pt-4 @md:flex-row @md:items-center @md:justify-between">
         <p className="font-mono text-xs leading-relaxed text-muted">{t.note(AF.personDaysPerMonth, AF.hoursPerDay, beforeH)}</p>
         <motion.span
-          className="inline-flex w-fit items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-sm text-accent-ink"
+          className="inline-flex w-fit items-center gap-2 rounded-full bg-hue-soft px-3 py-1 text-sm text-hue-ink"
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: show ? 1 : 0, y: show ? 0 : 4 }}
           transition={{ duration: d * 0.5, delay: d * 1.1 }}

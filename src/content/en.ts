@@ -662,7 +662,7 @@ export const en = {
         "A web platform that a live restaurant uses today, with real-time order tracking and server-side access control, covered by **740 unit and 85 end-to-end tests**.", // src: R-NV
       size: "medium",
       steps: ["Checking server-side access…", "Running the test suites…", "740 unit · 85 E2E tests"], // src: R-NV
-      cover: { kind: "media", media: { id: "pe-desktop" } },
+      cover: { kind: "media", media: { id: "pe-demo-en" } },
       cardMetrics: [
         {
           value: "740", // src: R-NV
@@ -678,6 +678,7 @@ export const en = {
         period: "Live now",
         stack: ["Angular", "TypeScript", "PostgreSQL", "Docker"], // src: R-NV
       },
+      heroMedia: { id: "pe-demo-en" },
       abstract:
         "PilotEat is a multi-tenant web platform for restaurants. It is live at piloteat.com and used by a real restaurant. Access control is enforced on the server, orders are tracked in real time, and the code is covered by **740 unit tests and 85 end-to-end tests**.", // src: R-NV
       summary: {
@@ -738,14 +739,6 @@ export const en = {
                 "The platform is live at piloteat.com and used by a live restaurant. It is covered by **740 unit tests and 85 end-to-end tests**.", // src: R-NV
               ],
             },
-            {
-              type: "figure",
-              media: [
-                { id: "pe-desktop", caption: "piloteat.com on a desktop screen." },
-                { id: "pe-mobile", caption: "The same site on a phone." },
-              ],
-              layout: "grid",
-            },
           ],
         },
         {
@@ -761,7 +754,10 @@ export const en = {
           ],
         },
       ],
-      links: [{ label: "Visit piloteat.com", href: "https://piloteat.com" }],
+      links: [
+        { label: "Try the live demo", href: "https://www.piloteat.com/en/demo" },
+        { label: "Visit piloteat.com", href: "https://piloteat.com" },
+      ],
       seo: {
         title: "PilotEat: multi-tenant restaurant SaaS | Anishan Sebanathan",
         description:

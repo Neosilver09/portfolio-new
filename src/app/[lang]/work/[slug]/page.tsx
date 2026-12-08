@@ -12,6 +12,7 @@ import { MediaView } from "@/components/media/MediaView";
 import { Reveal, RevealItem } from "@/components/motion/Reveal";
 import { MetricCard } from "@/components/ui/MetricCard";
 import { numberFigures } from "@/lib/figures";
+import { projectHueClass } from "@/lib/projectColors";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -67,7 +68,7 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
   const next = dict.projects[(i + 1) % dict.projects.length];
 
   return (
-    <article className="mx-auto w-full max-w-[1120px] px-5 sm:px-8">
+    <article className={`${projectHueClass(project.slug)} mx-auto w-full max-w-[1120px] px-5 sm:px-8`}>
       <CaseHeader project={project} lang={lang} ui={ui} />
       <Abstract project={project} ui={ui} />
 
@@ -96,6 +97,19 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
         >
           <MediaView id={project.heroMedia.id} lang={lang} ui={ui} sizes="(min-width: 1024px) 960px, 100vw" quality={85} eager />
         </FigureFrame>
+      )}
+
+      {/* The first link (e.g. a live demo) right under the main video, so it is seen next to what it shows. */}
+      {project.heroMedia && project.links[0] && (
+        <div className="mx-auto w-full max-w-[60rem] pb-8">
+          <a
+            href={project.links[0].href}
+            rel="noopener"
+            className="inline-flex h-11 items-center gap-2 rounded-pill bg-ink px-5 text-[0.9375rem] font-medium text-paper shadow-[0_8px_24px_-12px_rgb(26_26_26/0.6)] transition-transform duration-300 ease-soft hover:-translate-y-0.5"
+          >
+            {project.links[0].label} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       )}
 
       {project.parts.map((part, p) => (

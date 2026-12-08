@@ -14,7 +14,8 @@ export function CaseHeader({ project, lang, ui }: { project: Project; lang: Loca
           <span aria-hidden="true">←</span> {ui.backToWork}
         </Link>
       </div>
-      <p className="label-mono mt-8 text-muted">
+      <p className="label-mono mt-8 inline-flex items-center gap-3 text-hue-ink">
+        <span aria-hidden="true" className="inline-block h-[3px] w-8 rounded-full bg-hue" />
         {project.kicker}
       </p>
       <div>

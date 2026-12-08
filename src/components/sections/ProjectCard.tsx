@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Dictionary, Locale, Project } from "@/content/types";
 import { StatusRun } from "@/components/motion/StatusPill";
 import { RichText } from "@/components/ui/RichText";
+import { projectHueClass } from "@/lib/projectColors";
 import { VisualView } from "./VisualView";
 
 export function ProjectCard({ project, lang, dict }: { project: Project; lang: Locale; dict: Dictionary }) {
@@ -12,7 +13,7 @@ export function ProjectCard({ project, lang, dict }: { project: Project; lang: L
   return (
     <article
       aria-labelledby={titleId}
-      className={`card group relative flex h-full flex-col overflow-hidden rounded-card transition-[transform,box-shadow,border-color] duration-500 ease-soft hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_0_0_1px_rgb(255_255_255),0_24px_48px_-28px_rgb(16_24_40/0.3)] focus-within:border-line-strong ${
+      className={`${projectHueClass(project.slug)} card rim-hue group relative flex h-full flex-col overflow-hidden rounded-card transition-[transform,box-shadow] duration-500 ease-soft hover:-translate-y-1 hover:shadow-[0_24px_48px_-26px_color-mix(in_srgb,var(--hue)_40%,transparent)] ${
         large ? "lg:grid lg:grid-cols-[1.25fr_1fr]" : ""
       }`}
     >
@@ -32,7 +33,8 @@ export function ProjectCard({ project, lang, dict }: { project: Project; lang: L
       </div>
 
       <div className={`relative flex flex-1 flex-col p-6 ${large ? "sm:p-8 lg:order-1" : ""}`}>
-        <p className="label-mono text-muted">{project.kicker}</p>
+        <span aria-hidden="true" className={`absolute top-0 h-[3px] w-14 rounded-b-full bg-hue ${large ? "left-6 sm:left-8" : "left-6"}`} />
+        <p className="label-mono text-hue-ink">{project.kicker}</p>
         <h3
           id={titleId}
           className={`mt-3 font-serif leading-[1.15] tracking-[-0.015em] text-ink ${large ? "text-[1.75rem] sm:text-[2rem]" : "text-[1.5rem]"}`}
@@ -49,7 +51,7 @@ export function ProjectCard({ project, lang, dict }: { project: Project; lang: L
           {project.cardMetrics.map((m) => (
             <div key={m.label} className="flex flex-col-reverse justify-end border-t border-line pt-3">
               <dt className="mt-1 text-sm leading-snug text-muted">{m.label}</dt>
-              <dd className={`whitespace-nowrap font-mono font-medium tracking-tight text-ink ${m.value.length > 8 ? "text-base" : "text-xl"}`}>{m.value}</dd>
+              <dd className={`whitespace-nowrap font-mono font-medium tracking-tight text-hue-ink ${m.value.length > 8 ? "text-base" : "text-xl"}`}>{m.value}</dd>
             </div>
           ))}
         </dl>
@@ -58,7 +60,7 @@ export function ProjectCard({ project, lang, dict }: { project: Project; lang: L
         <StatusRun steps={project.steps} className="mt-6" />
 
         <p className="mt-auto pt-6">
-          <span className="inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-ink">
+          <span className="inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-hue-ink">
             {dict.work.readMore}
             <span aria-hidden="true" className="transition-transform duration-300 ease-soft group-hover:translate-x-1">
               →

@@ -664,7 +664,7 @@ export const fr: Dictionary = {
         "Une plateforme web qu'un restaurant utilise aujourd'hui, avec suivi des commandes en temps réel et contrôle d'accès côté serveur, couverte par **740 tests unitaires et 85 tests de bout en bout**.", // src: R-NV
       size: "medium",
       steps: ["Contrôle d'accès côté serveur…", "Exécution des tests…", "740 unitaires · 85 E2E"], // src: R-NV
-      cover: { kind: "media", media: { id: "pe-desktop" } },
+      cover: { kind: "media", media: { id: "pe-demo-fr" } },
       cardMetrics: [
         {
           value: "740", // src: R-NV
@@ -680,6 +680,7 @@ export const fr: Dictionary = {
         period: "En ligne",
         stack: ["Angular", "TypeScript", "PostgreSQL", "Docker"], // src: R-NV
       },
+      heroMedia: { id: "pe-demo-fr" },
       abstract:
         "PilotEat est une plateforme web multi-tenant pour les restaurants. Elle est en ligne sur piloteat.com et utilisée par un vrai restaurant. Le contrôle d'accès est appliqué côté serveur, les commandes sont suivies en temps réel, et le code est couvert par **740 tests unitaires et 85 tests de bout en bout**.", // src: R-NV
       summary: {
@@ -740,14 +741,6 @@ export const fr: Dictionary = {
                 "La plateforme est en ligne sur piloteat.com et utilisée par un restaurant réel. Elle est couverte par **740 tests unitaires et 85 tests de bout en bout**.", // src: R-NV
               ],
             },
-            {
-              type: "figure",
-              media: [
-                { id: "pe-desktop", caption: "piloteat.com sur un écran d'ordinateur." },
-                { id: "pe-mobile", caption: "Le même site sur un téléphone." },
-              ],
-              layout: "grid",
-            },
           ],
         },
         {
@@ -763,7 +756,10 @@ export const fr: Dictionary = {
           ],
         },
       ],
-      links: [{ label: "Visiter piloteat.com", href: "https://piloteat.com" }],
+      links: [
+        { label: "Essayer la démo en ligne", href: "https://www.piloteat.com/demo" },
+        { label: "Visiter piloteat.com", href: "https://piloteat.com" },
+      ],
       seo: {
         title: "PilotEat : SaaS multi-tenant pour restaurants | Anishan Sebanathan",
         description:

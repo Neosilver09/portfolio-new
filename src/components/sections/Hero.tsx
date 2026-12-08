@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import type { Dictionary, Locale } from "@/content/types";
 import { RichSegments, parseRich, type RichSegment } from "@/components/ui/RichText";
+import { heroFactHues, hueClass } from "@/lib/projectColors";
 import { HeroPrompt } from "./HeroPrompt";
 
 // Timeline in ms from first paint. Pure CSS (globals.css, `.morph-line`,
@@ -101,7 +102,7 @@ export function Hero({
             {hero.facts.map((f, i) => (
               <li
                 key={f}
-                className="hero-in inline-flex items-center rounded-pill border border-line bg-surface/80 px-3 py-1.5 font-mono text-xs text-ink/80 [&_.hl]:bg-none [&_.hl]:font-semibold [&_.hl]:text-ink"
+                className={`${hueClass[heroFactHues[i] ?? "blue"]} hero-in inline-flex items-center rounded-pill border bg-hue-soft ${i === 0 ? "border-hue/45" : "border-hue/25"} px-3 py-1.5 font-mono text-xs text-hue-ink [&_.hl]:m-0 [&_.hl]:bg-none [&_.hl]:p-0 [&_.hl]:font-semibold`}
                 style={at(FACTS_START + i * FACT_MS)}
               >
                 <span>

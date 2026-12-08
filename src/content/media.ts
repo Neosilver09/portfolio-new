@@ -171,23 +171,28 @@ export const media: Record<MediaId, MediaAsset> = {
     alt: { en: "Figure of the grid testbed used for the experiments.", fr: "Figure du banc d'essai sur grille utilisé pour les expériences." },
     caption: { en: "The grid testbed used to compare the code with the AI rule", fr: "Le banc d'essai sur grille utilisé pour comparer le code et la règle de l'IA" },
   },
-  "pe-desktop": {
-    kind: "image",
-    src: "/media/piloteat/desktop.webp",
+  // Screen recordings of the public demo (piloteat.com/en/demo and /demo), phone number masked.
+  "pe-demo-en": {
+    kind: "video",
+    src: "/media/piloteat/demo-en.mp4",
+    srcSmall: "/media/piloteat/demo-en-sm.mp4", // 800 px wide, 272,617 bytes
+    poster: "/media/piloteat/demo-en-poster.jpg",
     width: 1440,
-    height: 900,
-    bytes: 68630,
-    alt: { en: "The piloteat.com home page on desktop: a restaurant ordering site on a phone and the kitchen screen on a tablet.", fr: "La page d'accueil de piloteat.com sur ordinateur : un site de commande de restaurant sur téléphone et l'écran de cuisine sur tablette." },
-    caption: { en: "The public home page of PilotEat on desktop", fr: "La page d'accueil publique de PilotEat sur ordinateur" },
+    height: 812,
+    bytes: 921042,
+    alt: { en: "A guided demo of PilotEat: a customer adds a dish and pays on a phone, then the kitchen tablet receives the order, accepts it, marks it ready and hands it over.", fr: "Démo guidée de PilotEat : un client ajoute un plat et paie sur son téléphone, puis la tablette de cuisine reçoit la commande, la prend en charge, la marque prête et la remet au client." },
+    caption: { en: "The public demo at piloteat.com: an order goes from the customer's phone to the kitchen tablet", fr: "La démo publique de piloteat.com : une commande passe du téléphone du client à la tablette de cuisine" },
   },
-  "pe-mobile": {
-    kind: "image",
-    src: "/media/piloteat/mobile.webp",
-    width: 1000,
-    height: 1710,
-    bytes: 95484,
-    alt: { en: "The piloteat.com home page on a phone.", fr: "La page d'accueil de piloteat.com sur téléphone." },
-    caption: { en: "The public home page of PilotEat on a phone", fr: "La page d'accueil publique de PilotEat sur téléphone" },
+  "pe-demo-fr": {
+    kind: "video",
+    src: "/media/piloteat/demo-fr.mp4",
+    srcSmall: "/media/piloteat/demo-fr-sm.mp4", // 800 px wide, 289,253 bytes
+    poster: "/media/piloteat/demo-fr-poster.jpg",
+    width: 1440,
+    height: 812,
+    bytes: 978122,
+    alt: { en: "A guided demo of PilotEat: a customer adds a dish and pays on a phone, then the kitchen tablet receives the order, accepts it, marks it ready and hands it over.", fr: "Démo guidée de PilotEat : un client ajoute un plat et paie sur son téléphone, puis la tablette de cuisine reçoit la commande, la prend en charge, la marque prête et la remet au client." },
+    caption: { en: "The public demo at piloteat.com: an order goes from the customer's phone to the kitchen tablet", fr: "La démo publique de piloteat.com : une commande passe du téléphone du client à la tablette de cuisine" },
   },
   "gc-waarden-1": {
     kind: "video",
