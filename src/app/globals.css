@@ -1,78 +1,1066 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens: "scientific content, AI skin", calm with a little colour.
+ * Paper background, ink text, greys, white liquid glass and hairlines.
+ * Colour where it guides the eye:
+ *   - one hue per project (lib/projectColors.ts): its numbers, accent bar,
+ *     kicker, link, section numbers and a soft glow / rim (the "reflection");
+ *     one coloured focal point per block, text and headings stay ink;
+ *   - one blue accent for links, focus and interactive states;
+ *   - the AI gradient (warm orange -> pink -> purple -> blue) for AI moments
+ *     only: the orb, the prompt bars' glow and the one headline word;
+ *   - green / red for PASS / FAIL.
+ * Fonts come from next/font in app/[lang]/layout.tsx:
+ *   --font-newsreader (serif headings), --font-inter (text), --font-geist-mono (numbers, labels).
+ */
+@theme {
+  --color-paper: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-ink: #1a1a1a;
+  --color-muted: #5f5e5a; /* body-secondary text, >= 4.5:1 on paper */
+  --color-faint: #8a8984; /* decorative only, never for essential text */
+  --color-line: #e4e2dc;
+  --color-line-strong: #cfccc4;
+  --color-accent: #2457d6;
+  --color-accent-ink: #1b43a8; /* accent used as text on paper */
+  --color-accent-soft: #e8eefc;
+  --color-pass: #0f9d7a;
+  --color-pass-ink: #0b6e55;
+  --color-pass-soft: #e3f5ef;
+  --color-fail: #d2492a;
+  --color-fail-ink: #a8381f;
+  --color-fail-soft: #fbe9e4;
+
+  /*
+   * Highlight palette: one hue per project, used with intent on key facts.
+   * `-ink` is for text (>= 4.5:1 on paper, white and its own `-soft`),
+   * `-soft` for marker backgrounds, chips and glows, the bare hue (mid tone)
+   * for bars, dots and rims only (decorative, never text).
+   */
+  --color-blue: #2457d6;
+  --color-blue-ink: #1b43a8;
+  --color-blue-soft: #e8eefc;
+  --color-violet: #7c5cff;
+  --color-violet-ink: #5a35d6;
+  --color-violet-soft: #efeaff;
+  --color-teal: #14b8a6;
+  --color-teal-ink: #0b6b60;
+  --color-teal-soft: #dcf3ee;
+  --color-amber: #f59e0b;
+  --color-amber-ink: #9a4508;
+  --color-amber-soft: #fdf0dc;
+  --color-coral: #f26b45;
+  --color-coral-ink: #b23a12;
+  --color-coral-soft: #fde8df;
+
+  /* The AI gradient, soft and luminous: decorative (orb, glow), never text. */
+  --color-ai-1: #ff9d5c;
+  --color-ai-2: #ff5fa2;
+  --color-ai-3: #a66bff;
+  --color-ai-4: #4d8dff;
+
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  /* A soft spring: a hint of overshoot, settled by ~60%. */
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1.05);
+
+  --animate-shimmer: shimmer 2s linear infinite;
+
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(0, 0.06 2%, 0.23 5%, 0.5 10%, 0.74 16%, 0.89 23%, 0.97 31%, 1.012 40%, 1.018 50%, 1.006 66%, 1);
+  }
+}
+
 @theme inline {
-  --font-mono: ui-monospace, "SF Mono", "Fira Code", Consolas, monospace;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Context hue: set by a `hue-*` class (project, job, skill group), blue by default. */
+  --color-hue: var(--hue);
+  --color-hue-ink: var(--hue-ink);
+  --color-hue-soft: var(--hue-soft);
 }
 
-*, *::before, *::after { box-sizing: border-box; }
+/* ------------------------------------------------------------ base */
 
-html { scroll-behavior: smooth; background: #050505; }
-
-body {
-  background: #050505;
-  color: #f0f0f0;
-  font-family: ui-monospace, "SF Mono", "Fira Code", Consolas, monospace;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    /* Landscape notch (viewport-fit=cover). */
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /* Anchors land below the floating nav (and the notch). */
+  [id] {
+    scroll-margin-top: calc(6rem + env(safe-area-inset-top, 0px));
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a, button, summary, [role="button"] {
+    touch-action: manipulation;
+  }
 }
 
-::-webkit-scrollbar { width: 3px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 2px; }
+/* ------------------------------------------------------- utilities */
 
-@keyframes radar-ring {
-  0%   { opacity: 0; transform: scale(0.3); }
-  20%  { opacity: 0.07; }
-  100% { opacity: 0; transform: scale(2.2); }
+/*
+ * Liquid glass (iOS 26 style, done quietly): translucent white over a blur
+ * that also lifts saturation, a bright specular top edge, a soft inner rim
+ * and a very soft shadow. Add `glass-rim` for the lensing edge.
+ * Phones get a near-opaque fill without blur (cheaper to scroll); the blur
+ * starts at md. `glass-live` keeps the real blur on phones too: only for the
+ * small elements (nav, prompt bars). Never glass inside glass.
+ */
+@utility glass {
+  background: rgb(255 255 255 / 0.9);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 0 0 1px rgb(255 255 255 / 0.28),
+    inset 0 -6px 12px -10px rgb(16 24 40 / 0.08),
+    0 1px 2px rgb(16 24 40 / 0.04),
+    0 10px 30px -14px rgb(16 24 40 / 0.16);
+  @media (width >= 48rem) {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.66), rgb(255 255 255 / 0.5));
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+  }
+}
+@utility glass-live {
+  &.glass {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.84), rgb(255 255 255 / 0.72));
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(180%);
+  }
 }
 
-@keyframes glitch-snap {
-  0%, 80%, 100% { transform: translate(0) skew(0deg);       color: #f0f0f0; filter: none; }
-  82%            { transform: translate(-3px,1px) skew(-1deg); color: #4f8ef7; filter: hue-rotate(180deg) brightness(1.4); }
-  85%            { transform: translate(2px,-1px);            color: #00d4aa; }
-  88%            { transform: translate(-1px,0);              color: #f0f0f0; filter: none; }
+/* Lensing edge: a 1px gradient border, light top-left, darker bottom-right. */
+@utility glass-rim {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      140deg,
+      rgb(255 255 255 / 1) 0%,
+      rgb(255 255 255 / 0.55) 30%,
+      rgb(26 26 26 / 0.06) 62%,
+      rgb(26 26 26 / 0.14) 100%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
 }
 
-@keyframes fade-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+/* A quiet content card: solid white and a hairline, a light rim on hover. */
+@utility card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.04);
 }
 
-@keyframes orbit-cw  { from { transform: rotate(0deg);    } to { transform: rotate(360deg);  } }
-@keyframes orbit-ccw { from { transform: rotate(0deg);    } to { transform: rotate(-360deg); } }
-@keyframes blink-dot  { 0%, 100% { opacity: 1;   } 50% { opacity: 0.2;  } }
-@keyframes star-pulse { 0%, 100% { opacity: 0.9; transform: scale(1);    }
-                        50%       { opacity: 0.3; transform: scale(0.85); } }
-
-@keyframes scanline {
-  0%   { top: -2px;  opacity: 0;    }
-  8%   { opacity: 0.12; }
-  92%  { opacity: 0.12; }
-  100% { top: 100%;  opacity: 0;    }
+/* "Thinking" sheen on text (AI is working). */
+@utility text-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-muted) 0%,
+    var(--color-muted) 35%,
+    var(--color-ink) 50%,
+    var(--color-muted) 65%,
+    var(--color-muted) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-shimmer);
 }
 
-@keyframes shimmer-line {
-  0%   { background-position: 200% 0;  }
-  100% { background-position: -200% 0; }
+/* The AI gradient in deep, text-safe inks (each stop >= 4.8:1 on paper):
+   only for the one highlighted headline word. */
+@utility text-ai-ink {
+  background-image: linear-gradient(100deg, #b4501f 0%, #b8306f 38%, #7440d8 70%, #2c5fd6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-@keyframes float-particle {
-  0%, 100% { transform: translateY(0px);  opacity: 1;   }
-  50%       { transform: translateY(-12px); opacity: 0.4; }
+/* Fallback when the browser cannot blur behind elements. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgb(255 255 255 / 0.94) !important;
+  }
 }
-
-@keyframes data-stream {
-  0%   { opacity: 0; transform: translateY(-8px); }
-  20%  { opacity: 1; }
-  80%  { opacity: 1; }
-  100% { opacity: 0; transform: translateY(8px);  }
-}
-
-.glitch-end { animation: glitch-snap 0.25s ease forwards; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===================================================== page additions */
+
+@theme {
+  --animate-page-in: page-in 0.55s var(--ease-soft) backwards;
+
+  @keyframes page-in {
+    from { opacity: 0; transform: translate3d(0, 6px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Visually hidden, still read by screen readers. */
+@utility sr-only-focusable {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  &:focus-visible {
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+}
+
+/* Mono label: small, tracked, upper case. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Reveal on scroll (components/motion/Reveal.tsx): fade + small rise on
+   phones, plus a light blur from md up. */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 0.6s var(--ease-soft),
+    transform 0.6s var(--ease-soft);
+}
+@media (width >= 48rem) {
+  [data-reveal] {
+    filter: blur(4px);
+    transition:
+      opacity 0.6s var(--ease-soft),
+      filter 0.6s var(--ease-soft),
+      transform 0.6s var(--ease-soft);
+  }
+}
+[data-reveal][data-shown] {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+/*
+ * Hero answer (components/sections/Hero.tsx). CSS only, so it plays from first
+ * paint: the question morphs in, then each piece fades and rises in, with a
+ * short blur on the headline words from md up. Delays are inline styles.
+ */
+@keyframes hero-in {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-in-blur {
+  from { opacity: 0; filter: blur(6px); transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; filter: none; transform: none; }
+}
+.hero-in {
+  animation: hero-in 0.4s var(--ease-soft) both;
+}
+@media (width >= 48rem) {
+  .hero-word {
+    animation-name: hero-in-blur;
+  }
+}
+
+/* Under reduced motion, everything is in its final state at once. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  .hero-in {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
+/* ===================================================== highlight colour */
+
+@layer base {
+  :root {
+    --hue: var(--color-blue);
+    --hue-ink: var(--color-blue-ink);
+    --hue-soft: var(--color-blue-soft);
+  }
+}
+
+/* Set the context hue for everything inside (lib/projectColors.ts). */
+@utility hue-blue {
+  --hue: var(--color-blue);
+  --hue-ink: var(--color-blue-ink);
+  --hue-soft: var(--color-blue-soft);
+}
+@utility hue-violet {
+  --hue: var(--color-violet);
+  --hue-ink: var(--color-violet-ink);
+  --hue-soft: var(--color-violet-soft);
+}
+@utility hue-teal {
+  --hue: var(--color-teal);
+  --hue-ink: var(--color-teal-ink);
+  --hue-soft: var(--color-teal-soft);
+}
+@utility hue-amber {
+  --hue: var(--color-amber);
+  --hue-ink: var(--color-amber-ink);
+  --hue-soft: var(--color-amber-soft);
+}
+@utility hue-coral {
+  --hue: var(--color-coral);
+  --hue-ink: var(--color-coral-ink);
+  --hue-soft: var(--color-coral-soft);
+}
+
+/* A card whose rim lights up in the context hue on hover / focus within. */
+@utility rim-hue {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--hue) 60%, transparent),
+      color-mix(in srgb, var(--hue) 15%, transparent) 55%,
+      color-mix(in srgb, var(--hue) 45%, transparent)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s var(--ease-soft);
+    pointer-events: none;
+  }
+  &:hover::after,
+  &:focus-within::after {
+    opacity: 1;
+  }
+}
+
+/*
+ * Inline highlights from content strings (components/ui/RichText.tsx), one per
+ * paragraph at most, on the single most decisive fact:
+ * `**text**` -> .hl, a marker stroke in the context hue;
+ * `[[text]]` -> .hl-ink, coloured ink without background.
+ */
+.hl {
+  color: var(--hue-ink);
+  font-weight: 500;
+  background-color: transparent;
+  background-image: linear-gradient(var(--hue-soft), var(--hue-soft));
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 100% 100%;
+  padding: 0.04em 0.22em;
+  margin: 0 -0.08em;
+  border-radius: 0.32em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.hl-ink {
+  color: var(--hue-ink);
+  font-weight: 500;
+}
+
+/* ===================================================== AI motion
+ *
+ * "Generated" motion, used where something is read, worked on or answered.
+ * Everything plays once when it enters the viewport (components/motion/
+ * observe.ts sets `data-shown`), except the bits that are working right now.
+ * Final states are forced without JavaScript (fonts.ts noJsCss) and under
+ * reduced motion (end of this block). Only transform, opacity, filter (short
+ * word blur, md up, set statically on the orb blobs), background-position/
+ * size, clip-path and stroke-dashoffset are animated.
+ */
+
+@keyframes shimmer-pass {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+@keyframes spin {
+  to { transform: rotate(1turn); }
+}
+@keyframes spin-rev {
+  to { transform: rotate(-1turn); }
+}
+
+/*
+ * ---- AiOrb (components/motion/AiOrb.tsx): a small glass sphere with three
+ * soft colour blobs inside. The blobs drift on constant, never-restarted CSS
+ * rotations at different speeds (a fluid mesh look); the blur is static on
+ * each blob. JavaScript only eases the playback rate of those animations
+ * (slow when idle, faster while thinking) and pauses them off-screen.
+ */
+.ai-orb {
+  --s: 18px;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 60%, #f3e9ff, #e5ecff);
+  box-shadow:
+    0 0 0 0.5px rgb(26 26 26 / 0.08),
+    0 1px 3px rgb(16 24 40 / 0.16);
+  /* Safari clips transformed children to the radius only with this. */
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+.orb-field {
+  position: absolute;
+  inset: -25%;
+  animation: spin 9s linear infinite;
+  will-change: transform;
+}
+.orb-blob {
+  position: absolute;
+  width: 62%;
+  height: 62%;
+  border-radius: 999px;
+  filter: blur(calc(var(--s) * 0.1));
+  will-change: transform;
+}
+.orb-blob:nth-child(1) {
+  top: 8%;
+  left: 10%;
+  background: radial-gradient(closest-side, var(--color-ai-1), rgb(255 157 92 / 0));
+  transform-origin: 70% 75%;
+  animation: spin 6.5s linear infinite;
+}
+.orb-blob:nth-child(2) {
+  top: 30%;
+  left: 34%;
+  background: radial-gradient(closest-side, var(--color-ai-2), rgb(255 95 162 / 0));
+  transform-origin: 20% 30%;
+  animation: spin-rev 7.7s linear infinite;
+}
+.orb-blob:nth-child(3) {
+  top: 34%;
+  left: 4%;
+  width: 72%;
+  height: 72%;
+  background: radial-gradient(closest-side, var(--color-ai-4), rgb(77 141 255 / 0) 92%);
+  transform-origin: 60% 20%;
+  animation: spin 5.3s linear infinite;
+}
+/* The purple base that the blobs drift over. */
+.orb-field::before {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, var(--color-ai-3), rgb(166 107 255 / 0.25));
+}
+/* Glass: specular highlight on top, a soft shade below, a light inner rim. */
+.ai-orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 58% 40% at 42% 18%, rgb(255 255 255 / 0.92) 0 18%, rgb(255 255 255 / 0.32) 55%, transparent 100%),
+    radial-gradient(circle at 50% 45%, transparent 58%, rgb(60 30 90 / 0.16) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.45),
+    inset 0 -1px 2px rgb(16 24 40 / 0.12);
+}
+/* Small orbs (demos, case pages, headers): calmer, a little less colour. */
+.ai-orb[data-calm] .orb-field {
+  opacity: 0.86;
+}
+
+/*
+ * ---- AI prompt bar (HeroPrompt, ContactPrompt): an Apple-Intelligence-like
+ * edge glow while thinking. A conic gradient square, larger than the bar,
+ * turns behind a 1.5px ring mask (compositor only: a transform); a static,
+ * blurred gradient underneath gives a faint bloom. Both fade with opacity.
+ */
+.ai-bar {
+  position: relative;
+  isolation: isolate;
+}
+.ai-glow,
+.ai-bloom {
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.42s var(--ease-soft);
+}
+.ai-glow {
+  inset: -1px;
+  z-index: 2;
+  overflow: hidden;
+  padding: 1.75px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.ai-glow::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100% + 4rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--color-ai-1),
+    var(--color-ai-2) 25%,
+    var(--color-ai-3) 50%,
+    var(--color-ai-4) 72%,
+    var(--color-ai-1)
+  );
+  animation: spin 2.6s linear infinite;
+  animation-play-state: paused;
+}
+.ai-bloom {
+  inset: 2px 3%;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--color-ai-1), var(--color-ai-2) 35%, var(--color-ai-3) 65%, var(--color-ai-4));
+  filter: blur(14px);
+}
+.ai-bar[data-glow] .ai-glow::before {
+  animation-play-state: running;
+}
+.ai-bar[data-thinking] .ai-glow {
+  opacity: 1;
+}
+.ai-bar[data-thinking] .ai-bloom {
+  opacity: 0.22;
+}
+/* First answer of the hero: the glow plays from first paint, CSS only. */
+@keyframes glow-intro {
+  0% { opacity: 0; }
+  25%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes bloom-intro {
+  0% { opacity: 0; }
+  25%, 70% { opacity: 0.22; }
+  100% { opacity: 0; }
+}
+.ai-bar[data-intro] .ai-glow {
+  animation: glow-intro 1.5s linear 0.15s both;
+}
+.ai-bar[data-intro] .ai-bloom {
+  animation: bloom-intro 1.5s linear 0.15s both;
+}
+.ai-bar[data-intro] .ai-glow::before {
+  animation-play-state: running;
+}
+
+/*
+ * ---- Question morph (components/motion/MorphText.tsx): the old line leaves
+ * (up, fades, blurs a little), the new one arrives word by word from below.
+ * Blur from md up only. Delays are inline (`--d`).
+ */
+@keyframes morph-in {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes morph-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translate3d(0, -6px, 0); }
+}
+@keyframes morph-in-blur {
+  from { opacity: 0; filter: blur(4px); transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; filter: none; transform: none; }
+}
+@keyframes morph-out-blur {
+  from { opacity: 1; filter: none; transform: none; }
+  to { opacity: 0; filter: blur(4px); transform: translate3d(0, -6px, 0); }
+}
+.morph {
+  display: grid;
+  min-width: 0;
+}
+.morph-line {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.morph-w {
+  display: inline-block;
+}
+.morph-line[data-in] .morph-w {
+  animation: morph-in 0.48s var(--ease-spring) var(--d, 0ms) both;
+}
+.morph-line[data-out] {
+  pointer-events: none;
+}
+.morph-line[data-out] .morph-w {
+  animation: morph-out 0.3s var(--ease-soft) var(--d, 0ms) both;
+}
+@media (width >= 48rem) {
+  .morph-line[data-in] .morph-w {
+    animation-name: morph-in-blur;
+  }
+  .morph-line[data-out] .morph-w {
+    animation-name: morph-out-blur;
+  }
+}
+
+/* ---- StreamText (components/motion/StreamText.tsx): word by word. */
+[data-stream] .sw {
+  opacity: 0;
+  transition: opacity 0.42s var(--ease-soft) var(--d, 0ms);
+}
+@media (width >= 48rem) {
+  [data-stream] .sw {
+    filter: blur(3px);
+    transition:
+      opacity 0.42s var(--ease-soft) var(--d, 0ms),
+      filter 0.42s var(--ease-soft) var(--d, 0ms);
+  }
+}
+[data-stream][data-shown] .sw {
+  opacity: 1;
+  filter: none;
+}
+/* A highlight draws its marker left to right just after its first word. */
+[data-stream] .hl {
+  background-size: 0% 100%;
+  transition: background-size 0.5s var(--ease-soft) calc(var(--d, 0ms) + 140ms);
+}
+[data-stream][data-shown] .hl {
+  background-size: 100% 100%;
+}
+
+/* ---- Skeleton -> number (components/motion/CountUp.tsx, `skeleton`). */
+[data-skel] {
+  position: relative;
+  display: inline-block;
+}
+.skel-bar {
+  position: absolute;
+  inset: 18% 0;
+  border-radius: 0.4em;
+  background-image: linear-gradient(
+    90deg,
+    rgb(26 26 26 / 0.05) 0%,
+    rgb(26 26 26 / 0.11) 50%,
+    rgb(26 26 26 / 0.05) 100%
+  );
+  background-size: 200% 100%;
+  background-position: 150% 0;
+  pointer-events: none;
+}
+@keyframes skel {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+[data-skel] .skel-val {
+  opacity: 0;
+}
+[data-skel][data-phase="load"] .skel-bar {
+  animation: skel 0.8s linear infinite;
+}
+[data-skel][data-phase="shown"] .skel-val {
+  opacity: 1;
+  transition: opacity 0.35s var(--ease-soft);
+}
+[data-skel][data-phase="shown"] .skel-bar {
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-soft);
+}
+
+/* ---- StatusPill (components/motion/StatusPill.tsx). */
+.status-pill {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.75rem;
+  max-width: 100%;
+  padding: 0.3rem 0.75rem 0.3rem 0.625rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--color-ink);
+  /* The shadow follows the clipped white shape below. */
+  filter: drop-shadow(0 0 0.6px rgb(16 24 40 / 0.38)) drop-shadow(0 2px 5px rgb(16 24 40 / 0.08));
+}
+.status-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(255 255 255 / 0.96);
+  /* The white shape hugs the current label (--pw, set by JS). */
+  clip-path: inset(0 calc(100% - var(--pw, 100%)) 0 0 round 999px);
+  transition: clip-path 0.4s var(--ease-soft);
+}
+.status-pill-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--color-faint);
+}
+.status-pill[data-done] .status-pill-dot {
+  background: var(--color-ink);
+  transition: background-color 0.3s var(--ease-soft);
+}
+.status-pill-labels {
+  display: grid;
+  min-width: 0;
+}
+.sp-label {
+  grid-area: 1 / 1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  opacity: 0;
+  transform: translate3d(0, 5px, 0);
+  transition:
+    opacity 0.3s var(--ease-soft),
+    transform 0.3s var(--ease-soft);
+}
+.sp-label[data-past] {
+  transform: translate3d(0, -5px, 0);
+}
+.sp-label[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.sp-result {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.sp-check {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.4s var(--ease-soft) 0.15s;
+}
+.status-pill[data-done] .sp-check {
+  stroke-dashoffset: 0;
+}
+
+/* Mini agent run: a thin line with one node per step, drawn as steps land. */
+.status-run {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.status-run-line {
+  display: flex;
+  align-items: center;
+  flex: 1 1 3rem;
+  min-width: 3rem;
+  max-width: 8rem;
+}
+.run-node {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--color-line-strong);
+}
+.run-node::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-ink);
+  transform: scale(0);
+  transition: transform 0.3s var(--ease-soft) 0.3s;
+}
+.run-node:first-child::after {
+  transition-delay: 0s;
+}
+.run-node[data-on]::after {
+  transform: none;
+}
+.run-seg {
+  position: relative;
+  flex: 1;
+  height: 1.5px;
+  margin: 0 3px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: var(--color-line);
+}
+.run-seg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-soft);
+}
+.run-seg[data-on]::after {
+  transform: none;
+}
+
+/* ---- One light pass over a label when it enters view (section eyebrows). */
+.shimmer-once[data-shown] {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-muted) 0 40%,
+    var(--color-ink) 50%,
+    var(--color-muted) 60% 100%
+  );
+  background-size: 250% 100%;
+  background-position: 0% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-pass 0.9s var(--ease-soft) 0.1s both;
+}
+
+/* ---- Plan overview card (components/case/Abstract.tsx): items land, boxes tick. */
+[data-plan] .plan-item {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  transition:
+    opacity 0.4s var(--ease-soft) calc(var(--i, 0) * 160ms + 350ms),
+    transform 0.4s var(--ease-soft) calc(var(--i, 0) * 160ms + 350ms);
+}
+[data-plan][data-shown] .plan-item {
+  opacity: 1;
+  transform: none;
+}
+.plan-box {
+  position: relative;
+  display: inline-flex;
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.3rem;
+  box-shadow: inset 0 0 0 1.5px var(--color-line-strong);
+}
+.plan-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-ink);
+  transform: scale(0);
+  transition: transform 0.3s var(--ease-soft) calc(var(--i, 0) * 160ms + 590ms);
+}
+.plan-check {
+  position: relative;
+  width: 0.7rem;
+  height: 0.7rem;
+  fill: none;
+  stroke: white;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.35s var(--ease-soft) calc(var(--i, 0) * 160ms + 690ms);
+}
+/* The result row ticks in the project hue: one coloured tick, the rest ink. */
+.plan-item:last-child .plan-box::before {
+  background: var(--hue-ink);
+}
+[data-plan][data-shown] .plan-box::before {
+  transform: none;
+}
+[data-plan][data-shown] .plan-check {
+  stroke-dashoffset: 0;
+}
+
+/* ---- Case parts: a node on a thin rail that draws as you scroll.
+   Without scroll-driven animations the rail is simply shown. */
+.part-rail {
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  .part-rail {
+    animation: rail-draw linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 40%;
+  }
+  .part-node {
+    animation: node-in linear both;
+    animation-timeline: view();
+    animation-range: entry 20% entry 100%;
+  }
+}
+@keyframes rail-draw {
+  from { transform: scaleY(0); }
+  to { transform: none; }
+}
+@keyframes node-in {
+  from { transform: scale(0.2); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* ---- Hero: a short "Thinking" beat. */
+@keyframes hero-think {
+  0% { opacity: 0; }
+  20%, 75% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.hero-think {
+  opacity: 0;
+  animation: hero-think 0.5s linear both;
+}
+.hero-think-text {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-muted) 0 35%,
+    var(--color-ink) 50%,
+    var(--color-muted) 65% 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-pass 0.5s linear both;
+  animation-delay: inherit;
+}
+
+/* ---- Reduced motion: every piece above in its final state at once. */
+@media (prefers-reduced-motion: reduce) {
+  .text-shimmer,
+  .hero-think-text {
+    animation: none !important;
+    background: none !important;
+    color: var(--color-muted) !important;
+  }
+  .orb-field,
+  .orb-blob,
+  .ai-glow::before,
+  .part-rail,
+  .part-node {
+    animation: none !important;
+  }
+  .part-rail,
+  .part-node {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .ai-glow,
+  .ai-bloom {
+    display: none !important;
+  }
+  .morph-line[data-in] .morph-w {
+    animation: none !important;
+  }
+  .shimmer-once[data-shown] {
+    animation: none !important;
+  }
+  [data-stream] .sw {
+    opacity: 1 !important;
+    filter: none !important;
+  }
+  [data-stream] .hl {
+    background-size: 100% 100% !important;
+  }
+  [data-skel] .skel-val {
+    opacity: 1 !important;
+  }
+  [data-skel] .skel-bar {
+    display: none !important;
+  }
+  .status-run .sp-label {
+    opacity: 0 !important;
+  }
+  .status-run .sp-result {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .status-run .sp-check,
+  [data-plan] .plan-check {
+    stroke-dashoffset: 0 !important;
+  }
+  .status-run .run-node::after,
+  .status-run .run-seg::after,
+  [data-plan] .plan-box::before {
+    transform: none !important;
+  }
+  [data-plan] .plan-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero-think {
+    display: none !important;
   }
 }
