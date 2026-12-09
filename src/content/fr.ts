@@ -67,7 +67,7 @@ export const fr: Dictionary = {
     },
     {
       value: "100 k€", // src: R-NV, R-TT ; AF-report p.61, p.64 (environ 100 k€ de droits et taxes indûment facturés)
-      label: "de droits et taxes facturés à tort, repérés par l'outil",
+      label: "économisés dès le premier déploiement",
       source: "Air France Industries, premier déploiement, 2025", // src: AF-report p.61, R-NV
     },
     {
@@ -619,7 +619,7 @@ export const fr: Dictionary = {
         },
         {
           value: "100 k€", // src: R-NV, R-TT ; AF-report p.61
-          label: "de droits et taxes facturés à tort, repérés",
+          label: "économisés dès le premier déploiement",
           source: "Premier déploiement", // src: R-NV, AF-report p.61
         },
       ],
@@ -629,14 +629,14 @@ export const fr: Dictionary = {
         stack: ["Python", "scikit-learn", "pandas", "Streamlit"], // src: R-NV, R-TT
       },
       abstract:
-        "Chez Air France Industries, les transporteurs envoient chaque mois un fichier qui liste toutes les expéditions, et les coûts de transport doivent être imputés aux business units concernées. Le contrôle de gestion le faisait à la main, environ 4 jours par transporteur pour 10 transporteurs, avec des règles que personne n'avait écrites. Un modèle entraîné sur les décisions passées pouvait s'en charger, mais un modèle seul est une boîte noire, et l'audit interne exige que chaque imputation soit expliquée. J'ai donc gardé des règles explicites pour les cas qu'elles couvrent et confié seulement les lignes restantes à deux classifieurs. Le traitement mensuel prend moins de 3 heures au lieu de 40 jours-homme, et il a fait ressortir environ **100 k€** de droits et taxes facturés à tort.", // src: AF-report p.7, p.8, p.61 ; AF-sout s.4, s.6 ; R-NV, R-TT
+        "Chez Air France Industries, les transporteurs envoient chaque mois un fichier qui liste toutes les expéditions, et les coûts de transport doivent être imputés aux business units concernées. Le contrôle de gestion le faisait à la main, environ 4 jours par transporteur pour 10 transporteurs, avec des règles que personne n'avait écrites. Un modèle entraîné sur les décisions passées pouvait s'en charger, mais un modèle seul est une boîte noire, et l'audit interne exige que chaque imputation soit expliquée. J'ai donc gardé des règles explicites pour les cas qu'elles couvrent et confié seulement les lignes restantes à deux classifieurs. Le traitement mensuel prend moins de 3 heures au lieu de 40 jours-homme, et le premier déploiement a fait **économiser environ 100 k€** en repérant des droits et taxes facturés à tort par un fournisseur.", // src: AF-report p.7, p.8, p.61 ; AF-sout s.4, s.6 ; R-NV, R-TT
       summary: {
         problem:
           "La ventilation des coûts de transport se faisait à la main : **40 jours-homme par mois**, dix formats de fichiers, des règles jamais écrites, et un audit qui veut que chaque décision soit expliquée.", // src: R-NV, R-TT ; AF-sout s.4, s.6
         built:
           "Un pipeline Python qui harmonise les dix formats, applique d'abord des règles métier explicites, n'envoie que les lignes non résolues à deux forêts aléatoires, et affiche le résultat dans un tableau de bord Streamlit.", // src: AF-sout s.8-s.14
         result:
-          "Les règles traitent environ 80 % des lignes. F1 de 0,99 sur la cible principale et de 0,88 sur la plus difficile. Le traitement mensuel prend moins de 3 heures et a repéré environ 100 k€ de droits et taxes facturés à tort.", // src: AF-sout s.10 ; AF-report p.57, p.61 ; R-NV, R-TT
+          "Les règles traitent environ 80 % des lignes. F1 de 0,99 sur la cible principale et de 0,88 sur la plus difficile. Le traitement mensuel prend moins de 3 heures et a fait économiser environ 100 k€ dès le premier déploiement, en repérant des droits et taxes facturés à tort par un fournisseur.", // src: AF-sout s.10 ; AF-report p.57, p.61 ; R-NV, R-TT
       },
       keyMetrics: [
         {
@@ -646,7 +646,7 @@ export const fr: Dictionary = {
         },
         {
           value: "100 k€", // src: R-NV, R-TT ; AF-report p.61
-          label: "de droits et taxes facturés à tort, repérés par l'outil",
+          label: "économisés dès le premier déploiement",
           source: "Repérés lors du premier déploiement", // src: AF-report p.61, p.64 ; R-TT
         },
         {
@@ -754,7 +754,7 @@ export const fr: Dictionary = {
                 },
                 {
                   value: "100 k€", // src: R-NV, R-TT ; AF-report p.61
-                  label: "de droits et taxes facturés à tort, repérés",
+                  label: "économisés dès le premier déploiement",
                 },
               ],
             },
@@ -767,7 +767,7 @@ export const fr: Dictionary = {
             {
               type: "text",
               paragraphs: [
-                "L'outil a tourné sur tous les transporteurs pour 18 mois de données, près de 90 M€ de coûts ventilés, et le contrôle de gestion l'utilise désormais en autonomie. Au passage, il a fait ressortir environ **100 k€** de droits et taxes facturés à tort par un fournisseur.", // src: AF-report p.61, p.64 ; AF-sout s.17
+                "L'outil a tourné sur tous les transporteurs pour 18 mois de données, près de 90 M€ de coûts ventilés, et le contrôle de gestion l'utilise désormais en autonomie. Au passage, il a repéré des droits et taxes facturés à tort par un fournisseur, ce qui a fait **économiser environ 100 k€**.", // src: AF-report p.61, p.64 ; AF-sout s.17
               ],
             },
           ],
@@ -782,7 +782,7 @@ export const fr: Dictionary = {
                 "La cible la plus difficile obtient un score plus bas (0,88 contre 0,99) parce qu'elle compte beaucoup de classes rares : c'est la partie à surveiller.", // src: R-TT ; AF-report p.57
                 "Les modèles apprennent sur les ventilations passées, ils dépendent donc de la qualité de cet historique.", // src: AF-sout s.16
                 "La lecture et l'écriture des fichiers Excel prennent l'essentiel du temps de traitement, plus que les prédictions.", // src: AF-report p.60 ; AF-sout s.15
-                "Les 100 k€ correspondent à une anomalie repérée lors du premier déploiement, pas à un chiffre annuel.", // src: AF-report p.61 ; R-TT
+                "Les 100 k€ ont été économisés une fois, lors du premier déploiement. Ce n'est pas un chiffre annuel.", // src: AF-report p.61 ; R-TT
                 "Prévu ensuite : réentraîner les modèles depuis l'interface, noter la qualité des fichiers reçus, et déployer l'outil sur un serveur interne.", // src: AF-sout s.16
                 "Cette page ne montre aucune donnée de l'entreprise, seulement des totaux.",
               ],
@@ -794,7 +794,7 @@ export const fr: Dictionary = {
       seo: {
         title: "Air France Industries : règles métier et machine learning pour ventiler les coûts | Anishan Sebanathan",
         description:
-          "Des règles métier explicites d'abord, deux classifieurs seulement pour les lignes qu'elles ne savent pas traiter, et un tableau de bord. 40 jours-homme de travail manuel par mois tournent en moins de 3 heures, et l'outil a repéré environ 100 k€ de droits et taxes facturés à tort.", // src: R-NV, R-TT ; AF-report p.61
+          "Des règles métier explicites d'abord, deux classifieurs seulement pour les lignes qu'elles ne savent pas traiter, et un tableau de bord. 40 jours-homme de travail manuel par mois tournent en moins de 3 heures, et l'outil a fait économiser environ 100 k€ dès son premier déploiement.", // src: R-NV, R-TT ; AF-report p.61
       },
     },
 
@@ -1157,7 +1157,7 @@ export const fr: Dictionary = {
         bullets: [
           "Le contrôle de gestion ventilait à la main les coûts des transporteurs, 40 jours-homme par mois. J'ai automatisé ce travail avec des règles métier explicites d'abord, et du machine learning (scikit-learn) seulement pour les lignes que les règles ne résolvaient pas, parce que chaque imputation devait rester explicable.", // src: R-NV, R-TT ; AF-sout s.6
           "Entraînement sur plus de 350 000 lignes historiques couvrant plus de 87 M€ d'opérations. **F1 de 0,99** sur la cible principale et de 0,88 sur la plus difficile.", // src: R-NV, R-TT ; AF-report p.57
-          "Le pipeline Python et le tableau de bord Streamlit tournent en **moins de 3 heures** par mois, et ont repéré environ 100 k€ de droits et taxes facturés à tort.", // src: R-NV ; AF-report p.61
+          "Le pipeline Python et le tableau de bord Streamlit tournent en **moins de 3 heures** par mois, et ont fait économiser environ 100 k€ dès le premier déploiement.", // src: R-NV ; AF-report p.61
         ],
         metrics: [
           {
@@ -1166,7 +1166,7 @@ export const fr: Dictionary = {
           },
           {
             value: "100 k€", // src: R-NV ; AF-report p.61
-            label: "de droits et taxes facturés à tort, repérés",
+            label: "économisés dès le premier déploiement",
           },
         ],
       },

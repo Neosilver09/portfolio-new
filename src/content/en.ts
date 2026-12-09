@@ -70,8 +70,8 @@ export const en = {
       source: "13 of 14 wrong AI-written rules, AE 8900 study", // src: AE-draft p.11
     },
     {
-      value: "€100K", // src: R-NV, R-TT; AF-report p.61, p.64 (about €100K of duties and taxes wrongly billed)
-      label: "Wrongly billed duties and taxes found by the tool",
+      value: "€100K", // src: R-NV, R-TT; AF-report p.61, p.64 (about €100K of duties and taxes wrongly billed; the owner confirmed on 2026-12-08 that it was money saved)
+      label: "Saved in the first deployment",
       source: "Air France Industries, first deployment, 2025", // src: AF-report p.61, R-NV
     },
     {
@@ -623,7 +623,7 @@ export const en = {
         },
         {
           value: "€100K", // src: R-NV, R-TT; AF-report p.61
-          label: "Wrongly billed duties and taxes found",
+          label: "Saved in the first deployment",
           source: "First deployment", // src: R-NV, AF-report p.61
         },
       ],
@@ -633,14 +633,14 @@ export const en = {
         stack: ["Python", "scikit-learn", "pandas", "Streamlit"], // src: R-NV, R-TT
       },
       abstract:
-        "At Air France Industries, carriers send a file each month listing every shipment, and the transport costs must be charged to the business units that caused them. Controllers did this by hand, about 4 days per carrier for 10 carriers, following rules nobody had written down. A model trained on past decisions could do it, but a model alone is a black box, and internal audit needs every allocation explained. So I kept explicit rules for the cases they handle and sent only the rows they leave open to two classifiers. The monthly run takes under 3 hours instead of 40 person-days, and it surfaced about **€100K** of wrongly billed duties and taxes.", // src: AF-report p.7, p.8, p.61; AF-sout s.4, s.6; R-NV, R-TT
+        "At Air France Industries, carriers send a file each month listing every shipment, and the transport costs must be charged to the business units that caused them. Controllers did this by hand, about 4 days per carrier for 10 carriers, following rules nobody had written down. A model trained on past decisions could do it, but a model alone is a black box, and internal audit needs every allocation explained. So I kept explicit rules for the cases they handle and sent only the rows they leave open to two classifiers. The monthly run takes under 3 hours instead of 40 person-days, and the first deployment **saved about €100K** by catching duties and taxes a supplier had billed wrongly.", // src: AF-report p.7, p.8, p.61; AF-sout s.4, s.6; R-NV, R-TT
       summary: {
         problem:
           "Controllers allocated transport costs by hand: **40 person-days a month**, ten file formats, unwritten rules, and an audit that needs every decision explained.", // src: R-NV, R-TT; AF-sout s.4, s.6
         built:
           "A Python pipeline that cleans the ten formats, applies explicit business rules first, sends only unresolved rows to two random forest classifiers, and shows the result in a Streamlit dashboard.", // src: AF-sout s.8-s.14
         result:
-          "The rules handle about 80% of the rows. F1 of 0.99 on the main target and 0.88 on the harder one. The monthly run takes under 3 hours and flagged about €100K of wrongly billed duties and taxes.", // src: AF-sout s.10; AF-report p.57, p.61; R-NV, R-TT
+          "The rules handle about 80% of the rows. F1 of 0.99 on the main target and 0.88 on the harder one. The monthly run takes under 3 hours and saved about €100K in the first deployment by catching duties and taxes a supplier had billed wrongly.", // src: AF-sout s.10; AF-report p.57, p.61; R-NV, R-TT
       },
       keyMetrics: [
         {
@@ -650,7 +650,7 @@ export const en = {
         },
         {
           value: "€100K", // src: R-NV, R-TT; AF-report p.61
-          label: "Wrongly billed duties and taxes found",
+          label: "Saved in the first deployment",
           source: "Found during the first deployment", // src: AF-report p.61, p.64; R-TT
         },
         {
@@ -758,7 +758,7 @@ export const en = {
                 },
                 {
                   value: "€100K", // src: R-NV, R-TT; AF-report p.61
-                  label: "Wrongly billed duties and taxes found",
+                  label: "Saved in the first deployment",
                 },
               ],
             },
@@ -771,7 +771,7 @@ export const en = {
             {
               type: "text",
               paragraphs: [
-                "The tool was run for all carriers over 18 months of data, close to €90M of allocated costs, and the controllers now use it on their own. While doing so it flagged about **€100K** of duties and taxes a supplier had billed wrongly.", // src: AF-report p.61, p.64; AF-sout s.17
+                "The tool was run for all carriers over 18 months of data, close to €90M of allocated costs, and the controllers now use it on their own. Along the way it caught duties and taxes a supplier had billed wrongly, which **saved about €100K**.", // src: AF-report p.61, p.64; AF-sout s.17
               ],
             },
           ],
@@ -786,7 +786,7 @@ export const en = {
                 "The harder target scores lower (0.88 against 0.99) because it has many rare classes, so it is the part to watch.", // src: R-TT; AF-report p.57
                 "The models learn from past allocations, so they depend on the quality of that history.", // src: AF-sout s.16
                 "Reading and writing Excel files takes most of the run time, more than the predictions.", // src: AF-report p.60; AF-sout s.15
-                "The €100K is one anomaly found during the first deployment, not a yearly figure.", // src: AF-report p.61; R-TT
+                "The €100K was saved once, in the first deployment. It is not a yearly figure.", // src: AF-report p.61; R-TT
                 "Planned next: retraining from the interface, a quality score for incoming files, and deployment on an internal server.", // src: AF-sout s.16
                 "This page shows no company data, only totals.",
               ],
@@ -798,7 +798,7 @@ export const en = {
       seo: {
         title: "Air France Industries: rules plus machine learning for cost allocation | Anishan Sebanathan",
         description:
-          "Explicit business rules first, two classifiers only for the rows they can't resolve, and a dashboard. 40 person-days of monthly manual work now runs in under 3 hours, and the tool found about €100K of wrongly billed duties and taxes.", // src: R-NV, R-TT; AF-report p.61
+          "Explicit business rules first, two classifiers only for the rows they can't resolve, and a dashboard. 40 person-days of monthly manual work now runs in under 3 hours, and the tool saved about €100K in its first deployment.", // src: R-NV, R-TT; AF-report p.61
       },
     },
 
@@ -1161,7 +1161,7 @@ export const en = {
         bullets: [
           "Controllers allocated carriers' transport costs by hand, 40 person-days a month. I automated it with explicit business rules first and machine learning (scikit-learn) only for the rows the rules couldn't resolve, because every allocation had to stay explainable.", // src: R-NV, R-TT; AF-sout s.6
           "Trained on 350K+ historical records covering €87M+ of operations. **F1 of 0.99** on the main target and 0.88 on the harder one.", // src: R-NV, R-TT; AF-report p.57
-          "The Python pipeline and Streamlit dashboard run in **under 3 hours** a month, and found about €100K of wrongly billed duties and taxes.", // src: R-NV; AF-report p.61
+          "The Python pipeline and Streamlit dashboard run in **under 3 hours** a month, and saved about €100K in the first deployment.", // src: R-NV; AF-report p.61
         ],
         metrics: [
           {
@@ -1170,7 +1170,7 @@ export const en = {
           },
           {
             value: "€100K", // src: R-NV; AF-report p.61
-            label: "Wrongly billed duties and taxes found",
+            label: "Saved in the first deployment",
           },
         ],
       },
