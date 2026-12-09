@@ -277,6 +277,8 @@ export interface Dictionary {
     built: string;
     result: string;
     keyNumbers: string;
+    /** Quiet label of the organisation logo row under the key numbers. */
+    orgs: string;
     source: string;
     /** Figure prefix, "Fig." in both languages. */
     figure: string;

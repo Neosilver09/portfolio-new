@@ -42,7 +42,7 @@ const en = {
     note: (days: number, h: number, total: number) => `Assumes ${h}-hour days: ${days} person-days × ${h} h = ${total} h per month.`,
     savingsValue: (k: number) => `€${k}K`,
     savings: "saved in the first deployment",
-    aria: "Before: a manual process of 40 person-days per month, about 320 hours at 8 hours a day. After: an automated pipeline and dashboard that runs in under 3 hours, about 99% less time. €100K saved in the first deployment.",
+    aria: "Before: a manual process of 40 person-days per month, about 320 hours at 8 hours a day. After: an automated pipeline and dashboard that runs in under 3 hours, about 99% less time. About €100K saved in the first deployment.",
   },
   doe: {
     teams: "Team configurations",
@@ -102,7 +102,7 @@ const fr: ChartStrings = {
     note: (days, h, total) => `Hypothèse de journées de ${h} h : ${days} jours-homme × ${h} h = ${total} h par mois.`,
     savingsValue: (k) => `${k}${S}k€`,
     savings: "économisés au premier déploiement",
-    aria: `Avant : un processus manuel de 40 jours-homme par mois, soit environ 320 heures à 8 heures par jour. Après : un pipeline automatisé et un tableau de bord qui tournent en moins de 3 heures, environ 99${S}% de temps en moins. 100${S}k€ économisés au premier déploiement.`,
+    aria: `Avant : un processus manuel de 40 jours-homme par mois, soit environ 320 heures à 8 heures par jour. Après : un pipeline automatisé et un tableau de bord qui tournent en moins de 3 heures, environ 99${S}% de temps en moins. Environ 100${S}k€ économisés au premier déploiement.`,
   },
   doe: {
     teams: "Configurations d’équipe",

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Dictionary, Locale, Project } from "@/content/types";
 import { Chip } from "@/components/ui/Chip";
+import { KickerLogo } from "@/components/ui/OrgLogo";
 
 export function CaseHeader({ project, lang, ui }: { project: Project; lang: Locale; ui: Dictionary["ui"] }) {
   const { meta } = project;
@@ -14,9 +15,10 @@ export function CaseHeader({ project, lang, ui }: { project: Project; lang: Loca
           <span aria-hidden="true">←</span> {ui.backToWork}
         </Link>
       </div>
-      <p className="label-mono mt-8 inline-flex items-center gap-3 text-hue-ink">
+      <p className="label-mono mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-hue-ink">
         <span aria-hidden="true" className="inline-block h-[3px] w-8 rounded-full bg-hue" />
-        {project.kicker}
+        <KickerLogo slug={project.slug} />
+        <span>{project.kicker}</span>
       </p>
       <div>
         <h1 className="mt-4 font-serif text-[2.375rem] leading-[1.06] tracking-[-0.025em] text-ink sm:text-[3.25rem] lg:text-[3.75rem]">

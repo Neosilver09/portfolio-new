@@ -1,7 +1,12 @@
 import type { Dictionary } from "@/content/types";
 import { Reveal, RevealItem } from "@/components/motion/Reveal";
 import { MetricCard } from "@/components/ui/MetricCard";
+import { OrgLogo } from "@/components/ui/OrgLogo";
+import { logos, orgRow, type LogoId } from "@/lib/logos";
 import { hueClass, proofHues } from "@/lib/projectColors";
+
+/** Display height (px) of each logo in the row: set so the marks look the same weight. */
+const rowHeight: Partial<Record<LogoId, number>> = { "gt-asdl": 30, "air-france": 13, airbus: 13 };
 
 export function ProofStrip({ dict }: { dict: Dictionary }) {
   return (
@@ -12,6 +17,20 @@ export function ProofStrip({ dict }: { dict: Dictionary }) {
             <MetricCard metric={m} sourceLabel={dict.ui.source} generated />
           </RevealItem>
         ))}
+      </Reveal>
+      <Reveal className="mt-12 flex flex-col items-center gap-5 sm:mt-14" amount={0.4}>
+        <RevealItem as="p" className="label-mono text-muted">
+          {dict.ui.orgs}
+        </RevealItem>
+        <RevealItem as="ul" className="flex flex-wrap items-center justify-center gap-x-12 gap-y-5">
+          {orgRow
+            .filter((id) => logos[id].on)
+            .map((id) => (
+              <li key={id}>
+                <OrgLogo id={id} height={rowHeight[id] ?? 20} label />
+              </li>
+            ))}
+        </RevealItem>
       </Reveal>
     </section>
   );
