@@ -1,8 +1,13 @@
 import type { Dictionary } from "@/content/types";
 import { Reveal, RevealItem } from "@/components/motion/Reveal";
 import { RichText } from "@/components/ui/RichText";
+import { OrgLogo } from "@/components/ui/OrgLogo";
 import { Section } from "@/components/ui/Section";
+import { jobLogo, schoolLogo, type LogoId } from "@/lib/logos";
 import { hueClass, jobHue, jobMetricHues } from "@/lib/projectColors";
+
+/** Display height (px) of each employer logo above the role: set so the marks look the same weight. */
+const jobLogoHeight: Partial<Record<LogoId, number>> = { "gt-asdl": 36, "air-france": 15, airbus: 15 };
 
 export function Experience({ dict }: { dict: Dictionary }) {
   const e = dict.experience;
@@ -22,6 +27,10 @@ export function Experience({ dict }: { dict: Dictionary }) {
             </p>
             <Reveal className="mt-1 md:mt-0 md:pl-10" amount={0.2}>
               <RevealItem>
+                {(() => {
+                  const id = jobLogo(job.org);
+                  return id ? <OrgLogo id={id} height={jobLogoHeight[id] ?? 20} className="mt-4 mb-4 md:mt-0" /> : null;
+                })()}
                 <h3 className="font-serif text-[1.5rem] leading-tight tracking-[-0.015em] text-ink">{job.role}</h3>
                 <p className="mt-1 text-[0.9375rem] font-medium text-ink">{job.org}</p>
               </RevealItem>
@@ -56,8 +65,20 @@ export function Experience({ dict }: { dict: Dictionary }) {
         <Reveal as="ul" className="mt-6 grid gap-4 md:grid-cols-2">
           {e.education.map((s) => (
             <RevealItem as="li" key={s.name} className="card rounded-card p-6">
-              <p className="font-mono text-xs tracking-wide text-muted">{s.period}</p>
-              <p className="mt-2 font-serif text-xl leading-snug tracking-[-0.01em] text-ink">{s.name}</p>
+              <div className="flex items-start gap-4">
+                <div className="min-w-0 flex-1">
+                  <p className="font-mono text-xs tracking-wide text-muted">{s.period}</p>
+                  <p className="mt-2 font-serif text-xl leading-snug tracking-[-0.01em] text-ink">{s.name}</p>
+                </div>
+                {(() => {
+                  const id = schoolLogo(s.name);
+                  return id ? (
+                    <span className="flex h-12 w-16 shrink-0 items-center justify-center rounded-xl border border-line bg-white shadow-[0_1px_2px_rgb(0_0_0/0.04)]">
+                      <OrgLogo id={id} height={id === "n7" ? 20 : 28} />
+                    </span>
+                  ) : null;
+                })()}
+              </div>
               <p className="mt-1 text-[0.9375rem] font-medium text-ink">{s.degree}</p>
               <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
                 <RichText text={s.detail} />

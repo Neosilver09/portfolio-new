@@ -1,4 +1,4 @@
-import { Geist_Mono, Inter, Newsreader } from "next/font/google";
+import { Geist_Mono, Inter, Manrope, Newsreader } from "next/font/google";
 
 export const newsreader = Newsreader({
   subsets: ["latin"],
@@ -17,6 +17,14 @@ export const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
   display: "swap",
+});
+
+/** PilotEat wordmark only: one weight, not preloaded (it sits below the fold). */
+export const manrope = Manrope({
+  subsets: ["latin"],
+  weight: "600",
+  display: "swap",
+  preload: false,
 });
 
 export const fontVariables = `${newsreader.variable} ${inter.variable} ${geistMono.variable}`;

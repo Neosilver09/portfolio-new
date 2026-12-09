@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Dictionary, Locale, Project } from "@/content/types";
 import { StatusRun } from "@/components/motion/StatusPill";
+import { KickerLogo } from "@/components/ui/OrgLogo";
 import { RichText } from "@/components/ui/RichText";
 import { projectHueClass } from "@/lib/projectColors";
 import { VisualView } from "./VisualView";
@@ -34,6 +35,7 @@ export function ProjectCard({ project, lang, dict }: { project: Project; lang: L
 
       <div className={`relative flex flex-1 flex-col p-6 ${large ? "sm:p-8 lg:order-1" : ""}`}>
         <span aria-hidden="true" className={`absolute top-0 h-[3px] w-14 rounded-b-full bg-hue ${large ? "left-6 sm:left-8" : "left-6"}`} />
+        <KickerLogo slug={project.slug} className="mb-3" />
         <p className="label-mono text-hue-ink">{project.kicker}</p>
         <h3
           id={titleId}
