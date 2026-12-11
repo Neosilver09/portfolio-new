@@ -17,14 +17,16 @@ import type { Dictionary } from "./types";
  *   ES-deck  GRA Project2, presentation/ASDL_Engineering_Studio_keynote_v6.pptx (slide after "s.")
  *   AF-report Air France end-of-studies report, Rapport_fin_d_études (page after "p.")
  *   AF-sout  Air France defence slides, Soutenance_Anishan_AF_FINAL2.pptx (slide after "s.")
+ *   R-SE     Resume Systems Engineering (same folder)
  *   PE-site  Public pages of piloteat.com/en and /en/demo, checked 2026-12-08
+ *   owner    The owner's own account in the editorial brief, 2026-12-11 (motives, path, use of AI)
  */
 
 export const en = {
   meta: {
-    title: "Anishan Sebanathan, aerospace engineer building AI tools engineers can check",
+    title: "Anishan Sebanathan, aerospace and software engineer",
     description:
-      "Aerospace engineer (M.S. Georgia Tech, 4.0 GPA). I build LLM agents for engineering tools, simulation and software testing, and I check what they do. Each project: the problem, the reasoning, the numbers and the limits.", // src: R-NV (GPA 4.0)
+      "Engineer trained in computer science (ENSEEIHT) and aerospace engineering (M.S. Georgia Tech, 4.0 GPA). Simulation, systems engineering, software and applied AI, with the problem, the reasoning, the numbers and the limits of each project.", // src: R-NV (GPA 4.0)
   },
 
   nav: {
@@ -38,16 +40,17 @@ export const en = {
   },
 
   hero: {
-    prompt: "What does Anishan build?",
+    prompt: "What kind of problems does Anishan like?",
     thinking: "Thinking…",
     questions: [
+      { text: "Why computer science before aerospace?", href: "#about" },
       { text: "Show me a working demo", href: "/work/engineering-studio#demo-design-loop" },
       { text: "What did he ship at Air France?", href: "/work/air-france-ml" },
       { text: "Is he available in 2027?", href: "#contact" },
     ],
     askLabel: "See the answer",
-    headline: "I build AI tools that engineers can **check**.",
-    subline: "Right now that means LLM agents for engineering tools, simulation and software testing.",
+    headline: "I like working on **problems** I don't yet know how to solve.", // src: owner
+    subline: "I studied computer science at ENSEEIHT in Toulouse, then aerospace engineering at Georgia Tech. I work on simulation and engineering software.", // src: owner, R-NV
     facts: [
       "M.S. Georgia Tech · **4.0 GPA**", // src: R-NV
       "Available Feb 2027 · US OPT (STEM, up to 3 years)", // src: R-NV
@@ -85,7 +88,7 @@ export const en = {
     eyebrow: "Work",
     title: "What I've worked on",
     intro:
-      "Most of it comes back to one question: how can an engineer use AI and still know why each decision was made? Two research projects at Georgia Tech, a cost-allocation tool now used by controllers at Air France Industries, a platform for restaurants, and two team challenges.", // src: AF-sout s.17 (tool used by the controllers)
+      "Two research projects at Georgia Tech, a cost-allocation tool for Air France Industries, a platform for restaurants and two team challenges. Each one starts with the problem it was meant to solve.",
     readMore: "Read more",
   },
 
@@ -96,7 +99,7 @@ export const en = {
       title: "Engineering Studio",
       kicker: "Graduate research · Georgia Tech ASDL",
       tagline:
-        "Engineers need AI to explore designs, but they can't sign off on decisions they can't trace. So in my tool the AI proposes, the engineer decides, and plain code checks every requirement. On a stunt-car model, landing tire load fell **94%** in four runs.", // src: story.md §2, §5
+        "Exploring a design means simulating, changing a parameter and simulating again, and every decision on the way has to be traceable. I built a tool where the AI proposes changes, the engineer decides and plain code checks the requirements. On a stunt-car model, landing tire load fell **94%** in four runs.", // src: story.md §2, §5
       size: "large",
       steps: ["Reading the requirements…", "Simulating the proposed design…", "Tire load −94%"], // src: story.md §2, §5
       cover: { kind: "media", media: { id: "es-clip-baseline" } },
@@ -125,10 +128,10 @@ export const en = {
         ], // src: README, R-NV
       },
       abstract:
-        "In systems engineering, every design decision has to be traced to a reason and to a person. That is why AI is hard to use there: you can't see what happens inside a language model, so you can't say why it chose one value over another. Engineers still need help, though, because exploring a design space takes a lot of simulation code and many tools, and that isn't really their job. My answer is a loop where the AI proposes, the engineer decides, and deterministic code computes and checks. On a stunt-car model, landing tire load fell from **349.5 kN to 20.0 kN** in four runs, and the loop showed with traced numbers why 30 s of airtime is out of reach.", // src: story.md §2, §5, §7; ES-deck s.1, s.13
+        "A design is explored by changing a parameter, simulating and checking the requirements, again and again. The parameters interact: a bigger gas tank holds more gas, but it also makes the car heavier, and a heavier car stalls on the loop. In systems engineering each of these decisions also has to be traced to a person and a reason, which is hard to get from a language model whose inner workings can't be inspected. I built a loop on a SysML v2 model where the AI reads the results and proposes changes, the engineer decides what runs, and plain code checks each requirement. On a stunt-car model, landing tire load fell from **349.5 kN to 20.0 kN** in four runs, and the traced numbers showed why 30 s of airtime is out of reach.", // src: story.md §2, §3, §5, §7; ES-deck s.1, s.13
       summary: {
         problem:
-          "An engineer can't accept a design decision that nobody can explain. But exploring a design space by hand takes code and tools that aren't really the engineer's job.",
+          "Parameters interact, so one change can fix a requirement and break another. Each decision must also be traceable to a person, and exploring by hand takes simulation code and tools that aren't really the engineer's job.", // src: story.md §3, §5; ES-deck s.1
         built:
           "A loop on a SysML v2 model. The AI proposes one or two changes, the engineer approves, edits or rejects them, PyChrono simulates, and plain code checks 9 requirements. Every value points to who set it and to its line in the model.", // src: story.md §2, §6; ES-deck s.5
         result:
@@ -164,7 +167,7 @@ export const en = {
             {
               type: "text",
               paragraphs: [
-                "In systems engineering, a system is described in a model: its parts, their parameters, and the requirements the design must meet, each with a limit. I use SysML v2, a standard language for writing such models. To check a design, you turn the model into a simulation, run it, and compare each result with its limit. Then you change a parameter and run again. Doing that many times is what exploring the design space means.",
+                "In systems engineering, a system is described in a model: its parts, their parameters, and the requirements the design must meet, each with a limit. I use SysML v2, a standard language for writing such models. To check a design, you turn the model into a simulation, run it, and compare each result with its limit. Then you change a parameter and run again. Doing that many times is what exploring the design space means. The difficulty is that parameters interact: a change that fixes one requirement can break another.", // src: story.md §3, §5
               ],
             },
           ],
@@ -205,7 +208,7 @@ export const en = {
               type: "diagram",
               id: "es-loop",
               caption:
-                "The design loop. The AI proposes, the engineer decides what runs, and code, not the AI, gives the verdict.",
+                "The design loop. The AI proposes, the engineer decides what runs, and code gives the verdict.",
             },
             {
               type: "list",
@@ -338,7 +341,7 @@ export const en = {
               type: "list",
               items: [
                 "In the recorded demo, the AI's proposals are a replay of tool calls recorded earlier from a local Gemma 4 12B session (23 Oct 2026), made against an earlier version of the vehicle model. The demo's run step is a short timer that shows the stored results. The simulations, checks and verdicts are real and re-run to the same values.", // src: story.md §0, §8
-                "No real AI model has completed the whole task end to end yet (building the simulation from the SysML model). End-to-end runs so far use a labelled scripted stand-in on real PyChrono. Earlier live attempts with Gemma are on record, including one that failed acceptance.", // src: README
+                "No real AI model has completed the whole task end to end yet (building the simulation from the SysML model). End-to-end runs so far use a labeled scripted stand-in on real PyChrono. Earlier live attempts with Gemma are on record, including one that failed acceptance.", // src: README
                 "The final design still fails [[2 of 9 requirements]]: tire load is 2.0 kN over the limit and airtime is 25.8 s short.", // src: story.md §5
                 "The AI proposed 100 kg and the engineer edited it to 90 kg. Both give 7 of 9. The reason for 90 kg is not recorded.", // src: story.md §5
                 "One simulated vehicle model. The 94% describes this model, not a real car.", // src: story.md §2
@@ -359,7 +362,7 @@ export const en = {
       seo: {
         title: "Engineering Studio: AI design exploration an engineer can trace | Anishan Sebanathan",
         description:
-          "Engineers need AI to explore designs but can't accept decisions they can't trace. Here the AI proposes, the engineer decides and code checks each requirement. Landing tire load down 94% in four runs.", // src: story.md §5
+          "Exploring a design means many simulations, and each decision on the way has to be traceable. Here the AI proposes changes, the engineer decides and code checks each requirement. On a stunt-car model, landing tire load fell 94% in four runs.", // src: story.md §5
       },
     },
 
@@ -369,7 +372,7 @@ export const en = {
       title: "Checking AI explanations of simulation code",
       kicker: "AE 8900 special problem · Georgia Tech",
       tagline:
-        "In a complex simulation, many rules interact and few are written down. An AI can read the code and explain a rule, but it can be confidently wrong. I ran each explanation against the original code: **13 of 14** wrong ones were caught, one of them in NASA software.", // src: AE-draft p.11; AE-PD
+        "In a wildfire simulation, some agents stopped making progress and no document listed the rules behind them. An AI can read the code and explain a rule, but it can be wrong with confidence. I ran each explanation against the original code: **13 of 14** wrong ones were caught, one of them in NASA software.", // src: AE-draft p.11; AE-PD; AE-final s.5
       size: "large",
       steps: ["Reading the agent's code…", "Comparing with the real decisions…", "13 of 14 wrong ones caught"], // src: AE-draft p.11
       cover: { kind: "media", media: { id: "ae-demo" } },
@@ -386,7 +389,7 @@ export const en = {
         },
       ],
       meta: {
-        role: "Researcher. Designed the method, the tests and the workbench.",
+        role: "Individual research with an advisor. I designed the method, the tests and the workbench.", // src: owner (individual research, advisor Dr. Balchanos)
         period: "Fall 2026",
         team: "Advisor: Dr. Michael Balchanos",
         stack: [
@@ -399,7 +402,7 @@ export const en = {
         ], // src: R-NV, AE-script s.18, s.22, s.23
       },
       abstract:
-        "In simulations and other complex systems, agents follow many rules that interact with each other. Those rules are often not documented, and even when they are, what they do together is hard to predict. I ran into this in a wildfire simulation where some agents stopped moving and nobody could say why. One idea is to let an AI read the code and write each rule down. But an AI explanation can be confidently wrong, so it has to be checked. I run the AI's rule and the original code on the same inputs and compare their decisions. On a grid simulator and two NASA aircraft-software packages, this caught **13 of 14 wrong rules** and flagged no correct one.", // src: AE-PD; AE-final s.5, s.6; AE-draft p.11, AE-script s.27
+        "In the wildfire simulation of a team project, some agents stopped making progress and nobody could say why. Each agent follows rules written in the code, no document listed them, and what they do together is hard to predict. Having an AI read the code and write each rule down could save a lot of reading, but an AI explanation can be wrong and still sound sure of itself. So I treat the AI's rule as a hypothesis: I run it and the original code on the same inputs and compare their decisions. On a grid simulator and two NASA aircraft-software packages, this caught **13 of 14 wrong rules** and flagged no correct one.", // src: AE-PD; AE-final s.5, s.6; AE-draft p.11, AE-script s.27
       summary: {
         problem:
           "The rules inside a simulation are spread across the code and rarely documented. An AI can explain them, but a wrong explanation reads just as confidently as a right one.",
@@ -439,7 +442,7 @@ export const en = {
               type: "text",
               paragraphs: [
                 "In WAARDEN, a wildfire team project, we used COLOSSUS, an agent-based simulation. Drones observe the fire, a commander logic ranks targets, and helicopters, aircraft, ground crews and bulldozers are sent to them. The drones helped: with six of them, burned area was about 26% lower than with none. But some suppression agents stopped making progress, and we couldn't tell why.", // src: AE-final s.4, s.5; AE-script s.5
-                "Each agent acts on decision rules written in the code, such as \"if the next cell is blocked, wait\". Those rules were hard-coded and no document listed them. To find the cause, we had to observe the behaviour, read the code, find the rule involved, then the rule it interacts with, and so on.", // src: AE-PD; AE-script s.6
+                "Each agent acts on decision rules written in the code, such as \"if the next cell is blocked, wait\". Those rules were hard-coded and no document listed them. To find the cause, we had to observe the behavior, read the code, find the rule involved, then the rule it interacts with, and so on.", // src: AE-PD; AE-script s.6
               ],
             },
           ],
@@ -611,7 +614,7 @@ export const en = {
       title: "Air France Industries: automating transport cost allocation",
       kicker: "Industry · Air France Industries, Paris",
       tagline:
-        "Every month, controllers split carriers' transport costs between business units by hand, from ten files in ten formats. I kept the business rules where they work and used machine learning only for the rows they couldn't resolve. 40 person-days of monthly work now runs in **under 3 hours**.", // src: R-NV, R-TT; AF-sout s.4
+        "Every month, controllers split carriers' transport costs between business units by hand, from ten files in ten formats and with rules nobody had written down. Explicit rules could settle most rows, and machine learning was needed only for the rest. 40 person-days of monthly work now runs in **under 3 hours**.", // src: R-NV, R-TT; AF-sout s.4, s.10
       size: "medium",
       steps: ["Applying the business rules…", "Classifying the rows left over…", "40 days → 3 h"], // src: R-NV, R-TT
       cover: { kind: "chart", id: "af-before-after" },
@@ -628,7 +631,7 @@ export const en = {
         },
       ],
       meta: {
-        role: "Data Scientist & Engineer Intern",
+        role: "Data Scientist & Engineer Intern. Designed the hybrid system, built the pipeline and the dashboard.", // src: R-NV, R-TT
         period: "May 2025 – Dec 2025", // src: R-NV
         stack: ["Python", "scikit-learn", "pandas", "Streamlit"], // src: R-NV, R-TT
       },
@@ -703,7 +706,7 @@ export const en = {
             {
               type: "text",
               paragraphs: [
-                "Keep the rules in charge where they work, and use machine learning only for what they can't resolve. Every line then comes either from an explicit rule or from a model prediction, and you can always see which.", // src: AF-report p.20, p.61
+                "Use each tool where it fits. A rule works when someone can state it: it is exact, an auditor can read it, and about 80% of the rows were like that. The other rows had no rule to apply, because of a missing column, a badly formatted value or a new case, and there the best evidence left was the pattern in thousands of past decisions, which is what a classifier learns. Every line then comes either from an explicit rule or from a model prediction, and you can always see which.", // src: AF-report p.8, p.20, p.61; AF-sout s.10
               ],
             },
           ],
@@ -808,7 +811,7 @@ export const en = {
       title: "PilotEat: each restaurant's own site, with the whole system behind it",
       kicker: "Full-stack project · live at piloteat.com",
       tagline:
-        "Restaurants usually have a showcase site and a separate ordering site, and neither builds loyalty the way a fast-food chain's system does. PilotEat gives each restaurant its own site with the full system behind it, from the kitchen to loyalty. A live restaurant uses it, and it is covered by **740 unit and 85 end-to-end tests**.", // src: R-NV; PE-site
+        "A restaurant usually has a showcase site and a separate ordering site, and neither brings customers back the way a fast-food chain's system does. I built PilotEat to give each restaurant its own site, with ordering, kitchen and loyalty behind it. A restaurant uses it today, and **740 unit and 85 end-to-end tests** cover the code.", // src: R-NV; PE-site; owner
       size: "medium",
       steps: ["Taking the order…", "Ringing the kitchen…", "740 unit · 85 E2E tests"], // src: R-NV; PE-site
       cover: { kind: "media", media: { id: "pe-demo-en" } },
@@ -825,14 +828,14 @@ export const en = {
       meta: {
         role: "Designed and shipped the full platform",
         period: "Live now",
-        stack: ["Angular", "TypeScript", "PostgreSQL", "Docker"], // src: R-NV
+        stack: ["Angular", "TypeScript", "Supabase", "PostgreSQL", "Docker"], // src: R-NV, R-SE
       },
       heroMedia: { id: "pe-demo-en" },
       abstract:
-        "Most restaurants have a showcase website and, separately, a site to order from. Neither is really optimised for them, and neither helps bring customers back the way a big fast-food chain's system does, where ordering, kitchen and loyalty are connected. PilotEat's goal is a site made for each restaurant with the complete system behind it: kitchen, loyalty, menu building, promotions, campaigns, analytics, and suggestions helped by PilotEat's own AI layer. It is live at piloteat.com, a real restaurant uses it, and the code is covered by **740 unit tests and 85 end-to-end tests**.", // src: R-NV; PE-site
+        "Most restaurants have a showcase site and, separately, a site to order from. Neither is built around the restaurant, and neither helps bring customers back the way a big fast-food chain's system does, where ordering, kitchen and loyalty are connected. I started PilotEat to answer that. It was also a way to test how far AI could speed up my own learning and development. Today it gives a restaurant a mobile site, ordering without an account, a kitchen screen, loyalty and a back office. It is live at piloteat.com, a real restaurant uses it, and **740 unit tests and 85 end-to-end tests** cover the code. Promotions, campaigns, analytics and AI suggestions are the goal for the product, and I don't count them as shipped.", // src: R-NV; PE-site; owner
       summary: {
         problem:
-          "Restaurants juggle a showcase site and a separate ordering site. Neither is optimised for them, and neither helps with loyalty or the customer journey like a fast-food chain's system.",
+          "Restaurants juggle a showcase site and a separate ordering site. Neither is optimized for them, and neither helps with loyalty or the customer journey like a fast-food chain's system.",
         built:
           "One platform that gives each restaurant its own mobile site, online ordering, a kitchen screen, a loyalty programme and a back office. Angular, TypeScript, PostgreSQL, Docker.", // src: R-NV; PE-site
         result:
@@ -872,7 +875,7 @@ export const en = {
             {
               type: "text",
               paragraphs: [
-                "Give each restaurant a site of its own, personalised to it, with the complete system behind it: from the kitchen to loyalty, through menu building, promotions, campaigns, analytics and suggestions helped by PilotEat's own AI layer. The restaurant keeps its identity and gets the kind of tools a chain has.",
+                "Give each restaurant a site of its own, with the complete system behind it, so that it keeps its identity and gets the kind of tools a chain has. The goal covers the kitchen, loyalty and menu building, then promotions, campaigns, analytics and AI-assisted suggestions. Those last four are still goals here, and the list below is what is live today.", // src: PE-site (checked 2026-12-08)
               ],
             },
           ],
@@ -899,15 +902,26 @@ export const en = {
               type: "list",
               items: [
                 "Multi-tenant: one platform serves many restaurants, and each one sees only its own data.",
-                "Access control is enforced on the server, so the browser is never the only guard.", // src: R-NV
+                "Access control is enforced on the server, so the browser is never the only guard. Three roles, cook, manager and owner, form a strict hierarchy, and there are three separate sign-in contexts: customers, the kitchen with a PIN, and staff with PKCE-based account recovery.", // src: R-NV, R-SE
                 "Orders are tracked in real time between the customer's phone and the kitchen.", // src: R-NV
-                "Angular and TypeScript front end, PostgreSQL database, Docker for packaging.", // src: R-NV
+                "Angular and TypeScript front end, Supabase (PostgreSQL with row-level security) as the backend, Docker for the local environment.", // src: R-NV, R-SE
               ],
             },
             {
               type: "text",
               paragraphs: [
-                "A restaurant uses it during service, where a broken order flow means lost orders. That is why the code is covered by **740 unit tests and 85 end-to-end tests**, the second kind going through whole journeys, from the order to the kitchen.", // src: R-NV
+                "A restaurant uses it during service, where a broken order flow means lost orders. That is why the code is covered by **740 unit tests and 85 end-to-end tests**, the second kind going through whole journeys, from the order to the kitchen. Test runs are also blocked from reaching production or the network, so a test can't touch real data.", // src: R-NV, R-SE
+              ],
+            },
+          ],
+        },
+        {
+          title: "How AI helped me build it",
+          blocks: [
+            {
+              type: "text",
+              paragraphs: [
+                "I used AI throughout the build, to learn faster and to develop faster. Part of the point was to find out how far that could take me toward a real product that answers real needs. That is separate from the AI suggestions listed among the product's goals, which I don't count as shipped.", // src: owner
               ],
             },
           ],
@@ -954,7 +968,7 @@ export const en = {
       title: "ASDL Grand Challenges: wildfire response and GPS-denied navigation",
       kicker: "Team research · Georgia Tech ASDL",
       tagline:
-        "Firefighting decisions are made on a fire that moves faster than anyone's picture of it. Our team tested drone observation and team mixes in a wildfire simulation over **2,592 runs**. In a second team, I led the visual-odometry module of a boat that navigates without GPS.", // src: R-NV, R-TT, EAB p.20, p.43-44
+        "Fighting a wildfire means deciding on a picture of the fire that is always late. In a team of five, we asked in simulation whether drone observation helps, over **2,592 runs**. In a second team of five, I led the visual-odometry module of a boat that navigates without GPS.", // src: R-NV, R-TT, EAB p.20, p.43-44
       size: "medium",
       steps: ["Building wildfire scenarios…", "Running the designed experiment…", "2,592 runs"], // src: R-NV, R-TT; EAB p.43-44
       cover: { kind: "media", media: { id: "gc-waarden-1" } },
@@ -970,13 +984,13 @@ export const en = {
         },
       ],
       meta: {
-        role: "Wildfire: co-led the team, built UAV observation, presented to the advisory board. Navigation: led the ORB-SLAM module.", // src: R-NV, R-TT
+        role: "Wildfire: co-led the team, extended COLOSSUS with UAV observation, presented to the advisory board. Navigation: led the ORB-SLAM module.", // src: R-NV, R-TT
         period: "2026", // src: R-TT
         team: "5 people per project. Advisors: Prof. Dimitri Mavris, Dr. Michael Balchanos", // src: R-TT
         stack: ["Python", "COLOSSUS", "ROS2", "Gazebo", "ORB-SLAM", "LiDAR and cameras"], // src: R-NV, R-TT
       },
       abstract:
-        "When a wildfire starts, commanders must decide where to send helicopters, aircraft, ground crews and bulldozers while the fire is still spreading and only partly seen. Satellites update slowly and aircraft see a narrow area, so our team asked whether drones watching the fire, and the mix of assets sent, change the outcome. We answered with a designed experiment of **2,592 runs** in an agent-based wildfire simulation. Drones lowered burned area and operating cost, and the team mix mattered a lot. In a second challenge, I led the visual-odometry module of a ROS2 navigation stack for a boat without GPS.", // src: R-NV, R-TT, EAB p.21, p.43-44, p.50-54
+        "When a wildfire starts, commanders must decide where to send helicopters, aircraft, ground crews and bulldozers while the fire is still spreading and only partly seen. Satellites update slowly and aircraft see a narrow area, so our team of five, sponsored by SAAB, asked whether drones watching the fire, and the mix of assets sent, change the outcome. We answered with a designed experiment of **2,592 runs** in an agent-based wildfire simulation. I co-led the team, extended the simulation with UAV observation and presented the results. Drones lowered burned area and operating cost, and the team mix mattered a lot. In a second team of five, sponsored by ONR, I led the visual-odometry module of a ROS2 navigation stack for a boat without GPS.", // src: R-NV, R-TT, EAB p.21, p.43-44, p.50-54
       summary: {
         problem:
           "Firefighting resources are sent based on a fire that spreads unpredictably and is only partly observed. A second team asked how a boat can navigate when GPS is not available.",
@@ -1017,6 +1031,17 @@ export const en = {
               paragraphs: [
                 "Wildfires are expensive: the 2018 California fires alone caused an estimated $148.5 billion in losses. A large part of the response is deciding where and when to send firefighting resources, and that depends on knowing where the fire is, how big it is and how fast it spreads.", // src: EAB p.6; AE-final s.2
                 "WAARDEN, sponsored by SAAB, asked us to build and simulate a framework for detecting wildfires and deploying firefighting assets when the fire is uncertain.", // src: EAB p.3
+              ],
+            },
+          ],
+        },
+        {
+          title: "Who did what",
+          blocks: [
+            {
+              type: "text",
+              paragraphs: [
+                "Both projects were done in teams of five, with ASDL advisors. In the wildfire project I co-led the team, extended COLOSSUS with the drone observation, implemented the logic that assigns resources under uncertainty, and was one of the two people who presented the results to ASDL's External Advisory Board. The team designed and ran the experiment together, and the results below are the team's results. In the navigation project I led the ORB-SLAM module and integrated the LiDAR and camera perception and the sensor fusion.", // src: R-NV, R-TT
               ],
             },
           ],
@@ -1135,10 +1160,10 @@ export const en = {
         period: "Jan 2026 – Present", // src: R-NV
         place: "Atlanta, GA",
         bullets: [
-          "Advisors: Prof. Dimitri Mavris and Dr. Michael Balchanos. My research is on using AI in model-based design and optimisation (MBSE, MDAO).", // src: R-NV
-          "Engineering Studio: I built a tool where an LLM proposes design changes from a SysML v2 model, the engineer approves each one, and code checks the requirements, so every decision can be traced.", // src: R-NV
-          "AE 8900: AI explanations of simulation code can be wrong, so I built a way to check them by running them against the original code, then applied it to NASA DAIDALUS and ICAROUS.", // src: R-NV
-          "Grand Challenges: wildfire response (SAAB) and GPS-denied navigation (ONR), in teams of 5.", // src: R-TT
+          "Advisors: Prof. Dimitri Mavris and Dr. Michael Balchanos. My research is on using AI in model-based design and optimization (MBSE, MDAO).", // src: R-NV
+          "Engineering Studio: I built, end to end, a tool where an LLM proposes design changes from a SysML v2 model, the engineer approves each one, and code checks the requirements, so every decision can be traced.", // src: R-NV
+          "AE 8900: individual research on checking AI explanations of simulation code by running them against the original code, applied to NASA DAIDALUS and ICAROUS.", // src: R-NV; owner
+          "Grand Challenges, in teams of 5: I co-led the wildfire response project (SAAB) and led the ORB-SLAM module of a GPS-denied navigation stack (ONR).", // src: R-NV, R-TT
         ],
         metrics: [
           {
@@ -1214,18 +1239,6 @@ export const en = {
     title: "Tools I work with",
     groups: [
       {
-        name: "AI & Agents",
-        items: [
-          "LLM harnesses (skills, tests)",
-          "Evaluation of AI outputs",
-          "LangGraph",
-          "LangChain",
-          "Ollama",
-          "Claude Code",
-          "Codex",
-        ], // src: R-NV
-      },
-      {
         name: "Programming",
         items: [
           "Python",
@@ -1238,6 +1251,17 @@ export const en = {
           "Pandas",
           "NumPy",
           "Streamlit",
+        ], // src: R-NV
+      },
+      {
+        name: "Engineering",
+        items: [
+          "MBSE",
+          "SysML v2",
+          "MDAO (OpenMDAO)",
+          "Requirements verification",
+          "Simulation",
+          "Design of Experiments",
         ], // src: R-NV
       },
       {
@@ -1257,14 +1281,15 @@ export const en = {
         ], // src: R-NV
       },
       {
-        name: "Engineering",
+        name: "AI & Agents",
         items: [
-          "MBSE",
-          "SysML v2",
-          "MDAO (OpenMDAO)",
-          "Requirements verification",
-          "Simulation",
-          "Design of Experiments",
+          "LLM harnesses (skills, tests)",
+          "Evaluation of AI outputs",
+          "LangGraph",
+          "LangChain",
+          "Ollama",
+          "Claude Code",
+          "Codex",
         ], // src: R-NV
       },
     ],
@@ -1272,10 +1297,12 @@ export const en = {
 
   about: {
     eyebrow: "About",
-    title: "How I got here",
+    title: "Computer science first, then aerospace",
     paragraphs: [
-      "I studied computer science at ENSEEIHT in Toulouse, then aerospace engineering at Georgia Tech. Along the way I validated flight systems at Airbus, built a machine learning tool at Air France Industries, and now do research at Georgia Tech's Aerospace Systems Design Laboratory.",
-      "The same question keeps coming back. Engineers have good reasons not to trust a tool they can't check, and AI is that kind of tool. So I build systems where the AI does the tedious part, a person makes the decisions, and plain code gives the verdicts. When I report a result, I say where the number comes from and where it stops holding.",
+      "I wanted to work in aerospace from the start. What drew me to it was how so many complex systems, often from very different disciplines, manage to work together toward a single goal.",
+      "I chose to start with computer science, at ENSEEIHT in Toulouse, and only then go on to aerospace engineering at Georgia Tech. I thought it was essential to understand and master computing before I could make full use of it in the other fields of engineering. Aerospace then gave me the other thing I was after, a systems approach: how components interact, what they depend on, what constrains them and how the whole behaves. I planned the two degrees as one path.",
+      "What I enjoy most is a problem where the existing solutions fall short, or where I don't know the answer yet. I usually start by asking why the problem exists at all, so that I work on the cause and not only on the symptoms. When something works, I want to know why. The problems I like best are the ones that make me learn something new and revise what I thought I understood.",
+      "I don't start from a technology and then look for a problem to justify it. I start from the problem, and then I look at which tools can actually help. AI is often one of them, because it shortens the time between an idea and a tested result. I learn faster and can try more directions. PilotEat was partly a way to find out how far that goes.",
     ],
     languagesTitle: "Languages",
     languages: [
@@ -1290,7 +1317,7 @@ export const en = {
   contact: {
     eyebrow: "Contact",
     title: "Let's talk",
-    text: "I'm looking for a role building LLM agents for engineering tools, simulation or software testing. I'm **available from February 2027** and can work in the US on OPT.", // src: R-NV
+    text: "I'm looking for a software, aerospace or R&D role starting in **February 2027**, and I can work in the US on OPT. If you're working on a hard problem, I'd be glad to talk about it.", // src: R-NV
     email: "anishan.sebanathan@outlook.com",
     linkedin: "https://www.linkedin.com/in/anishan-sebanathan",
     github: "https://github.com/Neosilver09",
@@ -1298,10 +1325,10 @@ export const en = {
     copied: "Copied",
     write: "Write to Anishan…",
     writeLabel: "Email Anishan",
-    suggestions: ["Discuss an Applied AI role", "Ask about Engineering Studio", "Grab a coffee in Atlanta"],
+    suggestions: ["Talk about a hard problem", "Ask about Engineering Studio", "Grab a coffee in Atlanta"],
   },
 
-  footer: { line: "Anishan Sebanathan · Aerospace engineering, Georgia Tech" },
+  footer: { line: "Anishan Sebanathan · Computer science and aerospace engineering" },
 
   ui: {
     abstract: "Abstract",

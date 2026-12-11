@@ -12,15 +12,17 @@ import type { Dictionary } from "./types";
  *   AE-script AE8900 speaker_script.md (s. = diapositive)
  *   AE-demo  AE8900 demo_video_narration.md
  *   EAB      WAARDEN_11_EAB_Presentation.pdf (p. = page)
+ *   R-SE     CV Systems Engineering (même dossier)
+ *   owner    Propos du propriétaire dans le brief éditorial, 2026-12-11 (motivations, parcours, usage de l'IA)
  * Typographie : " " = espace fine insecable (apres traitement), utilisee dans les
  * nombres, devant les unites et devant % : ? ! ;
  */
 
 export const fr: Dictionary = {
   meta: {
-    title: "Anishan Sebanathan, ingénieur aérospatial : des outils d'IA que les ingénieurs peuvent vérifier",
+    title: "Anishan Sebanathan, ingénieur aérospatial et logiciel",
     description:
-      "Ingénieur aérospatial (M.S. Georgia Tech, GPA 4,0). Je construis des agents LLM pour les outils d'ingénierie, la simulation et le test logiciel, et je vérifie ce qu'ils font. Pour chaque projet : le problème, le raisonnement, les chiffres et les limites.", // src: R-NV (GPA 4.0)
+      "Formé à l'informatique (ENSEEIHT) puis à l'ingénierie aérospatiale (M.S. Georgia Tech, GPA 4,0). Simulation, ingénierie système, logiciel et IA appliquée : pour chaque projet, le problème, le raisonnement, les chiffres et les limites.", // src: R-NV (GPA 4.0)
   },
 
   nav: {
@@ -34,16 +36,17 @@ export const fr: Dictionary = {
   },
 
   hero: {
-    prompt: "Que construit Anishan ?",
+    prompt: "Quels problèmes intéressent Anishan ?",
     thinking: "Réflexion…",
     questions: [
+      { text: "Pourquoi l'informatique avant l'aérospatial ?", href: "#about" },
       { text: "Montre-moi une démo qui tourne", href: "/work/engineering-studio#demo-design-loop" },
       { text: "Qu'a-t-il livré chez Air France ?", href: "/work/air-france-ml" },
       { text: "Est-il disponible en 2027 ?", href: "#contact" },
     ],
     askLabel: "Voir la réponse",
-    headline: "Je construis des outils d'IA que les ingénieurs peuvent **vérifier**.",
-    subline: "En ce moment, des agents LLM pour les outils d'ingénierie, la simulation et le test logiciel.",
+    headline: "J'aime travailler sur des **problèmes** que je ne sais pas encore résoudre.", // src: owner
+    subline: "J'ai étudié l'informatique à l'ENSEEIHT, à Toulouse, puis l'ingénierie aérospatiale à Georgia Tech. Je travaille sur la simulation et les logiciels d'ingénierie.", // src: owner, R-NV
     facts: [
       "M.S. Georgia Tech · **GPA 4,0**", // src: R-NV
       "Disponible dès février 2027 · OPT américain (STEM, jusqu'à 3 ans)", // src: R-NV
@@ -81,7 +84,7 @@ export const fr: Dictionary = {
     eyebrow: "Projets",
     title: "Ce sur quoi j'ai travaillé",
     intro:
-      "Presque tout revient à une même question : comment un ingénieur peut-il utiliser l'IA tout en sachant pourquoi chaque décision a été prise ? Deux projets de recherche à Georgia Tech, un outil de ventilation des coûts utilisé aujourd'hui par le contrôle de gestion d'Air France Industries, une plateforme pour les restaurants, et deux challenges en équipe.", // src: AF-sout s.17
+      "Deux projets de recherche à Georgia Tech, un outil de ventilation des coûts pour Air France Industries, une plateforme pour les restaurants et deux challenges en équipe. Chacun part du problème qu'il devait résoudre.",
     readMore: "Lire la suite",
   },
 
@@ -92,7 +95,7 @@ export const fr: Dictionary = {
       title: "Engineering Studio",
       kicker: "Recherche en master · Georgia Tech ASDL",
       tagline:
-        "Les ingénieurs ont besoin de l'IA pour explorer un design, mais ils ne peuvent pas valider une décision qu'ils ne savent pas retracer. Dans mon outil, l'IA propose, l'ingénieur décide, et du code classique vérifie chaque exigence. Sur un modèle de voiture de cascade, la charge sur les pneus à l'atterrissage a baissé de **94 %** en quatre essais.", // src: story.md §2, §5
+        "Explorer un design, c'est simuler, changer un paramètre et simuler de nouveau, et chaque décision en chemin doit rester traçable. J'ai construit un outil où l'IA propose des changements, l'ingénieur décide et du code classique vérifie les exigences. Sur un modèle de voiture de cascade, la charge sur les pneus à l'atterrissage a baissé de **94 %** en quatre essais.", // src: story.md §2, §5
       size: "large",
       steps: ["Lecture des exigences…", "Simulation du design proposé…", "Charge pneus −94 %"], // src: story.md §2, §5
       cover: { kind: "media", media: { id: "es-clip-baseline" } },
@@ -121,10 +124,10 @@ export const fr: Dictionary = {
         ], // src: README, R-NV
       },
       abstract:
-        "En ingénierie système, chaque décision de conception doit pouvoir être rattachée à une raison et à une personne. C'est pour ça que l'IA y est difficile à utiliser : on ne voit pas ce qui se passe à l'intérieur d'un modèle de langage, donc on ne peut pas dire pourquoi il a choisi telle valeur plutôt qu'une autre. Pourtant les ingénieurs ont besoin d'aide, parce qu'explorer un espace de conception demande beaucoup de code de simulation et la maîtrise de nombreux outils, ce qui n'est pas vraiment leur métier. Ma réponse est une boucle où l'IA propose, l'ingénieur décide, et du code déterministe calcule et vérifie. Sur un modèle de voiture de cascade, la charge sur les pneus à l'atterrissage est passée de **349,5 kN à 20,0 kN** en quatre essais, et la boucle a montré, chiffres à l'appui, pourquoi 30 s de vol sont hors d'atteinte.", // src: story.md §2, §5, §7 ; ES-deck s.1, s.13
+        "On explore un design en changeant un paramètre, en simulant et en vérifiant les exigences, encore et encore. Les paramètres interagissent : un réservoir plus grand contient plus de gaz, mais il alourdit aussi la voiture, et une voiture plus lourde cale dans la boucle. En ingénierie système, chacune de ces décisions doit en plus être rattachée à une personne et à une raison, ce qu'on obtient mal d'un modèle de langage dont on ne peut pas inspecter le fonctionnement. J'ai construit une boucle sur un modèle SysML v2 où l'IA lit les résultats et propose des changements, l'ingénieur décide de ce qui est lancé, et du code classique vérifie chaque exigence. Sur un modèle de voiture de cascade, la charge sur les pneus à l'atterrissage est passée de **349,5 kN à 20,0 kN** en quatre essais, et les chiffres tracés ont montré pourquoi 30 s de vol sont hors d'atteinte.", // src: story.md §2, §3, §5, §7 ; ES-deck s.1, s.13
       summary: {
         problem:
-          "Un ingénieur ne peut pas accepter une décision de conception que personne ne sait expliquer. Mais explorer un espace de conception à la main demande du code et des outils qui ne sont pas vraiment son métier.",
+          "Les paramètres interagissent : un changement peut corriger une exigence et en casser une autre. Chaque décision doit aussi rester traçable jusqu'à une personne, et explorer à la main demande du code de simulation et des outils qui ne sont pas vraiment le métier de l'ingénieur.", // src: story.md §3, §5 ; ES-deck s.1
         built:
           "Une boucle sur un modèle SysML v2. L'IA propose un ou deux changements, l'ingénieur les valide, les modifie ou les refuse, PyChrono simule, et du code vérifie 9 exigences. Chaque valeur renvoie à son auteur et à sa ligne dans le modèle.", // src: story.md §2, §6 ; ES-deck s.5
         result:
@@ -160,7 +163,7 @@ export const fr: Dictionary = {
             {
               type: "text",
               paragraphs: [
-                "En ingénierie système, on décrit un système dans un modèle : ses composants, leurs paramètres, et les exigences que le design doit tenir, chacune avec sa limite. J'utilise SysML v2, un langage standard pour écrire ces modèles. Pour vérifier un design, on transforme le modèle en simulation, on la lance, et on compare chaque résultat à sa limite. Puis on change un paramètre et on recommence. Répéter ça des dizaines de fois, c'est explorer l'espace de conception.",
+                "En ingénierie système, on décrit un système dans un modèle : ses composants, leurs paramètres, et les exigences que le design doit tenir, chacune avec sa limite. J'utilise SysML v2, un langage standard pour écrire ces modèles. Pour vérifier un design, on transforme le modèle en simulation, on la lance, et on compare chaque résultat à sa limite. Puis on change un paramètre et on recommence. Répéter ça des dizaines de fois, c'est explorer l'espace de conception. La difficulté, c'est que les paramètres interagissent : un changement qui corrige une exigence peut en casser une autre.", // src: story.md §3, §5
               ],
             },
           ],
@@ -201,7 +204,7 @@ export const fr: Dictionary = {
               type: "diagram",
               id: "es-loop",
               caption:
-                "La boucle de conception. L'IA propose, l'ingénieur décide de ce qui est lancé, et le code, pas l'IA, rend le verdict.",
+                "La boucle de conception. L'IA propose, l'ingénieur décide de ce qui est lancé, et le code rend le verdict.",
             },
             {
               type: "list",
@@ -355,7 +358,7 @@ export const fr: Dictionary = {
       seo: {
         title: "Engineering Studio : explorer un design avec l'IA en gardant la trace de chaque décision | Anishan Sebanathan",
         description:
-          "Les ingénieurs ont besoin de l'IA pour explorer un design, mais pas au prix de décisions qu'ils ne peuvent pas retracer. Ici, l'IA propose, l'ingénieur décide et le code vérifie chaque exigence. Charge sur les pneus à l'atterrissage en baisse de 94 % en quatre essais.", // src: story.md §5
+          "Explorer un design, c'est beaucoup de simulations, et chaque décision en chemin doit rester traçable. Ici, l'IA propose des changements, l'ingénieur décide et le code vérifie chaque exigence. Sur un modèle de voiture de cascade, charge sur les pneus à l'atterrissage en baisse de 94 % en quatre essais.", // src: story.md §5
       },
     },
 
@@ -365,7 +368,7 @@ export const fr: Dictionary = {
       title: "Vérifier les explications de l'IA sur du code de simulation",
       kicker: "Projet spécial AE 8900 · Georgia Tech",
       tagline:
-        "Dans une simulation complexe, beaucoup de règles interagissent et peu sont écrites quelque part. Une IA peut lire le code et expliquer une règle, mais elle peut se tromper avec aplomb. J'ai confronté chaque explication au code d'origine : **13 fausses sur 14** ont été détectées, dont une dans un logiciel de la NASA.", // src: AE-draft p.11 ; AE-PD
+        "Dans une simulation de feux de forêt, certains agents s'arrêtaient d'avancer et aucun document ne listait les règles en cause. Une IA peut lire le code et expliquer une règle, mais elle peut se tromper avec aplomb. J'ai confronté chaque explication au code d'origine : **13 fausses sur 14** ont été détectées, dont une dans un logiciel de la NASA.", // src: AE-draft p.11 ; AE-PD ; AE-final s.5
       size: "large",
       steps: ["Lecture du code des agents…", "Comparaison avec les vraies décisions…", "13 fausses sur 14 détectées"], // src: AE-draft p.11
       cover: { kind: "media", media: { id: "ae-demo" } },
@@ -382,7 +385,7 @@ export const fr: Dictionary = {
         },
       ],
       meta: {
-        role: "Chercheur. Conception de la méthode, des tests et de l'atelier de vérification.",
+        role: "Recherche individuelle avec un encadrant. J'ai conçu la méthode, les tests et l'atelier de vérification.", // src: owner (recherche individuelle, encadrant Dr Balchanos)
         period: "Automne 2026",
         team: "Encadrant : Dr Michael Balchanos",
         stack: [
@@ -395,7 +398,7 @@ export const fr: Dictionary = {
         ], // src: R-NV, AE-script s.18, s.22, s.23
       },
       abstract:
-        "Dans les simulations et les systèmes complexes, les agents suivent beaucoup de règles qui interagissent entre elles. Ces règles sont souvent mal documentées, et même quand elles le sont, leurs conséquences restent difficiles à prévoir. Je l'ai vécu sur une simulation de feux de forêt où certains agents s'arrêtaient sans que personne ne sache pourquoi. Une idée est de laisser une IA lire le code et écrire chaque règle. Mais une explication d'IA peut être fausse tout en ayant l'air sûre d'elle, il faut donc la vérifier. Je fais tourner la règle de l'IA et le code d'origine sur les mêmes entrées, et je compare leurs décisions. Sur un simulateur en grille et deux logiciels aéronautiques de la NASA, la méthode a détecté **13 règles fausses sur 14** sans signaler une seule règle correcte.", // src: AE-PD ; AE-final s.5, s.6 ; AE-draft p.11, AE-script s.27
+        "Dans la simulation de feux de forêt d'un projet d'équipe, certains agents s'arrêtaient d'avancer sans que personne sache pourquoi. Chaque agent suit des règles écrites dans le code, aucun document ne les listait, et leur effet combiné est difficile à prévoir. Demander à une IA de lire le code et d'écrire chaque règle ferait gagner beaucoup de lecture, mais une explication d'IA peut être fausse tout en paraissant sûre d'elle. Je traite donc la règle de l'IA comme une hypothèse : je l'exécute avec le code d'origine sur les mêmes entrées et je compare leurs décisions. Sur un simulateur en grille et deux logiciels aéronautiques de la NASA, cela a détecté **13 règles fausses sur 14** sans signaler une seule règle correcte.", // src: AE-PD ; AE-final s.5, s.6 ; AE-draft p.11, AE-script s.27
       summary: {
         problem:
           "Les règles d'une simulation sont dispersées dans le code et rarement documentées. Une IA peut les expliquer, mais une explication fausse a l'air aussi sûre qu'une juste.",
@@ -607,7 +610,7 @@ export const fr: Dictionary = {
       title: "Air France Industries : automatiser la ventilation des coûts de transport",
       kicker: "Industrie · Air France Industries, Paris",
       tagline:
-        "Chaque mois, le contrôle de gestion ventilait à la main les coûts des transporteurs entre les business units, à partir de dix fichiers dans dix formats. J'ai gardé les règles métier là où elles marchent et réservé le machine learning aux lignes qu'elles ne savaient pas traiter. 40 jours-homme de travail mensuel tournent maintenant en **moins de 3 heures**.", // src: R-NV, R-TT ; AF-sout s.4
+        "Chaque mois, le contrôle de gestion ventilait à la main les coûts des transporteurs entre les business units, à partir de dix fichiers dans dix formats et avec des règles que personne n'avait écrites. Des règles explicites pouvaient régler la plupart des lignes, et le machine learning n'était utile que pour le reste. 40 jours-homme de travail mensuel tournent maintenant en **moins de 3 heures**.", // src: R-NV, R-TT ; AF-sout s.4, s.10
       size: "medium",
       steps: ["Application des règles métier…", "Classification des lignes restantes…", "40 jours → 3 h"], // src: R-NV, R-TT
       cover: { kind: "chart", id: "af-before-after" },
@@ -624,7 +627,7 @@ export const fr: Dictionary = {
         },
       ],
       meta: {
-        role: "Stagiaire data scientist et ingénieur",
+        role: "Stagiaire data scientist et ingénieur. Conception du système hybride, du pipeline et du tableau de bord.", // src: R-NV, R-TT
         period: "Mai 2025 – déc. 2025", // src: R-NV
         stack: ["Python", "scikit-learn", "pandas", "Streamlit"], // src: R-NV, R-TT
       },
@@ -699,7 +702,7 @@ export const fr: Dictionary = {
             {
               type: "text",
               paragraphs: [
-                "Laisser les règles décider là où elles fonctionnent, et n'utiliser le machine learning que pour ce qu'elles ne savent pas trancher. Chaque ligne vient alors soit d'une règle explicite, soit d'une prédiction du modèle, et on sait toujours laquelle.", // src: AF-report p.20, p.61
+                "Utiliser chaque outil là où il convient. Une règle fonctionne quand quelqu'un peut l'énoncer : elle est exacte, un auditeur peut la lire, et environ 80 % des lignes étaient dans ce cas. Les autres lignes n'avaient pas de règle applicable, à cause d'une colonne absente, d'une valeur mal formatée ou d'un cas nouveau, et la meilleure information qui restait était le schéma de milliers de décisions passées, ce qu'apprend un classifieur. Chaque ligne vient ainsi soit d'une règle explicite, soit d'une prédiction du modèle, et on sait toujours laquelle.", // src: AF-report p.8, p.20, p.61 ; AF-sout s.10
               ],
             },
           ],
@@ -804,7 +807,7 @@ export const fr: Dictionary = {
       title: "PilotEat : un site propre à chaque restaurant, avec tout le système derrière",
       kicker: "Projet full-stack · en ligne sur piloteat.com",
       tagline:
-        "Les restaurants ont en général un site vitrine et un site de commande à part, et aucun des deux ne fidélise comme le système d'une grande chaîne de fast-food. PilotEat donne à chaque restaurant son propre site avec tout le système derrière, de la cuisine à la fidélité. Un restaurant l'utilise aujourd'hui, et le code est couvert par **740 tests unitaires et 85 tests de bout en bout**.", // src: R-NV ; PE-site
+        "Un restaurant a en général un site vitrine et un site de commande à part, et aucun des deux ne fait revenir les clients comme le système d'une grande chaîne de fast-food. J'ai construit PilotEat pour donner à chaque restaurant son propre site, avec la commande, la cuisine et la fidélité derrière. Un restaurant l'utilise aujourd'hui, et **740 tests unitaires et 85 tests de bout en bout** couvrent le code.", // src: R-NV ; PE-site ; owner
       size: "medium",
       steps: ["Prise de la commande…", "La cuisine sonne…", "740 unitaires · 85 E2E"], // src: R-NV ; PE-site
       cover: { kind: "media", media: { id: "pe-demo-fr" } },
@@ -821,11 +824,11 @@ export const fr: Dictionary = {
       meta: {
         role: "Conception et mise en production de toute la plateforme",
         period: "En ligne",
-        stack: ["Angular", "TypeScript", "PostgreSQL", "Docker"], // src: R-NV
+        stack: ["Angular", "TypeScript", "Supabase", "PostgreSQL", "Docker"], // src: R-NV, R-SE
       },
       heroMedia: { id: "pe-demo-fr" },
       abstract:
-        "La plupart des restaurants ont un site vitrine et, à côté, un site pour commander. Aucun des deux n'est vraiment optimisé pour eux, et aucun n'aide à faire revenir les clients comme le fait le système d'une grande chaîne de fast-food, où commande, cuisine et fidélité sont reliées. L'objectif de PilotEat : un site personnalisé pour chaque restaurant, avec tout le système derrière, de la cuisine à la fidélité en passant par la création des menus, les offres promotionnelles, les campagnes, les analyses et des suggestions appuyées par la couche d'IA propre à PilotEat. La plateforme est en ligne sur piloteat.com, un vrai restaurant l'utilise, et le code est couvert par **740 tests unitaires et 85 tests de bout en bout**.", // src: R-NV ; PE-site
+        "La plupart des restaurants ont un site vitrine et, à part, un site pour commander. Aucun des deux n'est construit autour du restaurant, et aucun n'aide à faire revenir les clients comme le système d'une grande chaîne de fast-food, où commande, cuisine et fidélité sont reliées. J'ai lancé PilotEat pour répondre à ce problème. C'était aussi l'occasion de voir jusqu'où l'IA pouvait accélérer mon apprentissage et mon développement. Aujourd'hui, la plateforme donne à un restaurant un site mobile, la commande sans compte, un écran cuisine, la fidélité et un back-office. Elle est en ligne sur piloteat.com, un vrai restaurant l'utilise, et **740 tests unitaires et 85 tests de bout en bout** couvrent le code. Les offres promotionnelles, les campagnes, les analyses et les suggestions d'IA sont l'objectif du produit, et je ne les compte pas comme livrées.", // src: R-NV ; PE-site ; owner
       summary: {
         problem:
           "Les restaurants jonglent entre un site vitrine et un site de commande séparé. Aucun n'est optimisé pour eux, et aucun n'aide la fidélité ni le parcours client comme le système d'une chaîne de fast-food.",
@@ -868,7 +871,7 @@ export const fr: Dictionary = {
             {
               type: "text",
               paragraphs: [
-                "Donner à chaque restaurant un site à lui, personnalisé, avec tout le système derrière : de la cuisine à la fidélité, en passant par la création des menus, les offres promotionnelles, les campagnes, les analyses et des suggestions appuyées par la couche d'IA propre à PilotEat. Le restaurant garde son identité et dispose du même genre d'outils qu'une chaîne.",
+                "Donner à chaque restaurant un site à lui, avec tout le système derrière, pour qu'il garde son identité et dispose du même genre d'outils qu'une chaîne. L'objectif couvre la cuisine, la fidélité et la création des menus, puis les offres promotionnelles, les campagnes, les analyses et des suggestions assistées par l'IA. Ces quatre derniers points restent des objectifs ici, et la liste ci-dessous est ce qui est en ligne aujourd'hui.", // src: PE-site (vérifié le 2026-12-08)
               ],
             },
           ],
@@ -895,15 +898,26 @@ export const fr: Dictionary = {
               type: "list",
               items: [
                 "Multi-tenant : une seule plateforme sert plusieurs restaurants, et chacun ne voit que ses propres données.",
-                "Le contrôle d'accès est appliqué côté serveur : le navigateur n'est jamais le seul garde-fou.", // src: R-NV
+                "Le contrôle d'accès est appliqué côté serveur : le navigateur n'est jamais le seul garde-fou. Trois rôles, cuisinier, manager et propriétaire, forment une hiérarchie stricte, et il y a trois contextes de connexion séparés : les clients, la cuisine avec un code PIN, et le personnel avec une récupération de compte fondée sur PKCE.", // src: R-NV, R-SE
                 "Les commandes sont suivies en temps réel entre le téléphone du client et la cuisine.", // src: R-NV
-                "Front-end en Angular et TypeScript, base PostgreSQL, Docker pour le déploiement.", // src: R-NV
+                "Front-end en Angular et TypeScript, backend Supabase (PostgreSQL avec sécurité au niveau des lignes), Docker pour l'environnement local.", // src: R-NV, R-SE
               ],
             },
             {
               type: "text",
               paragraphs: [
-                "Un restaurant l'utilise pendant le service, et là, un parcours de commande cassé, ce sont des commandes perdues. C'est pour ça que le code est couvert par **740 tests unitaires et 85 tests de bout en bout**, ces derniers suivant des parcours entiers, de la commande jusqu'à la cuisine.", // src: R-NV
+                "Un restaurant l'utilise pendant le service, et là, un parcours de commande cassé, ce sont des commandes perdues. C'est pour ça que le code est couvert par **740 tests unitaires et 85 tests de bout en bout**, ces derniers suivant des parcours entiers, de la commande jusqu'à la cuisine. Les exécutions de test n'ont en outre pas accès à la production ni au réseau, donc un test ne peut pas toucher de vraies données.", // src: R-NV, R-SE
+              ],
+            },
+          ],
+        },
+        {
+          title: "Comment l'IA m'a aidé à le construire",
+          blocks: [
+            {
+              type: "text",
+              paragraphs: [
+                "Je me suis servi de l'IA tout au long du développement, pour apprendre plus vite et pour avancer plus vite. Je voulais aussi voir jusqu'où ça pouvait me mener vers un vrai produit qui répond à de vrais besoins. C'est autre chose que les suggestions d'IA citées parmi les objectifs du produit, que je ne compte pas comme livrées.", // src: owner
               ],
             },
           ],
@@ -950,7 +964,7 @@ export const fr: Dictionary = {
       title: "ASDL Grand Challenges : lutte contre les feux de forêt et navigation sans GPS",
       kicker: "Recherche en équipe · Georgia Tech ASDL",
       tagline:
-        "Les décisions de lutte contre un feu se prennent sur un incendie qui avance plus vite que l'image qu'on en a. Notre équipe a testé l'observation par drones et la composition des équipes dans une simulation de feux de forêt, sur **2 592 simulations**. Dans une deuxième équipe, j'ai dirigé le module d'odométrie visuelle d'un bateau qui navigue sans GPS.", // src: R-NV, R-TT, EAB p.20, p.43-44
+        "Lutter contre un feu de forêt, c'est décider à partir d'une image du feu qui a toujours du retard. Dans une équipe de cinq, nous avons cherché en simulation si l'observation par drones aidait, sur **2 592 simulations**. Dans une deuxième équipe de cinq, j'ai dirigé le module d'odométrie visuelle d'un bateau qui navigue sans GPS.", // src: R-NV, R-TT, EAB p.20, p.43-44
       size: "medium",
       steps: ["Construction des scénarios d'incendie…", "Lancement du plan d'expériences…", "2 592 simulations"], // src: R-NV, R-TT ; EAB p.43-44
       cover: { kind: "media", media: { id: "gc-waarden-1" } },
@@ -966,13 +980,13 @@ export const fr: Dictionary = {
         },
       ],
       meta: {
-        role: "Feux de forêt : co-pilotage de l'équipe, observation par drones, présentation au comité consultatif. Navigation : responsable du module ORB-SLAM.", // src: R-NV, R-TT
+        role: "Feux de forêt : co-pilotage de l'équipe, observation par drones ajoutée à COLOSSUS, présentation au comité consultatif. Navigation : responsable du module ORB-SLAM.", // src: R-NV, R-TT
         period: "2026", // src: R-TT
         team: "5 personnes par projet. Encadrants : Pr Dimitri Mavris, Dr Michael Balchanos", // src: R-TT
         stack: ["Python", "COLOSSUS", "ROS2", "Gazebo", "ORB-SLAM", "LiDAR et caméras"], // src: R-NV, R-TT
       },
       abstract:
-        "Quand un feu de forêt démarre, il faut décider où envoyer hélicoptères, avions, équipes au sol et bulldozers alors que le feu avance encore et qu'on ne le voit qu'en partie. Les satellites se mettent à jour lentement et les avions ne voient qu'une zone étroite. Notre équipe s'est donc demandé si des drones qui surveillent le feu, et la composition des moyens envoyés, changent le résultat. On y a répondu avec un plan d'expériences de **2 592 simulations** dans une simulation multi-agents de feux de forêt. Les drones ont réduit la surface brûlée et le coût d'exploitation, et la composition des équipes a beaucoup compté. Dans un second challenge, j'ai dirigé le module d'odométrie visuelle d'une pile de navigation ROS2 pour un bateau sans GPS.", // src: R-NV, R-TT, EAB p.21, p.43-44, p.50-54
+        "Quand un feu de forêt démarre, il faut décider où envoyer hélicoptères, avions, équipes au sol et bulldozers alors que le feu avance encore et qu'on ne le voit qu'en partie. Les satellites se mettent à jour lentement et les avions ne voient qu'une zone étroite. Notre équipe de cinq, sponsorisée par SAAB, s'est donc demandé si des drones qui surveillent le feu, et la composition des moyens envoyés, changent le résultat. On y a répondu avec un plan d'expériences de **2 592 simulations** dans une simulation multi-agents de feux de forêt. J'ai co-piloté l'équipe, ajouté l'observation par drones à la simulation et présenté les résultats. Les drones ont réduit la surface brûlée et le coût d'exploitation, et la composition des équipes a beaucoup compté. Dans une seconde équipe de cinq, sponsorisée par l'ONR, j'ai dirigé le module d'odométrie visuelle d'une pile de navigation ROS2 pour un bateau sans GPS.", // src: R-NV, R-TT, EAB p.21, p.43-44, p.50-54
       summary: {
         problem:
           "On envoie les moyens de lutte en fonction d'un feu qui se propage de façon imprévisible et qu'on n'observe qu'en partie. Une deuxième équipe s'est demandé comment un bateau peut naviguer sans GPS.",
@@ -1013,6 +1027,17 @@ export const fr: Dictionary = {
               paragraphs: [
                 "Les feux de forêt coûtent cher : rien qu'en Californie, ceux de 2018 ont causé environ 148,5 milliards de dollars de pertes. Une grande partie de la réponse consiste à décider où et quand envoyer les moyens de lutte, et cela dépend de ce qu'on sait du feu : où il est, sa taille, sa vitesse de propagation.", // src: EAB p.6 ; AE-final s.2
                 "WAARDEN, sponsorisé par SAAB, nous demandait de concevoir et simuler un cadre pour détecter les feux de forêt et déployer les moyens de lutte face à un feu incertain.", // src: EAB p.3
+              ],
+            },
+          ],
+        },
+        {
+          title: "Qui a fait quoi",
+          blocks: [
+            {
+              type: "text",
+              paragraphs: [
+                "Les deux projets ont été menés en équipes de cinq, avec des encadrants de l'ASDL. Dans le projet sur les feux de forêt, j'ai co-piloté l'équipe, ajouté l'observation par drones à COLOSSUS, codé la logique qui affecte les moyens en situation d'incertitude, et fait partie des deux personnes qui ont présenté les résultats au comité consultatif externe de l'ASDL. L'équipe a conçu et lancé l'expérience ensemble, et les résultats ci-dessous sont ceux de l'équipe. Dans le projet de navigation, j'ai dirigé le module ORB-SLAM et intégré la perception LiDAR et caméra ainsi que la fusion de capteurs.", // src: R-NV, R-TT
               ],
             },
           ],
@@ -1132,9 +1157,9 @@ export const fr: Dictionary = {
         place: "Atlanta, GA",
         bullets: [
           "Encadrants : Pr Dimitri Mavris et Dr Michael Balchanos. Mes recherches portent sur l'usage de l'IA dans la conception et l'optimisation fondées sur les modèles (MBSE, MDAO).", // src: R-NV
-          "Engineering Studio : j'ai construit un outil où un LLM propose des modifications de conception à partir d'un modèle SysML v2, l'ingénieur valide chacune, et du code vérifie les exigences, pour que chaque décision soit traçable.", // src: R-NV
-          "AE 8900 : les explications de code de simulation produites par une IA peuvent être fausses, j'ai donc construit une méthode pour les vérifier en les exécutant face au code d'origine, puis je l'ai appliquée à NASA DAIDALUS et ICAROUS.", // src: R-NV
-          "Grand Challenges : lutte contre les feux de forêt (SAAB) et navigation sans GPS (ONR), en équipes de 5.", // src: R-TT
+          "Engineering Studio : j'ai construit, de bout en bout, un outil où un LLM propose des modifications de conception à partir d'un modèle SysML v2, l'ingénieur valide chacune, et du code vérifie les exigences, pour que chaque décision soit traçable.", // src: R-NV
+          "AE 8900 : recherche individuelle sur la vérification des explications de code de simulation produites par une IA, en les exécutant face au code d'origine, appliquée à NASA DAIDALUS et ICAROUS.", // src: R-NV ; owner
+          "Grand Challenges, en équipes de 5 : j'ai co-piloté le projet sur les feux de forêt (SAAB) et dirigé le module ORB-SLAM d'une pile de navigation sans GPS (ONR).", // src: R-NV, R-TT
         ],
         metrics: [
           {
@@ -1210,18 +1235,6 @@ export const fr: Dictionary = {
     title: "Les outils avec lesquels je travaille",
     groups: [
       {
-        name: "IA et agents",
-        items: [
-          "Harnais LLM (skills, tests)",
-          "Évaluation des sorties d'IA",
-          "LangGraph",
-          "LangChain",
-          "Ollama",
-          "Claude Code",
-          "Codex",
-        ], // src: R-NV
-      },
-      {
         name: "Programmation",
         items: [
           "Python",
@@ -1234,6 +1247,17 @@ export const fr: Dictionary = {
           "Pandas",
           "NumPy",
           "Streamlit",
+        ], // src: R-NV
+      },
+      {
+        name: "Ingénierie",
+        items: [
+          "MBSE",
+          "SysML v2",
+          "MDAO (OpenMDAO)",
+          "Vérification des exigences",
+          "Simulation",
+          "Plans d'expériences",
         ], // src: R-NV
       },
       {
@@ -1253,14 +1277,15 @@ export const fr: Dictionary = {
         ], // src: R-NV
       },
       {
-        name: "Ingénierie",
+        name: "IA et agents",
         items: [
-          "MBSE",
-          "SysML v2",
-          "MDAO (OpenMDAO)",
-          "Vérification des exigences",
-          "Simulation",
-          "Plans d'expériences",
+          "Harnais LLM (skills, tests)",
+          "Évaluation des sorties d'IA",
+          "LangGraph",
+          "LangChain",
+          "Ollama",
+          "Claude Code",
+          "Codex",
         ], // src: R-NV
       },
     ],
@@ -1268,10 +1293,12 @@ export const fr: Dictionary = {
 
   about: {
     eyebrow: "À propos",
-    title: "Mon parcours",
+    title: "L'informatique d'abord, puis l'aérospatial",
     paragraphs: [
-      "J'ai étudié l'informatique à l'ENSEEIHT, à Toulouse, puis l'ingénierie aérospatiale à Georgia Tech. En chemin, j'ai fait de la validation de systèmes de vol chez Airbus, construit un outil de machine learning chez Air France Industries, et je fais aujourd'hui de la recherche à l'Aerospace Systems Design Laboratory de Georgia Tech.",
-      "La même question revient sans cesse. Les ingénieurs ont de bonnes raisons de ne pas faire confiance à un outil qu'ils ne peuvent pas vérifier, et l'IA est exactement ce genre d'outil. Je construis donc des systèmes où l'IA fait la partie fastidieuse, une personne prend les décisions, et du code classique rend les verdicts. Quand je donne un résultat, je dis d'où vient le chiffre et à partir d'où il ne tient plus.",
+      "Depuis le début, je voulais travailler dans l'aérospatial. Ce qui m'attirait, c'est la façon dont tant de systèmes complexes, souvent issus de disciplines très différentes, arrivent à fonctionner ensemble vers un même objectif.",
+      "J'ai choisi de commencer par l'informatique, à l'ENSEEIHT à Toulouse, avant de poursuivre en ingénierie aérospatiale à Georgia Tech. Il me semblait essentiel de comprendre et de maîtriser l'informatique avant de pouvoir en tirer pleinement parti dans les autres domaines de l'ingénierie. L'aérospatial m'a ensuite apporté l'autre chose que je cherchais, une approche systémique : comprendre comment les composants interagissent, de quoi ils dépendent, ce qui les contraint et comment l'ensemble fonctionne. J'ai pensé ces deux formations comme un seul parcours.",
+      "Ce que je préfère, ce sont les problèmes pour lesquels les solutions existantes ne me satisfont pas, ou dont je ne connais pas encore la réponse. Je commence souvent par me demander pourquoi le problème existe, pour m'attaquer à sa cause et pas seulement à ses symptômes. Quand quelque chose marche, je veux comprendre pourquoi. Les problèmes qui me plaisent le plus sont ceux qui m'obligent à apprendre et à revoir ce que je croyais avoir compris.",
+      "Je ne pars pas d'une technologie pour chercher ensuite un problème qui la justifie. Je pars du problème, puis je regarde quels outils peuvent vraiment aider. L'IA en fait souvent partie, parce qu'elle raccourcit le temps entre une idée et un résultat vérifié. J'apprends plus vite et je peux essayer plus de pistes. PilotEat était en partie une façon de voir jusqu'où ça peut aller.",
     ],
     languagesTitle: "Langues",
     languages: [
@@ -1286,7 +1313,7 @@ export const fr: Dictionary = {
   contact: {
     eyebrow: "Contact",
     title: "Parlons-en",
-    text: "Je cherche un poste où construire des agents LLM pour les outils d'ingénierie, la simulation ou le test logiciel. Je suis **disponible à partir de février 2027** et je peux travailler aux États-Unis sous OPT.", // src: R-NV
+    text: "Je cherche un poste en développement logiciel, en aérospatial ou en R&D à partir de **février 2027**, et je peux travailler aux États-Unis sous OPT. Si vous travaillez sur un problème difficile, j'aimerais en discuter.", // src: R-NV
     email: "anishan.sebanathan@outlook.com",
     linkedin: "https://www.linkedin.com/in/anishan-sebanathan",
     github: "https://github.com/Neosilver09",
@@ -1294,10 +1321,10 @@ export const fr: Dictionary = {
     copied: "Copié",
     write: "Écrire à Anishan…",
     writeLabel: "Écrire un e-mail à Anishan",
-    suggestions: ["Parler d'un poste en IA appliquée", "Poser une question sur Engineering Studio", "Prendre un café à Atlanta"],
+    suggestions: ["Parler d'un problème difficile", "Poser une question sur Engineering Studio", "Prendre un café à Atlanta"],
   },
 
-  footer: { line: "Anishan Sebanathan · Ingénierie aérospatiale, Georgia Tech" },
+  footer: { line: "Anishan Sebanathan · Informatique et ingénierie aérospatiale" },
 
   ui: {
     abstract: "Résumé",
