@@ -8,7 +8,7 @@ import { RichText } from "@/components/ui/RichText";
 
 /**
  * The abstract streams in like an LLM answer after a short "Summarizing…",
- * then Problem / What I built / Result land one by one in a "plan overview"
+ * then Problem / What I built / Result (/ Outlook) land one by one in a "plan overview"
  * card whose boxes tick. Full text in the server HTML; final state without
  * JavaScript and under reduced motion.
  */
@@ -17,6 +17,7 @@ export function Abstract({ project, ui }: { project: Project; ui: Dictionary["ui
     { label: ui.problem, text: project.summary.problem },
     { label: ui.built, text: project.summary.built },
     { label: ui.result, text: project.summary.result },
+    ...(project.summary.outlook ? [{ label: ui.outlook, text: project.summary.outlook }] : []),
   ];
   return (
     <section aria-labelledby="abstract-title" className="mx-auto w-full max-w-[42rem] py-12 sm:py-16">

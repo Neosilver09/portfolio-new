@@ -111,7 +111,12 @@ export type Block =
   | { type: "figure"; media: MediaRef[]; layout?: "single" | "grid" }
   | { type: "chart"; id: ChartId; caption: string }
   | { type: "diagram"; id: DiagramId; caption: string }
-  | { type: "demo"; id: DemoId; caption: string };
+  | { type: "demo"; id: DemoId; caption: string }
+  /**
+   * Where the work stands, in three columns: what is built and works today,
+   * what experiments have shown, and what is still a goal or a perspective.
+   */
+  | { type: "scope"; built: string[]; shown: string[]; next: string[] };
 
 /** A numbered part of a case study ("01 Problem", "02 Method", ...). */
 export interface Part {
@@ -129,9 +134,11 @@ export type ProjectSlug =
 export interface Project {
   slug: ProjectSlug;
   title: string;
+  /** Optional plain line under the title that says what the project is. */
+  subtitle?: string;
   /** Small line above the title, e.g. "Graduate research · Georgia Tech ASDL". */
   kicker: string;
-  /** One sentence for the home card: problem -> result. */
+  /** Two sentences for the home card: the general problem, then what I built. */
   tagline: string;
   /** Card size on the home page. */
   size: "large" | "medium";
@@ -141,7 +148,7 @@ export interface Project {
    */
   steps: [string, string, string];
   cover: Visual;
-  /** Two metrics shown on the home card. */
+  /** Up to two results on the home card, each with its context in the label. */
   cardMetrics: Metric[];
   meta: {
     role: string;
@@ -151,7 +158,11 @@ export interface Project {
   };
   /** Three-line abstract, like a paper. */
   abstract: string;
-  summary: { problem: string; built: string; result: string };
+  /**
+   * The overview card under the abstract: the general problem, what I built,
+   * what the experiments show, and (optional) where it is going.
+   */
+  summary: { problem: string; built: string; result: string; outlook?: string };
   /** 3-4 key numbers, each with a source. */
   keyMetrics: Metric[];
   /** Main video or image at the top of the case study. */
@@ -214,8 +225,6 @@ export interface Dictionary {
     ctaContact: string;
     media: MediaRef;
   };
-  /** The four proof numbers under the hero. */
-  proof: Metric[];
   work: {
     eyebrow: string;
     title: string;
@@ -276,7 +285,13 @@ export interface Dictionary {
     problem: string;
     built: string;
     result: string;
+    /** Label of the optional fourth row of the overview card. */
+    outlook: string;
     keyNumbers: string;
+    /** Column titles of a "scope" block. */
+    scopeBuilt: string;
+    scopeShown: string;
+    scopeNext: string;
     /** Quiet label of the organisation logo row under the key numbers. */
     orgs: string;
     source: string;

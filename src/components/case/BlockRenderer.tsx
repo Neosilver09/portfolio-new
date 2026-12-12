@@ -95,6 +95,38 @@ export function BlockRenderer({
         </FigureFrame>
       );
 
+    case "scope": {
+      // Where the work stands: built and working / shown in experiments / not done yet.
+      const cols = [
+        { label: ui.scopeBuilt, items: block.built, dot: "bg-pass" },
+        { label: ui.scopeShown, items: block.shown, dot: "bg-hue" },
+        { label: ui.scopeNext, items: block.next, dot: "border border-line-strong bg-transparent" },
+      ].filter((c) => c.items.length > 0);
+      return (
+        <Reveal
+          as="div"
+          className={`${WIDE} grid overflow-hidden rounded-card border border-line bg-surface/90 shadow-[0_1px_2px_rgb(16_24_40/0.04),0_16px_40px_-28px_rgb(16_24_40/0.35)] md:grid-cols-3 md:divide-x md:divide-line`}
+          stagger={0.08}
+        >
+          {cols.map((c, i) => (
+            <RevealItem key={c.label} as="section" className={`p-5 sm:p-6 ${i > 0 ? "border-t border-line md:border-t-0" : ""}`}>
+              <h3 className="label-mono flex items-center gap-2.5 text-ink">
+                <span aria-hidden="true" className={`inline-block size-2.5 rounded-full ${c.dot}`} />
+                {c.label}
+              </h3>
+              <ul className="mt-4 space-y-3">
+                {c.items.map((it) => (
+                  <li key={it} className="text-[0.9375rem] leading-relaxed text-ink/90">
+                    <RichText text={it} />
+                  </li>
+                ))}
+              </ul>
+            </RevealItem>
+          ))}
+        </Reveal>
+      );
+    }
+
     case "demo":
       // `#demo-<id>` is the target of the hero's "Show me a working demo".
       return (
