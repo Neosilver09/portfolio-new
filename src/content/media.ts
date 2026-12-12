@@ -9,8 +9,8 @@ export const media: Record<MediaId, MediaAsset> = {
     width: 1600,
     height: 634,
     bytes: 952094,
-    alt: { en: "Clean screen recording of the engineering app replaying the stunt car simulation in 3D.", fr: "Enregistrement d'écran sans annotation de l'application qui rejoue en 3D la simulation de la voiture cascadeuse." },
-    caption: { en: "The 3D replay of the stunt car in the Engineering Studio", fr: "Le rejeu 3D de la voiture cascadeuse dans l'Engineering Studio" },
+    alt: { en: "Screen recording of Engineering Studio replaying one of its test cases in 3D, a simulated stunt car on a ramp and a loop.", fr: "Enregistrement d'écran d'Engineering Studio qui rejoue en 3D l'un de ses cas de test, une voiture cascadeuse simulée sur une rampe et une boucle." },
+    caption: { en: "Engineering Studio replaying one of its test cases in 3D", fr: "Engineering Studio rejoue en 3D l'un de ses cas de test" },
   },
   "es-clip-model": {
     kind: "video",

@@ -52,10 +52,10 @@ const AF_IDS = ["rows", "rules", "unresolved", "rf", "dash", "ctrl"];
 export const DIAGRAMS: Record<DiagramId, DiagramSpec> = {
   "es-loop": {
     nodes: [
-      { id: "model", kind: "data", tag: { en: "Model", fr: "Modèle" }, label: { en: ["System model,", "requirements"], fr: ["Modèle et", "exigences"] } },
+      { id: "model", kind: "data", tag: { en: "SysML v2", fr: "SysML v2" }, label: { en: ["Shared model,", "requirements"], fr: ["Modèle partagé,", "exigences"] } },
       { id: "ai", kind: "ai", tag: { en: "AI", fr: "IA" }, label: { en: ["AI proposes", "a change"], fr: ["L’IA propose", "un changement"] } },
       { id: "eng", kind: "human", tag: { en: "Engineer", fr: "Ingénieur" }, label: { en: ["Engineer", "decides"], fr: ["L’ingénieur", "décide"] } },
-      { id: "sim", kind: "data", tag: { en: "Physics", fr: "Physique" }, label: { en: ["Physics", "simulation"], fr: ["Simulation", "physique"] } },
+      { id: "sim", kind: "data", tag: { en: "Existing tool", fr: "Outil existant" }, label: { en: ["Physics", "simulation"], fr: ["Simulation", "physique"] } },
       { id: "verdict", kind: "code", tag: { en: "Code", fr: "Code" }, label: { en: ["Code checks", "requirements"], fr: ["Le code vérifie", "les exigences"] }, chips: true },
       { id: "trace", kind: "data", tag: { en: "Record", fr: "Trace" }, label: { en: ["Every run", "recorded"], fr: ["Chaque essai", "enregistré"] } },
     ],
@@ -69,8 +69,8 @@ export const DIAGRAMS: Record<DiagramId, DiagramSpec> = {
     route: ES_IDS.slice(1),
     loop: { to: "ai", label: { en: "next proposal", fr: "proposition suivante" } },
     aria: {
-      en: "Design loop: the system model holds the parts and the requirements; the AI reads it and proposes a change; the engineer decides whether it runs; a physics simulation runs; plain code checks each requirement against its limit and gives pass or fail; every run is recorded with who decided what, and the loop starts again with the next proposal.",
-      fr: "Boucle de conception : le modèle du système contient les pièces et les exigences ; l’IA le lit et propose un changement ; l’ingénieur décide s’il est lancé ; une simulation physique s’exécute ; du code simple compare chaque exigence à sa limite et rend un verdict réussi ou échoué ; chaque essai est enregistré avec qui a décidé quoi, puis la boucle reprend avec la proposition suivante.",
+      en: "Design loop, run by a fixed workflow that stops for the engineer: a shared system model (SysML v2) holds the parts and the requirements; the AI reads it and proposes a change; the engineer decides whether it runs; an existing physics simulation tool runs it; plain code checks each requirement against its limit and gives pass or fail; every run is recorded with who decided what, and the loop starts again with the next proposal.",
+      fr: "Boucle de conception, conduite par un workflow fixe qui s’arrête pour l’ingénieur : un modèle partagé du système (SysML v2) contient les pièces et les exigences ; l’IA le lit et propose un changement ; l’ingénieur décide s’il est lancé ; un outil de simulation physique existant l’exécute ; du code simple compare chaque exigence à sa limite et rend un verdict réussi ou échoué ; chaque essai est enregistré avec qui a décidé quoi, puis la boucle reprend avec la proposition suivante.",
     },
     wide: {
       w: 960,
