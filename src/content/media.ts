@@ -19,8 +19,8 @@ export const media: Record<MediaId, MediaAsset> = {
     width: 1600,
     height: 634,
     bytes: 628841,
-    alt: { en: "The SysML v2 model view: parts tree and requirement nodes, with the tire load requirement highlighted.", fr: "Vue du modèle SysML v2 : arbre des pièces et nœuds d'exigences, avec l'exigence de charge des pneus en évidence." },
-    caption: { en: "The SysML v2 model: parts and requirements. The requirement followed through the study is tire load at landing under 18 kN", fr: "Le modèle SysML v2 : pièces et exigences. L'exigence suivie dans l'étude est la charge des pneus à l'atterrissage, sous 18 kN" },
+    alt: { en: "The SysML v2 model view: parts tree and requirement nodes, with the tire load requirement highlighted.", fr: "Vue du modèle SysML v2 : arbre des pièces et nœuds d'exigences, avec l'exigence de charge des pneus en évidence." },
+    caption: { en: "The SysML v2 model: parts and requirements. The requirement followed through the study is tire load at landing under 18 kN", fr: "Le modèle SysML v2 : pièces et exigences. L'exigence suivie dans l'étude est la charge des pneus à l'atterrissage, sous 18 kN" },
   },
   "es-clip-baseline": {
     kind: "video",
@@ -29,8 +29,8 @@ export const media: Record<MediaId, MediaAsset> = {
     width: 1600,
     height: 634,
     bytes: 2295603,
-    alt: { en: "The baseline run replayed in 3D: climb, free fall and hard landing, then the requirement table with the tire load row in red.", fr: "Le calcul de référence rejoué en 3D : montée, chute libre et atterrissage brutal, puis le tableau des exigences avec la ligne de charge des pneus en rouge." },
-    caption: { en: "Baseline run (RUN-0001): the car lands at 15.7 m/s and the tire load is 349.5 kN against an 18 kN limit, not met", fr: "Calcul de référence (RUN-0001) : la voiture touche le sol à 15,7 m/s et la charge des pneus atteint 349,5 kN pour une limite de 18 kN, exigence non satisfaite" },
+    alt: { en: "The baseline run replayed in 3D: climb, free fall and hard landing, then the requirement table with the tire load row in red.", fr: "Le calcul de référence rejoué en 3D : montée, chute libre et atterrissage brutal, puis le tableau des exigences avec la ligne de charge des pneus en rouge." },
+    caption: { en: "Baseline run (RUN-0001): the car lands at 15.7 m/s and the tire load is 349.5 kN against an 18 kN limit, not met", fr: "Calcul de référence (RUN-0001) : la voiture touche le sol à 15,7 m/s et la charge des pneus atteint 349,5 kN pour une limite de 18 kN, exigence non satisfaite" },
   },
   "es-clip-stall": {
     kind: "video",
@@ -40,7 +40,7 @@ export const media: Record<MediaId, MediaAsset> = {
     height: 634,
     bytes: 1831616,
     alt: { en: "The AI proposal for a bigger gas tank, the engineer running it, and the heavier car stopping on the loop and rolling back.", fr: "La proposition de l'IA d'un réservoir plus grand, l'ingénieur qui la lance, puis la voiture alourdie qui s'arrête dans la boucle et recule." },
-    caption: { en: "Run with a bigger tank (1.5 m\u00b3, 50 kg reserve): the car stops on the loop at 118\u00b0 and never lands, so tire load is not measured and the run is marked worse than the baseline", fr: "Calcul avec un réservoir plus grand (1,5 m³, réserve de 50 kg) : la voiture s'arrête dans la boucle vers 118° et n'atterrit jamais, la charge des pneus n'est donc pas mesurée et le calcul est jugé pire que la référence" },
+    caption: { en: "Run with a bigger tank (1.5 m\u00b3, 50 kg reserve): the car stops on the loop at 118\u00b0 and never lands, so tire load is not measured and the run is marked worse than the baseline", fr: "Calcul avec un réservoir plus grand (1,5 m³, réserve de 50 kg) : la voiture s'arrête dans la boucle vers 118° et n'atterrit jamais, la charge des pneus n'est donc pas mesurée et le calcul est jugé pire que la référence" },
   },
   "es-clip-run4": {
     kind: "video",
@@ -50,7 +50,7 @@ export const media: Record<MediaId, MediaAsset> = {
     height: 634,
     bytes: 1926129,
     alt: { en: "The engineer changes a proposed value from 100 kg to 90 kg, runs it, and the car descends on its thrusters to a soft touchdown.", fr: "L'ingénieur change une valeur proposée de 100 kg à 90 kg, lance le calcul, et la voiture descend sur ses propulseurs jusqu'à un atterrissage doux." },
-    caption: { en: "Run with a 90 kg landing gas reserve: touchdown at 2.2 m/s and tire load 20.0 kN against an 18 kN limit, still not met", fr: "Calcul avec 90 kg de gaz gardés pour l'atterrissage : toucher à 2,2 m/s et charge des pneus de 20,0 kN pour une limite de 18 kN, exigence encore non satisfaite" },
+    caption: { en: "Run with a 90 kg landing gas reserve: touchdown at 2.2 m/s and tire load 20.0 kN against an 18 kN limit, still not met", fr: "Calcul avec 90 kg de gaz gardés pour l'atterrissage : toucher à 2,2 m/s et charge des pneus de 20,0 kN pour une limite de 18 kN, exigence encore non satisfaite" },
   },
   "es-still-simtab": {
     kind: "image",
@@ -58,8 +58,8 @@ export const media: Record<MediaId, MediaAsset> = {
     width: 2000,
     height: 1126,
     bytes: 195386,
-    alt: { en: "The whole Studio window: parts tree, run strip, 3D view with its dashboard, verification table, event list and the chat.", fr: "La fenêtre complète de Studio : arbre des pièces, bandeau des calculs, vue 3D avec son tableau de bord, tableau de vérification, liste d'événements et discussion." },
-    caption: { en: "The Simulation tab of the Studio, with the 3D replay, verification and event list side by side", fr: "L'onglet Simulation de Studio : rejeu 3D, vérification et liste d'événements côte à côte" },
+    alt: { en: "The whole Studio window: parts tree, run strip, 3D view with its dashboard, verification table, event list and the chat.", fr: "La fenêtre complète de Studio : arbre des pièces, bandeau des calculs, vue 3D avec son tableau de bord, tableau de vérification, liste d'événements et discussion." },
+    caption: { en: "The Simulation tab of the Studio, with the 3D replay, verification and event list side by side", fr: "L'onglet Simulation de Studio : rejeu 3D, vérification et liste d'événements côte à côte" },
   },
   "es-still-proposal": {
     kind: "image",
@@ -76,8 +76,8 @@ export const media: Record<MediaId, MediaAsset> = {
     width: 2000,
     height: 1300,
     bytes: 113486,
-    alt: { en: "The result card of the baseline run: how many requirements are not met, verdict lines and key events.", fr: "La carte de résultat du calcul de référence : nombre d'exigences non satisfaites, verdicts et événements clés." },
-    caption: { en: "Result card of RUN-0001: 6 of 9 requirements are not met; the tank is empty at 13.82 s and the car hits the ground at 15.7 m/s at 15.25 s", fr: "Carte de résultat de RUN-0001 : 6 exigences sur 9 ne sont pas satisfaites ; le réservoir est vide à 13,82 s et la voiture touche le sol à 15,7 m/s à 15,25 s" },
+    alt: { en: "The result card of the baseline run: how many requirements are not met, verdict lines and key events.", fr: "La carte de résultat du calcul de référence : nombre d'exigences non satisfaites, verdicts et événements clés." },
+    caption: { en: "Result card of RUN-0001: 6 of 9 requirements are not met; the tank is empty at 13.82 s and the car hits the ground at 15.7 m/s at 15.25 s", fr: "Carte de résultat de RUN-0001 : 6 exigences sur 9 ne sont pas satisfaites ; le réservoir est vide à 13,82 s et la voiture touche le sol à 15,7 m/s à 15,25 s" },
   },
   "es-still-hover": {
     kind: "image",
@@ -86,7 +86,7 @@ export const media: Record<MediaId, MediaAsset> = {
     height: 1086,
     bytes: 90312,
     alt: { en: "The car hovering upright on cold-gas thrusters with visible plumes, next to a dashboard of gas, pressure, altitude and thrust.", fr: "La voiture en vol stationnaire à l'endroit sur ses propulseurs à gaz froid, jets visibles, à côté d'un tableau de bord gaz, pression, altitude et poussée." },
-    caption: { en: "RUN-0001 at 11.0 s: hover on the cold-gas thrusters, 8.9 m high, 52 % of the gas left, thrust 32.1 kN", fr: "RUN-0001 à 11,0 s : vol stationnaire sur les propulseurs à gaz froid, à 8,9 m, 52 % du gaz restant, poussée de 32,1 kN" },
+    caption: { en: "RUN-0001 at 11.0 s: hover on the cold-gas thrusters, 8.9 m high, 52 % of the gas left, thrust 32.1 kN", fr: "RUN-0001 à 11,0 s : vol stationnaire sur les propulseurs à gaz froid, à 8,9 m, 52 % du gaz restant, poussée de 32,1 kN" },
   },
   "es-still-impact": {
     kind: "image",
@@ -103,8 +103,8 @@ export const media: Record<MediaId, MediaAsset> = {
     width: 2000,
     height: 2042,
     bytes: 136942,
-    alt: { en: "The verification table: requirement, value, limit, margin and result for each requirement.", fr: "Le tableau de vérification : exigence, valeur, limite, marge et résultat pour chaque exigence." },
-    caption: { en: "Verification of RUN-0001: 3 requirements met, 6 not met; tire load 349,523 N against a limit of 18,000 N", fr: "Vérification de RUN-0001 : 3 exigences satisfaites, 6 non satisfaites ; charge des pneus de 349 523 N pour une limite de 18 000 N" },
+    alt: { en: "The verification table: requirement, value, limit, margin and result for each requirement.", fr: "Le tableau de vérification : exigence, valeur, limite, marge et résultat pour chaque exigence." },
+    caption: { en: "Verification of RUN-0001: 3 requirements met, 6 not met; tire load 349,523 N against a limit of 18,000 N", fr: "Vérification de RUN-0001 : 3 exigences satisfaites, 6 non satisfaites ; charge des pneus de 349 523 N pour une limite de 18 000 N" },
   },
   "es-fig-course": {
     kind: "image",
@@ -112,7 +112,7 @@ export const media: Record<MediaId, MediaAsset> = {
     width: 1890,
     height: 1290,
     bytes: 66020,
-    alt: { en: "Diagram of the stunt course: ramp, half loop, flight and landing pad.", fr: "Schéma du parcours de la cascade : rampe, demi-boucle, vol et zone d'atterrissage." },
+    alt: { en: "Diagram of the stunt course: ramp, half loop, flight and landing pad.", fr: "Schéma du parcours de la cascade : rampe, demi-boucle, vol et zone d'atterrissage." },
     caption: { en: "The stunt course the car must drive, fly and land on", fr: "Le parcours que la voiture doit rouler, survoler puis atterrir" },
   },
   "ae-demo": {
@@ -132,8 +132,8 @@ export const media: Record<MediaId, MediaAsset> = {
     width: 1200,
     height: 600,
     bytes: 64283,
-    alt: { en: "Two grid simulations side by side: the original code and the AI-written rule.", fr: "Deux simulations sur grille côte à côte : le code d'origine et la règle écrite par l'IA." },
-    caption: { en: "Grid multi-agent simulation: original code (left) and the AI rule (right) on the same input", fr: "Simulation multi-agents sur grille : code d'origine (à gauche) et règle de l'IA (à droite) sur la même entrée" },
+    alt: { en: "Two grid simulations side by side: the original code and the AI-written rule.", fr: "Deux simulations sur grille côte à côte : le code d'origine et la règle écrite par l'IA." },
+    caption: { en: "Grid multi-agent simulation: original code (left) and the AI rule (right) on the same input", fr: "Simulation multi-agents sur grille : code d'origine (à gauche) et règle de l'IA (à droite) sur la même entrée" },
   },
   "ae-ledger": {
     kind: "image",
@@ -142,7 +142,7 @@ export const media: Record<MediaId, MediaAsset> = {
     height: 2400,
     bytes: 258134,
     alt: { en: "The evidence ledger of the Workbench, listing every check and its outcome.", fr: "Le registre de preuves de l'établi, qui liste chaque vérification et son résultat." },
-    caption: { en: "The evidence ledger: every check run on the AI rule and what it found", fr: "Le registre de preuves : chaque vérification faite sur la règle de l'IA et son résultat" },
+    caption: { en: "The evidence ledger: every check run on the AI rule and what it found", fr: "Le journal des contrôles : chaque contrôle fait sur la règle de l'IA et ce qu'il a trouvé" },
   },
   "ae-report": {
     kind: "image",
@@ -150,8 +150,8 @@ export const media: Record<MediaId, MediaAsset> = {
     width: 1440,
     height: 1000,
     bytes: 38756,
-    alt: { en: "The verified report page of the Workbench.", fr: "La page du rapport vérifié de l'établi." },
-    caption: { en: "The verified report produced by the Workbench", fr: "Le rapport vérifié produit par l'établi" },
+    alt: { en: "The report page of the Workbench for the movement rule, marked supported by tested evidence.", fr: "La page de rapport de l'établi pour la règle de déplacement, marquée confirmée par les essais." },
+    caption: { en: "The Workbench report for the movement rule: it agrees with the code on all 3,296 decisions it applies to, across 989 scenarios, so it is supported within that tested scope only", fr: "Le rapport de l'établi pour la règle de déplacement : elle concorde avec le code sur les 3 296 décisions qu'elle concerne, dans 989 scénarios, et n'est donc confirmée que dans ce périmètre testé" },
   },
   "ae-trace": {
     kind: "image",
@@ -160,7 +160,7 @@ export const media: Record<MediaId, MediaAsset> = {
     height: 1000,
     bytes: 54246,
     alt: { en: "A trace of a witness case where the AI rule and the code decide differently.", fr: "La trace d'un cas témoin où la règle de l'IA et le code décident différemment." },
-    caption: { en: "Trace witness: a concrete input where the AI rule and the code disagree", fr: "Trace témoin : une entrée concrète où la règle de l'IA et le code divergent" },
+    caption: { en: "Trace witness: a concrete input where the AI rule and the code disagree", fr: "Trace témoin : une entrée concrète où la règle de l'IA et le code divergent" },
   },
   "ae-fig-testbed": {
     kind: "image",
@@ -180,8 +180,8 @@ export const media: Record<MediaId, MediaAsset> = {
     width: 1440,
     height: 812,
     bytes: 921042,
-    alt: { en: "A guided demo of PilotEat: a customer adds a dish and pays on a phone, then the kitchen tablet receives the order, accepts it, marks it ready and hands it over.", fr: "Démo guidée de PilotEat : un client ajoute un plat et paie sur son téléphone, puis la tablette de cuisine reçoit la commande, la prend en charge, la marque prête et la remet au client." },
-    caption: { en: "The public demo at piloteat.com: an order goes from the customer's phone to the kitchen tablet", fr: "La démo publique de piloteat.com : une commande passe du téléphone du client à la tablette de cuisine" },
+    alt: { en: "A guided demo of PilotEat: a customer adds a dish and pays on a phone, then the kitchen tablet receives the order, accepts it, marks it ready and hands it over.", fr: "Démo guidée de PilotEat : un client ajoute un plat et paie sur son téléphone, puis la tablette de cuisine reçoit la commande, la prend en charge, la marque prête et la remet au client." },
+    caption: { en: "The public demo at piloteat.com: an order goes from the customer's phone to the kitchen tablet", fr: "La démo publique de piloteat.com : une commande passe du téléphone du client à la tablette de cuisine" },
   },
   "pe-demo-fr": {
     kind: "video",
@@ -191,8 +191,8 @@ export const media: Record<MediaId, MediaAsset> = {
     width: 1440,
     height: 812,
     bytes: 978122,
-    alt: { en: "A guided demo of PilotEat: a customer adds a dish and pays on a phone, then the kitchen tablet receives the order, accepts it, marks it ready and hands it over.", fr: "Démo guidée de PilotEat : un client ajoute un plat et paie sur son téléphone, puis la tablette de cuisine reçoit la commande, la prend en charge, la marque prête et la remet au client." },
-    caption: { en: "The public demo at piloteat.com: an order goes from the customer's phone to the kitchen tablet", fr: "La démo publique de piloteat.com : une commande passe du téléphone du client à la tablette de cuisine" },
+    alt: { en: "A guided demo of PilotEat: a customer adds a dish and pays on a phone, then the kitchen tablet receives the order, accepts it, marks it ready and hands it over.", fr: "Démo guidée de PilotEat : un client ajoute un plat et paie sur son téléphone, puis la tablette de cuisine reçoit la commande, la prend en charge, la marque prête et la remet au client." },
+    caption: { en: "The public demo at piloteat.com: an order goes from the customer's phone to the kitchen tablet", fr: "La démo publique de piloteat.com : une commande passe du téléphone du client à la tablette de cuisine" },
   },
   "gc-waarden-1": {
     kind: "video",
@@ -201,8 +201,8 @@ export const media: Record<MediaId, MediaAsset> = {
     width: 1080,
     height: 1080,
     bytes: 471819,
-    alt: { en: "Simulation map of the wildfire response: a drone flies over terrain.", fr: "Carte de simulation de la réponse au feu : un drone survole le terrain." },
-    caption: { en: "WAARDEN simulation: a UAV surveys the terrain map", fr: "Simulation WAARDEN : un drone survole la carte du terrain" },
+    alt: { en: "Simulation map of the wildfire response: a drone flies over terrain.", fr: "Carte de simulation de la réponse au feu : un drone survole le terrain." },
+    caption: { en: "WAARDEN simulation: a UAV surveys the terrain map", fr: "Simulation WAARDEN : un drone survole la carte du terrain" },
   },
   "gc-waarden-2": {
     kind: "video",
@@ -212,7 +212,7 @@ export const media: Record<MediaId, MediaAsset> = {
     height: 1080,
     bytes: 852658,
     alt: { en: "Simulated fire growing in the middle of a ring of containment, drawn on a terrain map.", fr: "Feu simulé qui grandit au centre d'un anneau de confinement, tracé sur une carte du terrain." },
-    caption: { en: "WAARDEN simulation: the fire spreads while the response contains it", fr: "Simulation WAARDEN : le feu se propage pendant que la réponse le contient" },
+    caption: { en: "WAARDEN simulation: the fire spreads while the response contains it", fr: "Simulation WAARDEN : le feu se propage pendant que la réponse le contient" },
   },
   "gc-waarden-3": {
     kind: "image",
@@ -221,7 +221,7 @@ export const media: Record<MediaId, MediaAsset> = {
     height: 718,
     bytes: 43904,
     alt: { en: "Map of a simulated fire front with drones around it.", fr: "Carte d'un front de feu simulé entouré de drones." },
-    caption: { en: "WAARDEN simulation: drones around the fire front", fr: "Simulation WAARDEN : des drones autour du front de feu" },
+    caption: { en: "WAARDEN simulation: drones around the fire front", fr: "Simulation WAARDEN : des drones autour du front de feu" },
   },
   "gc-waarden-4": {
     kind: "video",
@@ -231,6 +231,6 @@ export const media: Record<MediaId, MediaAsset> = {
     height: 1070,
     bytes: 2371702,
     alt: { en: "Isometric scenario view of the wildfire response with drones, helicopters and a fire station.", fr: "Vue isométrique du scénario de réponse au feu avec drones, hélicoptères et caserne." },
-    caption: { en: "The WAARDEN scenario: UAVs, helicopters and ground crews responding to a wildfire", fr: "Le scénario WAARDEN : drones, hélicoptères et équipes au sol face à un feu de forêt" },
+    caption: { en: "The WAARDEN scenario: UAVs, helicopters and ground crews responding to a wildfire", fr: "Le scénario WAARDEN : drones, hélicoptères et équipes au sol face à un feu de forêt" },
   },
 };

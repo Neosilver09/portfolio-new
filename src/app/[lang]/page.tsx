@@ -6,7 +6,7 @@ import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
-import { ProofStrip } from "@/components/sections/ProofStrip";
+import { OrgStrip } from "@/components/sections/OrgStrip";
 import { Skills } from "@/components/sections/Skills";
 import { Work } from "@/components/sections/Work";
 
@@ -22,7 +22,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <MediaView id={dict.hero.media.id} lang={lang} ui={dict.ui} sizes="(min-width: 1120px) 1056px, 100vw" eager />
         </AppWindow>
       </Hero>
-      <ProofStrip dict={dict} />
+      <OrgStrip dict={dict} />
       <Work dict={dict} lang={lang} />
       <Experience dict={dict} />
       <Skills dict={dict} />

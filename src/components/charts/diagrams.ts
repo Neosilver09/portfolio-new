@@ -52,12 +52,12 @@ const AF_IDS = ["rows", "rules", "unresolved", "rf", "dash", "ctrl"];
 export const DIAGRAMS: Record<DiagramId, DiagramSpec> = {
   "es-loop": {
     nodes: [
-      { id: "model", kind: "data", tag: { en: "Model", fr: "Modèle" }, label: { en: ["SysML v2", "model"], fr: ["Modèle", "SysML v2"] } },
+      { id: "model", kind: "data", tag: { en: "Model", fr: "Modèle" }, label: { en: ["System model,", "requirements"], fr: ["Modèle et", "exigences"] } },
       { id: "ai", kind: "ai", tag: { en: "AI", fr: "IA" }, label: { en: ["AI proposes", "a change"], fr: ["L’IA propose", "un changement"] } },
-      { id: "eng", kind: "human", tag: { en: "Engineer", fr: "Ingénieur" }, label: { en: ["Engineer", "approves"], fr: ["L’ingénieur", "approuve"] } },
-      { id: "sim", kind: "data", tag: { en: "Physics", fr: "Physique" }, label: { en: ["PyChrono", "simulation"], fr: ["Simulation", "PyChrono"] } },
-      { id: "verdict", kind: "code", tag: { en: "Code", fr: "Code" }, label: { en: ["Deterministic", "verdict"], fr: ["Verdict", "déterministe"] }, chips: true },
-      { id: "trace", kind: "data", tag: { en: "Trace", fr: "Trace" }, label: { en: ["Trace to the", "model line"], fr: ["Trace vers la", "ligne du modèle"] } },
+      { id: "eng", kind: "human", tag: { en: "Engineer", fr: "Ingénieur" }, label: { en: ["Engineer", "decides"], fr: ["L’ingénieur", "décide"] } },
+      { id: "sim", kind: "data", tag: { en: "Physics", fr: "Physique" }, label: { en: ["Physics", "simulation"], fr: ["Simulation", "physique"] } },
+      { id: "verdict", kind: "code", tag: { en: "Code", fr: "Code" }, label: { en: ["Code checks", "requirements"], fr: ["Le code vérifie", "les exigences"] }, chips: true },
+      { id: "trace", kind: "data", tag: { en: "Record", fr: "Trace" }, label: { en: ["Every run", "recorded"], fr: ["Chaque essai", "enregistré"] } },
     ],
     edges: [
       ["model", "ai"],
@@ -69,8 +69,8 @@ export const DIAGRAMS: Record<DiagramId, DiagramSpec> = {
     route: ES_IDS.slice(1),
     loop: { to: "ai", label: { en: "next proposal", fr: "proposition suivante" } },
     aria: {
-      en: "Design loop: the SysML v2 model feeds an AI that proposes a change; the engineer approves it; a PyChrono simulation runs; deterministic code gives a pass or fail verdict; the result is traced to the model line, and the loop starts again with the next proposal.",
-      fr: "Boucle de conception : le modèle SysML v2 alimente une IA qui propose un changement ; l’ingénieur l’approuve ; une simulation PyChrono s’exécute ; du code déterministe rend un verdict réussi ou échoué ; le résultat est tracé jusqu’à la ligne du modèle, puis la boucle reprend avec la proposition suivante.",
+      en: "Design loop: the system model holds the parts and the requirements; the AI reads it and proposes a change; the engineer decides whether it runs; a physics simulation runs; plain code checks each requirement against its limit and gives pass or fail; every run is recorded with who decided what, and the loop starts again with the next proposal.",
+      fr: "Boucle de conception : le modèle du système contient les pièces et les exigences ; l’IA le lit et propose un changement ; l’ingénieur décide s’il est lancé ; une simulation physique s’exécute ; du code simple compare chaque exigence à sa limite et rend un verdict réussi ou échoué ; chaque essai est enregistré avec qui a décidé quoi, puis la boucle reprend avec la proposition suivante.",
     },
     wide: {
       w: 960,
@@ -96,13 +96,13 @@ export const DIAGRAMS: Record<DiagramId, DiagramSpec> = {
 
   "ae-method": {
     nodes: [
-      { id: "code", kind: "code", tag: { en: "Code", fr: "Code" }, label: { en: ["Original", "code"], fr: ["Code", "d’origine"] } },
-      { id: "card", kind: "ai", tag: { en: "AI", fr: "IA" }, label: { en: ["AI Rule Card"], fr: ["Rule Card", "de l’IA"] } },
-      { id: "states", kind: "data", tag: { en: "Tests", fr: "Tests" }, label: { en: ["Same input", "states"], fr: ["Mêmes états", "d’entrée"] } },
+      { id: "code", kind: "code", tag: { en: "Code", fr: "Code" }, label: { en: ["Existing", "code"], fr: ["Code", "existant"] } },
+      { id: "card", kind: "ai", tag: { en: "AI", fr: "IA" }, label: { en: ["Rule written", "by the AI"], fr: ["Règle écrite", "par l’IA"] } },
+      { id: "states", kind: "data", tag: { en: "Tests", fr: "Tests" }, label: { en: ["Same test", "inputs"], fr: ["Mêmes entrées", "de test"] } },
       { id: "compare", kind: "code", tag: { en: "Code", fr: "Code" }, label: { en: ["Compare", "decisions"], fr: ["Comparer les", "décisions"] } },
       { id: "match", kind: "pass", label: { en: ["Match ✓"], fr: ["Accord ✓"] } },
       { id: "cex", kind: "fail", label: { en: ["Counter-", "example ✗"], fr: ["Contre-", "exemple ✗"] } },
-      { id: "report", kind: "data", tag: { en: "Evidence", fr: "Preuve" }, label: { en: ["Evidence", "report"], fr: ["Rapport", "de preuves"] } },
+      { id: "report", kind: "data", tag: { en: "Report", fr: "Rapport" }, label: { en: ["Report with", "examples"], fr: ["Rapport avec", "exemples"] } },
     ],
     edges: [
       ["code", "states"],
@@ -115,8 +115,8 @@ export const DIAGRAMS: Record<DiagramId, DiagramSpec> = {
     ],
     route: ["card", "states", "compare", "cex", "report"],
     aria: {
-      en: "Method: the original code and the AI-written Rule Card receive the same input states; their decisions are compared; a match passes, a difference is a counterexample; both feed an evidence report.",
-      fr: "Méthode : le code d’origine et la Rule Card écrite par l’IA reçoivent les mêmes états d’entrée ; leurs décisions sont comparées ; un accord passe, une différence est un contre-exemple ; les deux alimentent un rapport de preuves.",
+      en: "Method: the existing code and the rule the AI wrote from it receive the same test inputs; their decisions are compared; where they agree, the rule is not refuted on those inputs; where they differ, the input is kept as a counterexample; both go into a report.",
+      fr: "Méthode : le code existant et la règle que l’IA en a tirée reçoivent les mêmes entrées de test ; leurs décisions sont comparées ; là où elles concordent, la règle n’est pas réfutée sur ces entrées ; là où elles divergent, l’entrée est gardée comme contre-exemple ; les deux vont dans un rapport.",
     },
     wide: {
       w: 960,

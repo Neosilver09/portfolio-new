@@ -28,14 +28,6 @@ export const projectHue: Record<ProjectSlug, Hue> = {
 
 export const projectHueClass = (slug: ProjectSlug) => hueClass[projectHue[slug]];
 
-/** The four proof numbers under the hero, in order: each takes the hue of its project. */
-export const proofHues: Hue[] = [
-  projectHue["engineering-studio"], // 94%
-  projectHue["ai-rule-checking"], // 93%
-  projectHue["air-france-ml"], // €100K
-  projectHue["air-france-ml"], // 40 days → 3 h
-];
-
 /** Hero facts, in order: degree and GPA, availability, citizenship. */
 export const heroFactHues: Hue[] = ["blue", "teal", "violet"];
 

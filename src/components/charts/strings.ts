@@ -23,12 +23,12 @@ const en = {
   },
   curve: {
     yAxis: "AVERAGE CHANCE OF FINDING THE ERROR",
-    xAxis: "Test states per Rule Card (log scale)",
+    xAxis: "Test inputs per AI rule (log scale)",
     pct: "%",
     band: "Shaded: 95% interval",
     names: { BOUNDARY: "Boundary", SYSTEMATIC: "Systematic", RANDOM: "Random" } as Record<Strategy, string>,
     aria: (series: string) =>
-      `Line chart: average chance of finding the error against the number of test states per Rule Card, from 10 to 10,000 on a log scale, with 95% intervals. ${series}`,
+      `Line chart: average chance of finding the error against the number of test inputs per AI rule, from 10 to 10,000 on a log scale, with 95% intervals. ${series}`,
     ariaSeries: (name: string, from: string, to: string) => `${name}: ${from} at 10 states, ${to} at 10,000.`,
   },
   af: {
@@ -83,12 +83,12 @@ const fr: ChartStrings = {
   },
   curve: {
     yAxis: "CHANCE MOYENNE DE TROUVER L’ERREUR",
-    xAxis: "États de test par Rule Card (échelle log)",
+    xAxis: "Entrées de test par règle de l’IA (échelle log)",
     pct: `${S}%`,
     band: `Zone : intervalle à 95${S}%`,
     names: { BOUNDARY: "Frontières", SYSTEMATIC: "Systématique", RANDOM: "Aléatoire" },
     aria: (series) =>
-      `Courbes : chance moyenne de trouver l’erreur selon le nombre d’états de test par Rule Card, de 10 à 10${S}000 en échelle log, avec intervalles à 95${S}%. ${series}`,
+      `Courbes : chance moyenne de trouver l’erreur selon le nombre d’entrées de test par règle de l’IA, de 10 à 10${S}000 en échelle log, avec intervalles à 95${S}%. ${series}`,
     ariaSeries: (name, from, to) => `${name} : ${from} à 10 états, ${to} à 10${S}000.`,
   },
   af: {

@@ -24,6 +24,9 @@ export function CaseHeader({ project, lang, ui }: { project: Project; lang: Loca
         <h1 className="mt-4 font-serif text-[2.375rem] leading-[1.06] tracking-[-0.025em] text-ink sm:text-[3.25rem] lg:text-[3.75rem]">
           {project.title}
         </h1>
+        {project.subtitle && (
+          <p className="mt-4 max-w-[40rem] text-xl leading-snug text-muted sm:text-[1.375rem]">{project.subtitle}</p>
+        )}
       </div>
       <dl className="mt-10 grid gap-x-8 gap-y-5 border-y border-line py-6 sm:grid-cols-2">
         <div>

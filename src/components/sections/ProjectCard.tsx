@@ -45,18 +45,21 @@ export function ProjectCard({ project, lang, dict }: { project: Project; lang: L
             {project.title}
           </Link>
         </h3>
+        {project.subtitle && <p className="mt-1.5 font-medium leading-snug text-ink/80">{project.subtitle}</p>}
         <p className="mt-3 text-[0.9875rem] leading-relaxed text-muted">
           <RichText text={project.tagline} />
         </p>
 
-        <dl className="mt-6 grid grid-cols-2 gap-4">
-          {project.cardMetrics.map((m) => (
-            <div key={m.label} className="flex flex-col-reverse justify-end border-t border-line pt-3">
-              <dt className="mt-1 text-sm leading-snug text-muted">{m.label}</dt>
-              <dd className={`whitespace-nowrap font-mono font-medium tracking-tight text-hue-ink ${m.value.length > 8 ? "text-base" : "text-xl"}`}>{m.value}</dd>
-            </div>
-          ))}
-        </dl>
+        {project.cardMetrics.length > 0 && (
+          <dl className={`mt-6 grid gap-4 ${project.cardMetrics.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
+            {project.cardMetrics.map((m) => (
+              <div key={m.label} className="flex flex-col-reverse justify-end border-t border-line pt-3">
+                <dt className="mt-1 text-sm leading-snug text-muted">{m.label}</dt>
+                <dd className={`whitespace-nowrap font-mono font-medium tracking-tight text-hue-ink ${m.value.length > 8 ? "text-base" : "text-xl"}`}>{m.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
 
         {/* A mini agent run: two working steps, then the result (plays once in view). */}
         <StatusRun steps={project.steps} className="mt-6" />
