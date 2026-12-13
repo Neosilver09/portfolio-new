@@ -3,23 +3,23 @@ import type { Project } from "../../types";
 /* ai-rule-checking, French. Legend of the `// src:` comments: see ../../en.ts (same keys). */
 export const aiRuleChecking: Project = {
   slug: "ai-rule-checking",
-  title: "Comprendre un logiciel existant avec l'IA",
-  subtitle: "L'IA explique ce que fait le code, puis le code d'origine est exécuté pour mettre cette explication à l'épreuve.", // src: owner-2
+  title: "Comprendre un logiciel existant de façon fiable",
+  subtitle: "Pour les équipes qui héritent d'un code complexe, le modernisent ou le modifient : confronter l'explication d'une IA au code lui-même.", // src: owner-3
   kicker: "Projet spécial AE 8900 · Georgia Tech",
   tagline:
-    "Avant de modifier ou de réutiliser un logiciel, il faut savoir ce qu'il fait vraiment, et une explication de l'IA peut sembler juste et être fausse. J'ai conçu une méthode qui exécute cette explication à côté du code d'origine sur les mêmes entrées et liste chaque désaccord.", // src: owner-2 ; AE-ES p.i
+    "Avant de modifier ou de moderniser un logiciel, une entreprise doit savoir ce que son code fait vraiment. L'IA peut accélérer ce travail mais peut se tromper, alors j'ai construit un workflow qui exécute chaque explication à côté du code d'origine et liste chaque désaccord.", // src: owner-3 ; AE-ES p.i
   size: "large",
   steps: [
-    "Lecture du code…",
-    "Exécution du code et de l'explication côte à côte…",
-    "Désaccord trouvé, avec l'entrée",
-  ], // src: owner-2
+    "Une IA explique ce que fait un morceau de code…",
+    "L'explication s'exécute à côté du code d'origine…",
+    "Explications fausses détectées : 13 sur 14", // src: AE-paper p.8–9
+  ], // src: owner-3
   cover: { kind: "media", media: { id: "ae-demo" } },
   cardMetrics: [
     {
-      value: "13 sur 14", // src: AE-paper p.8–9
-      label: "Explications fausses de l'IA détectées lors des trois premières séries de tests",
-      source: "Une simulation en grille et deux programmes de la NASA", // src: AE-paper p.8–9
+      value: "93 %", // src: owner-3 ; AE-paper p.8–9
+      label: "Explications fausses de l'IA détectées, 13 sur 14, dans une évaluation incluant des logiciels de la NASA",
+      source: "Trois premières séries de tests : une simulation en grille et deux programmes de la NASA", // src: AE-paper p.8–9
     },
     {
       value: "0 sur 124", // src: AE-ES p.i ; AE-p2 §5
@@ -28,34 +28,35 @@ export const aiRuleChecking: Project = {
     },
   ],
   meta: {
-    role: "Recherche individuelle avec un encadrant. J'ai conçu la méthode, les tests et l'atelier de démonstration.", // src: owner (recherche individuelle, encadrant Dr Balchanos)
+    role: "Recherche individuelle avec un encadrant. J'ai conçu le workflow, les tests et l'atelier de démonstration.", // src: owner (recherche individuelle, encadrant Dr Balchanos)
     period: "Automne 2026",
     team: "Encadrant : Dr Michael Balchanos",
     stack: [
+      "LangGraph", // src: owner-3
       "Python",
       "Sondes C++",
       "NASA DAIDALUS",
       "NASA ICAROUS",
       "Qwen2.5-Coder 7B (Ollama)",
       "Modèles Claude",
-    ], // src: R-NV, AE-paper p.7 ; AE-p2 §1
+    ], // src: R-NV, AE-paper p.7 ; AE-p2 §1 ; owner-3
   },
   abstract:
-    "Avant de modifier, migrer ou réutiliser un logiciel, il faut savoir ce qu'il fait vraiment, et ses règles sont souvent dispersées dans le code sans avoir jamais été écrites. Une IA peut les mettre par écrit rapidement, mais son explication peut être fausse tout en paraissant juste. Ma méthode transforme l'explication en une règle qu'un programme peut exécuter, la fait tourner avec le code d'origine sur les mêmes entrées et signale chaque désaccord avec l'entrée qui le montre.", // src: AE-ES p.i ; owner-2
+    "Les équipes qui maintiennent ou modernisent un logiciel complexe doivent d'abord savoir ce qu'il fait vraiment. L'IA peut leur fournir une explication rapidement, mais une explication fausse propage ses erreurs dans toutes les décisions suivantes. J'ai construit un workflow qui transforme l'explication en règle, l'exécute à côté du code d'origine sur les mêmes entrées et présente chaque désaccord comme un exemple concret qu'une personne peut contrôler.", // src: AE-ES p.i ; owner-3
   summary: {
     problem:
-      "Avant de modifier ou de réutiliser un logiciel, il faut savoir ce qu'il fait vraiment, et une explication de code par l'IA peut être fausse tout en paraissant juste.", // src: AE-ES p.i
+      "Avant de maintenir, modifier ou moderniser un logiciel complexe, une entreprise doit comprendre ce qu'il fait réellement, et une explication de code par l'IA peut être fausse tout en paraissant juste.", // src: AE-ES p.i ; owner-3
     built:
-      "Une méthode et un banc de test qui transforment l'explication de l'IA en règle exécutable, la font tourner avec le code d'origine sur les mêmes entrées et gardent chaque désaccord comme exemple.", // src: AE-paper p.3–5
+      "Un workflow d'évaluation qui transforme l'explication de l'IA en règle exécutable, la fait tourner à côté du code d'origine sur les mêmes entrées et garde chaque désaccord comme exemple.", // src: AE-paper p.3–5 ; owner-3
     result:
-      "Lors des trois premières séries de tests, 13 explications fausses sur 14 ont été détectées et aucune des 124 explications correctes n'a été signalée. Avec une quatrième série plus difficile, on obtient 13 sur 17. Testé sur des fonctions isolées, avec des extraits de code choisis par une personne.", // src: AE-paper p.8–9 ; AE-p2 §5 ; AE-port
+      "Dans mon évaluation, qui incluait le logiciel d'évitement de collisions aériennes de la NASA, les tests ont détecté 13 des 14 explications fausses (93 %) et n'ont signalé aucune des 124 explications correctes. Cela concerne des fonctions isolées, avec du code choisi par une personne.", // src: owner-3 ; AE-paper p.8–9 ; AE-p2 §5 ; AE-port
     outlook:
-      "L'objectif est d'aider les équipes qui maintiennent, migrent ou réutilisent un logiciel à le comprendre avant de le modifier. Aucune migration ni modernisation n'a encore été testée.", // src: owner-2 ; AE-paper p.11
+      "L'objectif est d'aider les équipes à comprendre un logiciel avant de le modifier. Aucune migration ni modernisation n'a encore été testée.", // src: owner-3 ; AE-paper p.11
   },
   keyMetrics: [
     {
       value: "13 sur 14", // src: AE-paper p.8–9
-      label: "Explications fausses de l'IA détectées, trois premières séries de tests",
+      label: "Explications fausses de l'IA détectées, trois premières séries de tests (93 %)",
       source: "118 explications exécutées. Avec la quatrième série, plus difficile : 13 sur 17", // src: AE-paper p.8–9 ; AE-p2 §5
     },
     {
@@ -77,9 +78,9 @@ export const aiRuleChecking: Project = {
         {
           type: "text",
           paragraphs: [
-            "Avant de modifier, de migrer ou de réutiliser un logiciel, il faut savoir ce qu'il fait réellement. Dans les programmes anciens ou mal documentés, les règles de décision sont souvent dispersées dans plusieurs fonctions et n'ont jamais été écrites, et les personnes qui les connaissaient sont parfois parties.", // src: AE-ES p.i ; AE-paper p.1 ; owner-2
-            "Une IA peut lire le code et mettre ces règles par écrit, ce qui fait gagner beaucoup de temps. Le risque est que son explication soit fausse tout en se lisant bien. Imaginons qu'un résumé de l'IA dise « approuver si le montant dépasse la limite » alors que le code approuve à partir de la limite. Un système migré sur la base de ce résumé rejetterait toutes les demandes qui tombent exactement sur la limite. Dans une étude publiée, trois modèles d'IA ont décrit les mêmes 100 fonctions et fait entre 28 et 55 affirmations fausses.", // src: AE-paper p.2 ; AE-final s.8 (Bae et al., ACL 2026)
-            "J'ai rencontré ce problème dans une simulation d'équipe sur les feux de forêt, où certains agents de lutte simulés cessaient d'avancer sans que personne puisse dire quelles règles codées en dur en étaient la cause.", // src: AE-PD ; AE-paper p.1
+            "Des équipes héritent de logiciels que plus personne ne comprend entièrement. Avant de les maintenir, de les modifier, de les refactoriser ou de les porter vers une autre plateforme, elles doivent découvrir ce qu'ils font réellement. Aujourd'hui, cela veut dire lire le code fonction par fonction ou interroger les collègues qui s'en souviennent, alors que les règles de décision sont souvent dispersées dans plusieurs fonctions et n'ont jamais été écrites.", // src: AE-ES p.i ; AE-paper p.1 ; owner-3
+            "L'IA peut lire le code et mettre ces règles par écrit bien plus vite, et les ingénieurs qui s'appuient sur ses résumés construisent dessus. Un résumé faux se retrouve alors dans toutes les décisions et modifications suivantes, et il peut se lire très bien tout en étant faux. Imaginons qu'un résumé dise « approuver si le montant dépasse la limite » alors que le code approuve à partir de la limite. Un système reconstruit sur ce résumé rejetterait toutes les demandes qui tombent exactement sur la limite. Dans une étude publiée, trois modèles d'IA ont décrit les mêmes 100 fonctions et fait entre 28 et 55 affirmations fausses.", // src: AE-paper p.2 ; AE-final s.8 (Bae et al., ACL 2026) ; owner-3
+            "La question est née d'une simulation d'équipe sur les feux de forêt, où certains agents de lutte simulés cessaient d'avancer sans que personne puisse dire quelles règles codées en dur en étaient la cause. Je l'ai transformée en une question générale : jusqu'où peut-on se fier à la lecture d'un code par une IA ?", // src: AE-PD ; AE-paper p.1
           ],
         },
       ],
@@ -90,7 +91,7 @@ export const aiRuleChecking: Project = {
         {
           type: "text",
           paragraphs: [
-            "Je traite l'explication de l'IA comme une hypothèse que je confronte au code. L'IA écrit la règle qu'elle voit dans un extrait choisi, dans un format fixe : une condition, l'action qui en découle et les lignes sources qu'elle cite. Un programme peut exécuter ce format. Le code d'origine et la règle reçoivent ensuite les mêmes entrées de test et je compare leurs décisions. Chaque entrée où ils divergent est enregistrée comme contre-exemple. Si aucune n'apparaît, la règle n'est pas réfutée sur les entrées testées, ce qui est plus faible qu'une preuve.", // src: AE-paper p.3–5
+            "Une explication demande un contrôle qui ne dépende pas de l'IA : je la traite donc comme une hypothèse et je la mets à l'épreuve face au code. J'ai construit le workflow avec LangGraph, autour du differential testing. L'IA écrit la règle qu'elle voit dans un extrait de code choisi, dans un format fixe : une condition, l'action qui en découle et les lignes sources qu'elle cite. Le code d'origine et la règle reçoivent ensuite les mêmes entrées de test, et je compare leurs décisions. Chaque désaccord est un contre-exemple concret qu'une personne peut contrôler. Si aucun n'apparaît, la règle n'est pas réfutée sur les entrées testées.", // src: owner-3 ; AE-paper p.3–5
           ],
         },
         {
@@ -102,11 +103,11 @@ export const aiRuleChecking: Project = {
         {
           type: "list",
           items: [
-            "J'exécute le code au lieu de demander à l'IA de se contrôler elle-même, car elle peut se tromper avec assurance et le code sert de référence.", // src: AE-script s.10 ; AE-port
-            "La règle a un format testable parce qu'une phrase ne s'exécute pas. En écrivant les règles ainsi, j'en ai repéré une dont le texte disait « plus proche » alors que l'expression disait « strictement supérieur ».", // src: AE-paper p.5
-            "Je teste beaucoup d'entrées, car une règle peut coïncider sur une entrée et se tromper sur une autre.", // src: AE-script s.13
-            "Je place des entrées aux seuils, car les erreurs d'arrondi n'apparaissent que là.", // src: AE-p2 §4
+            "J'exécute le code au lieu de demander à l'IA de se juger elle-même, car elle peut se tromper avec assurance et le code sert de référence.", // src: AE-script s.10 ; AE-port
+            "La règle a un format fixe parce qu'une phrase ne s'exécute pas. En écrivant les règles ainsi, j'en ai repéré une dont le texte disait « plus proche » alors que l'expression disait « strictement supérieur ».", // src: AE-paper p.5
+            "Je teste beaucoup d'entrées et je les place près des seuils, car une règle peut coïncider sur une entrée et se tromper sur une autre, et les erreurs d'arrondi n'apparaissent qu'à un seuil.", // src: AE-script s.13 ; AE-p2 §4
             "Deux contrôles peu coûteux passent d'abord : la règle ne peut utiliser que des faits et des actions autorisés, et les lignes qu'elle cite doivent exister. Ils ont arrêté 7 règles fausses avant toute exécution.", // src: AE-gate §5
+            "L'IA n'a qu'une tâche ici : écrire la règle à partir du code. Du code ordinaire fait tout le reste, du contrôle du format et des citations jusqu'au choix des entrées, à l'exécution des deux côtés et à la comparaison. La confiance affichée par l'IA ne sert jamais à accepter une règle, et une personne lit chaque contre-exemple.", // src: AE-paper p.4 ; AE-port ; owner-3
           ],
         },
       ],
@@ -117,7 +118,7 @@ export const aiRuleChecking: Project = {
         {
           type: "list",
           items: [
-            "Un format de règle avec un petit langage d'expressions : des faits typés, un jeu fixe d'opérateurs, aucun code généré. La confiance affichée par l'IA ne sert jamais à accepter une règle.", // src: AE-paper p.4 ; AE-port
+            "Un format de règle avec un petit langage d'expressions : des faits typés, un jeu fixe d'opérateurs, aucun code généré.", // src: AE-paper p.4 ; AE-port
             "Un moteur de comparaison avec des adaptateurs : Python pour le simulateur en grille, et de petites sondes C++ qui appellent les fonctions NASA non modifiées et notent quelle branche s'est exécutée.", // src: AE-port
             "Six façons de choisir les entrées de test : aléatoire, aux bornes, systématique, par scénario, guidée par la règle, et bornes plus règle.", // src: AE-paper p.7–8 ; AE-p2 §4
             "Des tests par erreurs introduites : je casse volontairement des règles correctes pour mesurer dans quelle mesure chaque façon de choisir les entrées trouve les erreurs.", // src: AE-gate §6
@@ -132,7 +133,7 @@ export const aiRuleChecking: Project = {
         {
           type: "text",
           paragraphs: [
-            "Pour tester la méthode, j'ai utilisé une simulation en grille où des agents rejoignent des objectifs, et le code C++ public de deux programmes de la NASA. DAIDALUS est un logiciel de la NASA qui avertit un drone quand un autre aéronef s'approche trop. ICAROUS est un logiciel de la NASA qui fait voler des drones de façon autonome : il planifie les trajets, évite le trafic et les garde dans les zones autorisées. Une personne a choisi les extraits de code, et l'IA ne voyait que l'extrait, pas le nom des règles.", // src: AE-paper p.7 ; AE-port ; AE-gate §1
+            "Pour tester le workflow, j'ai utilisé une simulation en grille où des agents rejoignent des objectifs, et le code C++ public de deux programmes de la NASA. DAIDALUS est un logiciel de la NASA qui avertit un drone quand un autre aéronef s'approche trop. ICAROUS est un logiciel de la NASA qui fait voler des drones de façon autonome : il planifie les trajets, évite le trafic et les garde dans les zones autorisées. Une personne a choisi les extraits de code, et l'IA ne voyait que l'extrait, pas le nom des règles.", // src: AE-paper p.7 ; AE-port ; AE-gate §1
             "Sur la grille, la règle de déplacement a donné les mêmes décisions que le code dans les 3 296 cas où elle s'applique, sur 989 scénarios, alors que la règle de conflit a donné une mauvaise position suivante dans 858 scénarios sur 1 536.", // src: AE-paper p.6, p.8 ; AE-script s.16
           ],
         },
@@ -145,10 +146,10 @@ export const aiRuleChecking: Project = {
         {
           type: "text",
           paragraphs: [
-            "Sur les trois premières séries, avec la grille et les deux programmes NASA, 129 tentatives ont donné 125 règles. Les contrôles en ont refusé 7 et 118 ont été exécutées. 14 étaient fausses et les tests en ont détecté 13. Douze de ces 13 venaient du petit modèle local sur la grille, et la treizième est le cas DAIDALUS ci-dessous. Une quatrième série plus difficile, sur des fonctions NASA, a ajouté 3 règles fausses que les tests ont manquées, car leurs erreurs n'apparaissent qu'autour de 1e-300 m/s, ce qui donne 13 sur 17 au total.", // src: AE-paper p.8–9 ; AE-p2 §3, §5
+            "Dans mon évaluation, qui incluait le logiciel d'évitement de collisions aériennes de la NASA (DAIDALUS), les tests ont détecté 13 des 14 explications fausses (93 %). Ce chiffre couvre les trois premières séries, sur la grille et les deux programmes NASA : 129 tentatives ont donné 125 règles, les contrôles en ont refusé 7 et 118 ont été exécutées. Douze des 13 détectées venaient du petit modèle local sur la grille, et la treizième est le cas DAIDALUS ci-dessous. Une quatrième série plus difficile, sur des fonctions NASA, a ajouté 3 règles fausses que les tests ont manquées, car leurs erreurs n'apparaissent qu'autour de 1e-300 m/s, ce qui donne 13 sur 17 au total.", // src: owner-3 ; AE-paper p.8–9 ; AE-p2 §3, §5
             "Aucune des 124 règles correctes n'a été signalée par les tests. Le contrôle des citations en a refusé 8 correctes dans la quatrième série, parce qu'elles désignaient un fichier par son nom de base.", // src: AE-ES p.i ; AE-p2 §3, §5
-            "Le cas DAIDALUS montre pourquoi il faut exécuter le code. Le code divise l'écart vertical par la vitesse verticale et compare le résultat à 15 s. Pour une entrée, il obtient **15,000000000000002 s** et ne donne aucun avis. L'IA a réécrit la division en produit, équivalent sur le papier, ce qui tombe exactement sur 15 et déclenche un avis. Seule une entrée construite à la main, posée pile sur le seuil, l'a révélé.", // src: AE-paper p.9 ; AE-final s.24 ; AE-p2 §4
-            "Sur ICAROUS, les 27 règles étaient correctes et aucune n'a été signalée. Le même moteur y a tourné après l'ajout de deux lignes de registre seulement : on peut donc le porter vers un nouveau code avec peu de travail. Hors erreurs d'arrondi, aucune erreur de logique de l'IA sur le code NASA n'a atteint l'étape de test, donc la capacité à les détecter n'est pas encore démontrée.", // src: AE-paper p.9 ; AE-port ; AE-p2 §5
+            "Le cas DAIDALUS montre pourquoi il faut exécuter le code. Le code divise l'écart vertical par la vitesse verticale et compare le résultat à 15 s. Pour une entrée, il obtient **15,000000000000002 s** et ne donne aucun avis. L'IA a réécrit la division en produit, équivalent sur le papier, ce qui tombe exactement sur 15 et déclenche un avis. Seule une entrée construite à la main, posée pile sur le seuil, l'a révélé.", // src: AE-paper p.9 ; AE-final s.24 ; AE-p2 §4
+            "Sur ICAROUS, les 27 règles étaient correctes et aucune n'a été signalée. Le même moteur y a tourné après l'ajout de deux lignes de registre seulement : on peut donc le porter vers un nouveau code avec peu de travail. Hors erreurs d'arrondi, aucune erreur de logique de l'IA sur le code NASA n'a atteint l'étape de test, donc la capacité des tests à les détecter n'est pas encore démontrée.", // src: AE-paper p.9 ; AE-port ; AE-p2 §5
             "Pour comparer les façons de choisir les entrées, j'ai testé 1 610 règles volontairement cassées. Avec 1 000 entrées, les entrées aux bornes ont trouvé l'erreur dans 90 % des cas en moyenne contre 64 % pour les entrées aléatoires (intervalle à 95 % de l'écart : 4 à 39 points), et 70 % contre 14 % pour les erreurs qui changent ≥ en >. Sur ICAROUS, l'ordre s'inverse, avec 91 % pour l'aléatoire et 66 % pour les bornes. Sur les vraies erreurs d'arrondi, les entrées aléatoires n'en ont trouvé aucune.", // src: AE-paper p.10 ; AE-p2 §4 ; AE-script s.25
           ],
         },
@@ -198,14 +199,13 @@ export const aiRuleChecking: Project = {
             "« Fausse » veut dire qu'un contrôle automatique ultérieur contre le code a trouvé une différence. Les étiquettes ont été posées par une IA et attendent un audit humain.", // src: AE-p2 §2, §6–7
             "Seules des fonctions isolées ont été testées. Une personne a choisi les extraits et le vocabulaire, et les règles doivent tenir dans un petit langage d'expressions sans boucles.", // src: AE-paper p.11 ; AE-port ; AE-gate §4
             "Les deux bases de code C++ sont apparentées, puisque ICAROUS embarque une copie de DAIDALUS.", // src: AE-gate §7
-            "« Non réfutée » ne vaut que pour les entrées testées, et une règle vraie mais plus large que demandé passe inaperçue.", // src: AE-gate §6, §9
-            "La méthode vérifie qu'une explication correspond au code, pas que le code est juste. Ce n'est pas de la vérification formelle.", // src: AE-paper p.11
+            "Des tests de comportement bornés ne constituent pas une preuve formelle de correction. « Non réfutée » ne vaut que pour les entrées testées, et la méthode confronte une explication au code, sans établir que le code est juste.", // src: AE-paper p.11 ; AE-gate §6, §9 ; owner-3
           ],
         },
         {
           type: "text",
           paragraphs: [
-            "Là où cela pourrait servir, sans que ce soit encore testé : les équipes qui maintiennent, modernisent ou migrent des logiciels bancaires, industriels ou aéronautiques, et qui doivent connaître les règles que leur code applique vraiment avant d'y toucher. Tester une migration demande une vraie base de code ancienne, dans un autre langage. Un refactoring pourrait être contrôlé en lançant les mêmes entrées avant et après la modification. Les règles métier restent à tester, car je n'ai extrait des règles que de fonctions de simulation et d'avionique. Le même test pourrait aussi contrôler ce qu'un agent IA croit qu'un code fait, avant qu'il agisse.", // src: AE-p2 §7; AE-paper p.11-12; owner-2
+            "Là où cela pourrait servir, sans que rien de cela soit encore testé. En modernisation logicielle, on pourrait contrôler les règles qu'une équipe croit transférer vers un nouveau système. Pour du code hérité, on pourrait donner à une nouvelle équipe une description contrôlée de ce que fait le code. Pour documenter des règles métier, le même test pourrait appuyer chaque règle écrite, même si je n'ai extrait des règles que de fonctions de simulation et d'avionique. Pour le développement assisté par l'IA, on pourrait contrôler ce qu'un agent de code suppose d'une base de code avant qu'il agisse. La rétro-ingénierie est le seul cas testé en partie, sur du C++ NASA au niveau de la fonction.", // src: AE-p2 §7 ; AE-paper p.11-12 ; owner-3
           ],
         },
       ],
@@ -214,8 +214,8 @@ export const aiRuleChecking: Project = {
   gallery: [{ id: "ae-ledger" }, { id: "ae-trace" }, { id: "ae-report" }],
   links: [],
   seo: {
-    title: "Comprendre un logiciel existant avec l'IA | Anishan Sebanathan",
+    title: "Comprendre un logiciel existant de façon fiable | Anishan Sebanathan",
     description:
-      "Comment tester ce que l'IA dit d'un code existant : exécuter les deux sur les mêmes entrées et lister les désaccords. Testé sur une simulation et deux programmes de la NASA.", // src: AE-paper p.8–9
+      "Un workflow qui teste ce que l'IA dit d'un code existant en l'exécutant à côté du code. 13 explications fausses sur 14 détectées, dont sur des logiciels NASA.", // src: owner-3 ; AE-paper p.8–9
   },
 };

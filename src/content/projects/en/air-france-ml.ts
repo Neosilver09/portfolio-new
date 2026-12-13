@@ -8,18 +8,18 @@ export const airFranceMl: Project = {
     "Splitting transport costs between business units from ten carriers' files, with every line explainable", // src: AF-report p.7, p.8; AF-sout s.4
   kicker: "Industry · Air France Industries, Paris",
   tagline:
-    "A decision made by hand every month from partner files in different formats is slow, and each line still has to be explained to auditors. I built a pipeline where readable rules settle most lines and two learned models handle the rest, which took 40 person-days of work down to **under 3 hours**.", // src: R-NV, R-TT; AF-sout s.4, s.10
+    "Each month, cost controllers at Air France Industries spent 40 person-days assigning transport costs by hand from ten carriers' files. Readable rules now settle most lines and two learned models handle the rest, so every allocation stays explainable and the work takes **under 3 hours**.", // src: R-NV, R-TT; AF-sout s.4, s.10
   size: "medium",
   steps: [
-    "Reading each partner's file…",
-    "Applying the rules, then learning the rest…",
-    "40 days → 3 h",
+    "Reading ten carriers' files…",
+    "Rules first, learned models for the open lines…",
+    "40 person-days → under 3 h a month",
   ], // src: R-NV, R-TT
   cover: { kind: "chart", id: "af-before-after" },
   cardMetrics: [
     {
       value: "40 days → 3 h", // src: R-NV, R-TT
-      label: "Monthly work on transport cost allocation, ten carriers",
+      label: "Monthly work to assign transport costs from ten carriers' files",
       source: "40 person-days per month → under 3 hours", // src: R-NV, R-TT
     },
     {
@@ -35,10 +35,10 @@ export const airFranceMl: Project = {
     stack: ["Python", "scikit-learn", "pandas", "Streamlit"], // src: R-NV, R-TT
   },
   abstract:
-    "Some business decisions are made by hand every month from files that partners send in their own formats, and each decision has to stay explainable. At Air France Industries that decision is which unit pays for each transport cost. I built readable rules for the lines they cover and two learned models for the rest, and the first deployment saved about **€100K**.", // src: AF-report p.7, p.8, p.61; AF-sout s.4, s.6; R-NV, R-TT; owner
+    "Each month, cost controllers at Air France Industries decided by hand which business unit pays for each transport cost, working from ten carriers' files. I wrote explicit rules for the lines they settle and trained two models for the lines they leave open, so each allocation can still be explained to an auditor. Their monthly work went from 40 person-days to under 3 hours, and the first deployment saved about **€100K**.", // src: AF-report p.7, p.8, p.61; AF-sout s.4, s.6; R-NV, R-TT; owner
   summary: {
     problem:
-      "Controllers decided by hand which business unit pays for each cost, from ten carriers' files in ten formats and rules nobody had written down, and an audit needs each decision explained.", // src: AF-sout s.4, s.5, s.6
+      "Controllers spent 40 person-days a month deciding by hand which business unit pays for each cost, from ten carriers' files in ten formats and rules nobody had written down, and an audit needs each decision explained.", // src: AF-sout s.4, s.5, s.6; R-NV, R-TT
     built:
       "One pipeline that reads all ten formats, explicit rules for most lines, two learned models only for the lines the rules leave open, and a local app the controllers use themselves.", // src: AF-sout s.8-s.14
     result:
@@ -70,8 +70,8 @@ export const airFranceMl: Project = {
         {
           type: "text",
           paragraphs: [
-            "Many companies turn partners' records into a business decision every month: who pays, what to approve, where to book it. The knowledge sits in people's habits, and the partners each send their files in their own layout. Code with fixed rules breaks on every new case, and a learned model alone is a black box that is hard to defend in front of an auditor.", // src: AF-report p.8, p.11; AF-sout s.5, s.6
-            "Think of a shared bill from ten shops, each with its own receipt layout. Someone goes through it line by line and decides who owes what, using rules nobody wrote down. That was the job here. Each month ten carriers send Air France Industries Excel files with tens of thousands of lines, and controllers charge each cost to a business unit by hand, about 4 days per carrier.", // src: AF-report p.7, p.10, p.11, p.61; AF-sout s.4
+            "Each month, ten carriers send Air France Industries an Excel file with tens of thousands of lines, each in its own layout. A team of cost controllers goes through them and decides which business unit pays for each cost. That takes about 4 days per carrier, 40 person-days a month in all, and much of the logic lives in the controllers' habits. An audit still needs every decision explained.", // src: AF-report p.7, p.10, p.11, p.61; AF-sout s.4, s.6; R-NV, R-TT
+            "The obvious automations both fall short. Code with fixed rules breaks on every case nobody anticipated, and a learned model on its own is a black box that is hard to defend in front of an auditor. Think of a shared bill from ten shops, each with its own receipt layout, split line by line using rules nobody wrote down. Many companies face this kind of job: turning partners' heterogeneous records into a monthly business decision.", // src: AF-report p.8, p.11; AF-sout s.5, s.6
           ],
         },
       ],
@@ -82,7 +82,7 @@ export const airFranceMl: Project = {
         {
           type: "text",
           paragraphs: [
-            "I started by understanding how the controllers decide, then let each tool do what it is good at.", // src: AF-report p.11
+            "I started from how the controllers decide, and for each part of the job I asked which tool does it best. For most of it, that is plain code.", // src: AF-report p.11
           ],
         },
         {
@@ -95,10 +95,10 @@ export const airFranceMl: Project = {
           type: "list",
           items: [
             "One pipeline reads all ten formats and brings them to one common table, so the rest of the work happens once.", // src: AF-sout s.9
-            "Explicit rules come first, because a rule is exact, readable and auditable, and about 80% of lines are of that kind.", // src: AF-report p.8, p.20; AF-sout s.10, s.11
-            "Two learned models handle only the lines the rules cannot settle (a missing column, a bad format, a new case). They learn from past decisions and add to the rules.", // src: AF-report p.20, p.21; AF-sout s.11
-            "Every line comes from a rule or from a prediction, and you can see which, so each allocation stays explainable.", // src: AF-sout s.6
-            "The app runs locally, because the department could not use the cloud or a server, and it has a simple interface because the users are controllers who do not write code.", // src: AF-report p.12, p.18, p.26
+            "Explicit business rules come first. A rule is exact, readable and auditable, and about 80% of lines are of that kind, so they need no learning at all.", // src: AF-report p.8, p.20; AF-sout s.10, s.11
+            "The rules mark the other lines as undetermined instead of guessing. Those are the lines with a missing column, a bad format or a new case, and only for them two learned models (random forests) predict from past decisions.", // src: AF-report p.20, p.21; AF-sout s.10, s.11
+            "Every line comes from a rule or from a prediction, and you can see which, so each allocation stays explainable. This is the reason the model is limited to the remainder.", // src: AF-sout s.6
+            "The app runs locally on the controllers' machines, because the department could not use the cloud or a server, and it has a simple interface because the users are controllers who do not write code.", // src: AF-report p.12, p.18, p.26
           ],
         },
       ],
@@ -124,7 +124,7 @@ export const airFranceMl: Project = {
         {
           type: "text",
           paragraphs: [
-            "I chose random forests from a comparison of options in the literature and documentation (tolerance to noise, non-linear patterns, readable feature importance). I did not run experiments across model families. Feature importance lets controllers check that the model relies on the columns they themselves use. My own experiments were three versions of the random forest approach, which raised the global F1 from 0.77 to 0.84 and then 0.89.", // src: AF-report p.21, p.22, p.59, p.68-71
+            "I chose random forests from a comparison of options in the literature and documentation (tolerance to noise, non-linear patterns, readable feature importance), without running experiments across model families. Feature importance lets controllers check that the model relies on the columns they use themselves. My own experiments were three versions of the random forest approach, which raised the global F1 from 0.77 to 0.84 and then 0.89.", // src: AF-report p.21, p.22, p.59, p.68-71
           ],
         },
       ],
@@ -135,7 +135,7 @@ export const airFranceMl: Project = {
         {
           type: "text",
           paragraphs: [
-            "To test the approach I ran it on the real monthly files. I measured F1 on the held-out 20% of the historical data, read the confusion matrices, checked that the models rely on variables that make business sense, and compared results with allocations the controllers had already validated.", // src: R-TT; AF-report p.35, p.57, p.61; AF-sout s.13
+            "To test the approach I ran it on the real monthly files. I measured F1 on the held-out 20% of the historical data, checked that the models rely on variables that make business sense, and compared results with allocations the controllers had already validated.", // src: R-TT; AF-report p.35, p.57, p.61; AF-sout s.13
           ],
         },
         {
@@ -147,7 +147,7 @@ export const airFranceMl: Project = {
         {
           type: "text",
           paragraphs: [
-            "Over 18 months of data, about €90M of allocated costs, the tool runs on all carriers and controllers use it on their own. In the first deployment it flagged abnormal duties and taxes paid to a supplier, and about **€100K was saved**. One reference file of about 49,000 lines, six months of one carrier, runs in about 450 seconds, and reading and writing Excel takes more than half of that.", // src: AF-report p.59-61, p.64; AF-sout s.17; owner
+            "Over 18 months of data, about €90M of allocated costs, the tool runs on all carriers and the controllers use it on their own. For them, the month's allocation is a matter of hours. In the first deployment it flagged abnormal duties and taxes paid to a supplier, and about **€100K was saved**. A reference file of about 49,000 lines, six months of one carrier, runs in about 450 seconds, more than half of it reading and writing Excel.", // src: AF-report p.59-61, p.64; AF-sout s.17; owner
           ],
         },
       ],
@@ -159,8 +159,7 @@ export const airFranceMl: Project = {
           type: "scope",
           built: [
             "The pipeline for ten carriers with per-carrier configuration.", // src: AF-report p.32
-            "Rules for about 80% of lines.", // src: AF-sout s.10
-            "Two models for the remaining lines.", // src: AF-report p.24
+            "Rules for about 80% of lines, and two models for the rest.", // src: AF-sout s.10; AF-report p.24
             "A local app that controllers run themselves.", // src: AF-report p.61-62
           ],
           shown: [
@@ -181,13 +180,12 @@ export const airFranceMl: Project = {
             "The F1 scores come from a random split of historical data, not from a live comparison. The harder target has many rare classes, and its errors fall on costs that are assigned by hand in SAP.", // src: R-TT; AF-report p.35, p.57, p.58
             "The models depend on the quality of past allocations and of the source files.", // src: AF-sout s.16; AF-report p.64
             "The €100K was saved once, in the first deployment, and is not a yearly figure.", // src: AF-report p.61; R-TT; owner
-            "This page shows no company data, only totals.",
           ],
         },
         {
           type: "text",
           paragraphs: [
-            "The pattern is to settle with explicit rules what can be settled, and to let a model learn only the remainder from past decisions. It could fit other recurring back-office decisions that need an audit trail, such as matching supplier invoices to orders or allocating insurance claims. These are perspectives. I have not tried the approach on them.", // src: AF-report p.64 (perspective)
+            "The pattern is to settle with explicit rules what can be settled and to use a model only where the rules stop. It could fit other recurring back-office decisions that need an audit trail, such as matching supplier invoices to orders or allocating insurance claims. These are perspectives. I have not tried the approach on them.", // src: AF-report p.64 (perspective)
           ],
         },
       ],
@@ -197,6 +195,6 @@ export const airFranceMl: Project = {
   seo: {
     title: "Air France Industries: automating a monthly cost decision | Anishan Sebanathan",
     description:
-      "Automating transport cost allocation from ten carriers' files: readable rules first, two learned models for the rest. 40 person-days of monthly work now run in under 3 hours.", // src: R-NV, R-TT
+      "Cost controllers spent 40 person-days a month allocating transport costs by hand. Rules first, two learned models for the rest: under 3 hours now.", // src: R-NV, R-TT
   },
 };

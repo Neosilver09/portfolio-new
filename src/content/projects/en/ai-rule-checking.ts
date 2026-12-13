@@ -3,23 +3,23 @@ import type { Project } from "../../types";
 /* ai-rule-checking, English. Legend of the `// src:` comments: see ../../en.ts. */
 export const aiRuleChecking: Project = {
   slug: "ai-rule-checking",
-  title: "Understanding existing software with AI",
-  subtitle: "The AI explains what the code does; the original code is then run to test that explanation.", // src: owner-2
+  title: "Reliably understanding existing software",
+  subtitle: "For teams that inherit, modernize or change complex code: testing an AI's explanation of it against the code itself.", // src: owner-3
   kicker: "AE 8900 special problem · Georgia Tech",
   tagline:
-    "Before changing or reusing software, you must know what it really does, and an AI explanation can sound right and be wrong. I built a method that runs that explanation beside the original code on the same inputs and lists every disagreement.", // src: owner-2; AE-ES p.i
+    "Before a company changes or modernizes software, it has to know what the code really does. AI can speed that up but may explain it wrongly, so I built a workflow that runs each explanation beside the original code and lists every disagreement.", // src: owner-3; AE-ES p.i
   size: "large",
   steps: [
-    "Reading the code…",
-    "Running code and explanation side by side…",
-    "Disagreement found, with the input",
-  ], // src: owner-2
+    "An AI explains what a piece of code does…",
+    "The explanation runs beside the original code…",
+    "Wrong explanations caught: 13 of 14", // src: AE-paper p.8–9
+  ], // src: owner-3
   cover: { kind: "media", media: { id: "ae-demo" } },
   cardMetrics: [
     {
-      value: "13 of 14", // src: AE-paper p.8–9
-      label: "Wrong AI explanations caught in the first three test rounds",
-      source: "A grid simulation and two NASA programs", // src: AE-paper p.8–9
+      value: "93%", // src: owner-3; AE-paper p.8–9
+      label: "Wrong AI explanations caught, 13 of 14, in an evaluation that included NASA software",
+      source: "First three test rounds: a grid simulation and two NASA programs", // src: AE-paper p.8–9
     },
     {
       value: "0 of 124", // src: AE-ES p.i; AE-p2 §5
@@ -28,34 +28,35 @@ export const aiRuleChecking: Project = {
     },
   ],
   meta: {
-    role: "Individual research with an advisor. I designed the method, the tests and the workbench.", // src: owner (individual research, advisor Dr. Balchanos)
+    role: "Individual research with an advisor. I designed the workflow, the tests and the workbench.", // src: owner (individual research, advisor Dr. Balchanos)
     period: "Fall 2026",
     team: "Advisor: Dr. Michael Balchanos",
     stack: [
+      "LangGraph", // src: owner-3
       "Python",
       "C++ probes",
       "NASA DAIDALUS",
       "NASA ICAROUS",
       "Qwen2.5-Coder 7B (Ollama)",
       "Claude models",
-    ], // src: R-NV, AE-paper p.7; AE-p2 §1
+    ], // src: R-NV, AE-paper p.7; AE-p2 §1; owner-3
   },
   abstract:
-    "Before you change, migrate or reuse software, you need to know what it really does, and the rules are often spread across the code and never written down. An AI can write them down quickly, but its explanation can be wrong while sounding right. My method turns the explanation into a rule a program can run, runs it with the original code on the same inputs and reports every disagreement with the input that shows it.", // src: AE-ES p.i; owner-2
+    "Teams that maintain or modernize complex software first need to know what it really does. AI can give them an explanation quickly, but a wrong one carries errors into every later decision. I built a workflow that turns the explanation into a rule, runs it beside the original code on the same inputs and shows each disagreement as a concrete example a person can check.", // src: AE-ES p.i; owner-3
   summary: {
     problem:
-      "Before changing or reusing software you need to know what it really does, and an AI explanation of code can be wrong while sounding right.", // src: AE-ES p.i
+      "Before a company maintains, changes or modernizes complex software, it has to understand what the software really does, and an AI explanation of code can be wrong while sounding right.", // src: AE-ES p.i; owner-3
     built:
-      "A method and a test bench that turn the AI's explanation into a rule a program can run, run it with the original code on the same inputs, and keep every disagreement as an example.", // src: AE-paper p.3–5
+      "An evaluation workflow that turns the AI's explanation into a rule a program can run, runs it beside the original code on the same inputs, and keeps every disagreement as an example.", // src: AE-paper p.3–5; owner-3
     result:
-      "In the first three test rounds, 13 of 14 wrong explanations were caught and none of 124 correct ones was flagged. With a harder fourth round it is 13 of 17. Tested on single functions with code excerpts chosen by a person.", // src: AE-paper p.8–9; AE-p2 §5; AE-port
+      "In my evaluation, which included NASA's aircraft collision-avoidance software, the tests caught 13 of the 14 wrong explanations (93%) and flagged none of 124 correct ones. This covers single functions, with code chosen by a person.", // src: owner-3; AE-paper p.8–9; AE-p2 §5; AE-port
     outlook:
-      "The goal is to help teams that maintain, migrate or reuse software understand it before they change it. No migration or modernization has been tested yet.", // src: owner-2; AE-paper p.11
+      "The goal is to help teams understand software before they change it. No migration or modernization has been tested yet.", // src: owner-3; AE-paper p.11
   },
   keyMetrics: [
     {
       value: "13 of 14", // src: AE-paper p.8–9
-      label: "Wrong AI explanations caught, first three test rounds",
+      label: "Wrong AI explanations caught, first three test rounds (93%)",
       source: "118 explanations ran. With the harder fourth round: 13 of 17", // src: AE-paper p.8–9; AE-p2 §5
     },
     {
@@ -77,9 +78,9 @@ export const aiRuleChecking: Project = {
         {
           type: "text",
           paragraphs: [
-            "Before you change, migrate or reuse a piece of software, you need to know what it really does. In older or poorly documented programs, the decision rules are often spread over several functions and were never written down, and the people who knew them may have left.", // src: AE-ES p.i; AE-paper p.1; owner-2
-            "An AI can read the code and write those rules down, which saves a lot of time. The risk is that its explanation can be wrong and still read well. Say an AI summary states \"approve if the amount is above the limit\" while the code approves at or above the limit. A migrated system built on that summary would reject every request exactly at the limit. In a published study, three AI models described the same 100 functions and made 28 to 55 incorrect statements.", // src: AE-paper p.2; AE-final s.8 (Bae et al., ACL 2026)
-            "I first met this problem in a wildfire team simulation, where some simulated firefighting agents stopped making progress and nobody could say which hard-coded rules caused it.", // src: AE-PD; AE-paper p.1
+            "Teams inherit software that nobody fully understands any more. Before they maintain it, change it, refactor it or move it to a new platform, they have to find out what it really does. Today that means reading the code function by function or asking the colleagues who remember, and the decision rules are often spread over several functions and never written down.", // src: AE-ES p.i; AE-paper p.1; owner-3
+            "AI can read the code and write those rules down much faster, and engineers who rely on its summaries build on them. A wrong summary then carries into every later decision and change, and it can read well while being wrong. Say a summary states \"approve if the amount is above the limit\" while the code approves at or above the limit. A system rebuilt on that summary would reject every request exactly at the limit. In one published study, three AI models described the same 100 functions and made 28 to 55 incorrect statements.", // src: AE-paper p.2; AE-final s.8 (Bae et al., ACL 2026); owner-3
+            "The question came from a wildfire team simulation, where some simulated firefighting agents stopped making progress and nobody could say which hard-coded rules caused it. I turned it into a general one: how far can you trust an AI's reading of code?", // src: AE-PD; AE-paper p.1
           ],
         },
       ],
@@ -90,7 +91,7 @@ export const aiRuleChecking: Project = {
         {
           type: "text",
           paragraphs: [
-            "I treat the AI's explanation as a hypothesis and test it against the code. The AI writes the rule it sees in a selected piece of code in a fixed format: a condition, the action that follows and the source lines it cites. A program can run that format. The original code and the rule then receive the same test inputs, and I compare their decisions. Every input where they disagree is saved as a counterexample. If none turns up, the rule is not refuted on the inputs tested, which is weaker than proven.", // src: AE-paper p.3–5
+            "An explanation needs a check that does not depend on the AI, so I treat it as a hypothesis and test it against the code. I built the workflow with LangGraph, around differential testing. The AI writes the rule it sees in a selected piece of code, in a fixed format: a condition, the action that follows and the source lines it cites. The original code and the rule then receive the same test inputs, and I compare their decisions. Each disagreement is a concrete counterexample that a person can check. If none turns up, the rule is not refuted on the inputs tested.", // src: owner-3; AE-paper p.3–5
           ],
         },
         {
@@ -102,11 +103,11 @@ export const aiRuleChecking: Project = {
         {
           type: "list",
           items: [
-            "I run the code instead of asking the AI to check itself, because the AI can be confidently wrong and the code is the reference.", // src: AE-script s.10; AE-port
-            "The rule has a testable format because a sentence cannot be run. Writing rules this way exposed one whose text said \"closer\" while its expression said \"strictly greater\".", // src: AE-paper p.5
-            "I test many inputs, since a rule can match on one input and fail on another.", // src: AE-script s.13
-            "I place inputs at the thresholds, because rounding errors only show up there.", // src: AE-p2 §4
+            "I run the code instead of asking the AI to judge itself, because the AI can be confidently wrong and the code is the reference.", // src: AE-script s.10; AE-port
+            "The rule has a fixed format because a sentence cannot be run. Writing rules this way exposed one whose text said \"closer\" while its expression said \"strictly greater\".", // src: AE-paper p.5
+            "I test many inputs and place them near thresholds, because a rule can match on one input and fail on another, and rounding errors only show up at a threshold.", // src: AE-script s.13; AE-p2 §4
             "Two cheap checks run first: the rule may use only allowed facts and actions, and the lines it cites must exist. They stopped 7 wrong rules before anything ran.", // src: AE-gate §5
+            "AI has one job here: writing the rule from the code. Plain code does the rest, from the format check and the citation check to choosing inputs, running both sides and comparing. The AI's own confidence is never used to accept a rule, and a person reads each counterexample.", // src: AE-paper p.4; AE-port; owner-3
           ],
         },
       ],
@@ -117,10 +118,9 @@ export const aiRuleChecking: Project = {
         {
           type: "list",
           items: [
-            "A rule format with a small expression language: typed facts, a fixed set of operators, no generated code. The AI's own confidence is never used to accept a rule.", // src: AE-paper p.4; AE-port
+            "A rule format with a small expression language: typed facts, a fixed set of operators, no generated code.", // src: AE-paper p.4; AE-port
             "One comparison engine with adapters: Python for the grid simulator, and small C++ probes that call the unmodified NASA functions and record which branch ran.", // src: AE-port
-            "Six ways to choose test inputs: random, boundary, systematic, scenario, rule-guided, and boundary plus rule.", // src: AE-paper p.7–8; AE-p2 §4
-            "Planted-error testing: I break correct rules on purpose to measure how well each way of choosing inputs finds errors.", // src: AE-gate §6
+            "Six ways to choose test inputs, and planted-error testing: I break correct rules on purpose to measure how well each way finds errors.", // src: AE-paper p.7–8; AE-p2 §4
             "A read-only Workbench app that replays recorded cases (two on the grid, five on NASA code) in five steps and checks every number it shows against its file. It calls no model.", // src: AE-wb; AE-demo
           ],
         },
@@ -132,7 +132,7 @@ export const aiRuleChecking: Project = {
         {
           type: "text",
           paragraphs: [
-            "To test the method, I used a grid simulation where agents move toward goals, and the public C++ code of two NASA programs. DAIDALUS is NASA software that warns a drone when another aircraft gets too close. ICAROUS is NASA software that flies drones on their own: it plans routes, avoids traffic and keeps them inside allowed areas. A person picked the code excerpts, and the AI saw only the excerpt, not the rule names.", // src: AE-paper p.7; AE-port; AE-gate §1
+            "To test the workflow, I used a grid simulation where agents move toward goals, and the public C++ code of two NASA programs. DAIDALUS is NASA software that warns a drone when another aircraft gets too close, and ICAROUS flies drones on their own. A person picked the code excerpts, and the AI saw only the excerpt, not the rule names.", // src: AE-paper p.7; AE-port; AE-gate §1
             "On the grid, the movement rule matched all 3,296 decisions it applies to across 989 scenarios, while the conflict rule gave a wrong next position in 858 of 1,536.", // src: AE-paper p.6, p.8; AE-script s.16
           ],
         },
@@ -145,11 +145,11 @@ export const aiRuleChecking: Project = {
         {
           type: "text",
           paragraphs: [
-            "Over the first three rounds on the grid and the two NASA programs, 129 attempts gave 125 rules. The checks refused 7 and 118 ran. 14 of those were wrong and the tests caught 13. Twelve of the 13 came from the small local model on the grid, and the thirteenth is the DAIDALUS case below. A harder fourth round on NASA functions added 3 wrong rules the tests missed, because their errors only appear around 1e-300 m/s, which makes 13 of 17 overall.", // src: AE-paper p.8–9; AE-p2 §3, §5
+            "In my evaluation, which included NASA's aircraft collision-avoidance software (DAIDALUS), the tests caught 13 of the 14 wrong explanations (93%). That figure covers the first three rounds, on the grid and the two NASA programs: 129 attempts gave 125 rules, the checks refused 7 and 118 ran. Twelve of the 13 caught came from the small local model on the grid, and the thirteenth is the DAIDALUS case below. A harder fourth round on NASA functions added 3 wrong rules the tests missed, because their errors only appear around 1e-300 m/s, which makes 13 of 17 overall.", // src: owner-3; AE-paper p.8–9; AE-p2 §3, §5
             "None of the 124 correct rules was flagged by the tests. The citation check did refuse 8 correct ones in the fourth round, because they named a file by its base name.", // src: AE-ES p.i; AE-p2 §3, §5
             "The DAIDALUS case shows why the code has to be run. The code divides the vertical gap by the vertical speed and compares the result with 15 s. For one input it gets **15.000000000000002 s** and gives no advisory. The AI rewrote the division as a product, equal on paper, which lands on exactly 15 and gives one. Only a hand-built input sitting exactly on the threshold exposed it.", // src: AE-paper p.9; AE-final s.24; AE-p2 §4
-            "On ICAROUS, all 27 rules were correct and none was flagged. The same engine ran on it after adding only two registry lines, so the engine can be carried to new code with little work. Apart from the rounding errors, no AI logic error on the NASA code reached the test step, so how well it catches those is not shown yet.", // src: AE-paper p.9; AE-port; AE-p2 §5
-            "To compare ways of choosing inputs, I tested 1,610 deliberately broken rules. At 1,000 inputs, boundary inputs found the error 90% of the time on average against 64% for random ones (95% interval for the gap: 4 to 39 points), and 70% against 14% for errors turning ≥ into >. On ICAROUS the order reversed, with random at 91% and boundary at 66%. On the real rounding errors, random inputs found none.", // src: AE-paper p.10; AE-p2 §4; AE-script s.25
+            "On ICAROUS, all 27 rules were correct and none was flagged. The same engine ran on it after adding only two registry lines. Apart from the rounding errors, no AI logic error on the NASA code reached the test step, so how well the tests catch those is not shown yet.", // src: AE-paper p.9; AE-port; AE-p2 §5
+            "To compare ways of choosing inputs, I tested 1,610 deliberately broken rules. At 1,000 inputs, boundary inputs found the error 90% of the time on average against 64% for random ones (95% interval for the gap: 4 to 39 points), and 70% against 14% for errors turning ≥ into >. On ICAROUS the order reversed, with random at 91% and boundary at 66%, and on the real rounding errors random inputs found none.", // src: AE-paper p.10; AE-p2 §4; AE-script s.25
           ],
         },
         {
@@ -198,14 +198,13 @@ export const aiRuleChecking: Project = {
             "\"Wrong\" means a later machine re-check against the code found a difference. The labels were made by AI and await a human audit.", // src: AE-p2 §2, §6–7
             "Only single functions were tested. A person chose the excerpts and the vocabulary, and rules must fit a small expression language with no loops.", // src: AE-paper p.11; AE-port; AE-gate §4
             "The two C++ codebases are related, since ICAROUS embeds a copy of DAIDALUS.", // src: AE-gate §7
-            "\"Not refuted\" holds only inside the inputs tested, and a rule that is true but broader than asked goes unseen.", // src: AE-gate §6, §9
-            "The method checks that an explanation matches the code, not that the code is right. It is not formal verification.", // src: AE-paper p.11
+            "Bounded behavioral tests are not a formal proof of correctness. \"Not refuted\" holds only inside the inputs tested, and the method checks an explanation against the code, not that the code is right.", // src: AE-paper p.11; AE-gate §6, §9; owner-3
           ],
         },
         {
           type: "text",
           paragraphs: [
-            "Where it could help, none of it tested yet: teams that maintain, modernize or migrate banking, industrial or aerospace software, who need the rules their code really applies before they change it. Testing a migration needs a real legacy codebase in another language. A refactoring could be checked by running the same inputs before and after the change. Business rules are untested so far, since I have only extracted rules from simulation and avionics functions. The same test could also check what an AI agent believes a codebase does before it acts on it.", // src: AE-p2 §7; AE-paper p.11-12; owner-2
+            "Where else it could apply, none of it tested yet. In software modernization, it could check the rules a team believes it is moving to a new system. For legacy code, it could give a new team a checked description of what the code does. In documenting business rules, the same test could back each written rule, though I have only extracted rules from simulation and avionics functions. For AI-assisted development, it could check what a coding agent assumes about a codebase before it acts. Reverse engineering is the one partly tested case, on function-level NASA C++.", // src: AE-p2 §7; AE-paper p.11-12; owner-3
           ],
         },
       ],
@@ -214,8 +213,8 @@ export const aiRuleChecking: Project = {
   gallery: [{ id: "ae-ledger" }, { id: "ae-trace" }, { id: "ae-report" }],
   links: [],
   seo: {
-    title: "Understanding existing software with AI | Anishan Sebanathan",
+    title: "Reliably understanding existing software | Anishan Sebanathan",
     description:
-      "How to test what an AI says existing code does: run both on the same inputs and list the disagreements. Tested on a simulation and two NASA programs.", // src: AE-paper p.8–9
+      "A workflow that tests what AI says existing code does, by running it beside the code. It caught 13 of 14 wrong explanations in tests that included NASA code.", // src: owner-3; AE-paper p.8–9
   },
 };

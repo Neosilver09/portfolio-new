@@ -38,13 +38,14 @@ import { grandChallenges } from "./projects/en/grand-challenges";
  *   AE-port  AE8900 Project/docs/porting_guide.md
  *   AE-wb    AE8900 Project/docs/workbench.md
  *   AF-sout  see above; R-SE see above
+ *   owner-3  The owner's third brief and his written application answers, 2026-12-12 (Engineering Studio framing, industry interest, PilotEat results, EAB presentation, SciTech paper in preparation)
  */
 
 export const en = {
   meta: {
     title: "Anishan Sebanathan, aerospace and software engineer",
     description:
-      "Aerospace and software engineer (M.S. Georgia Tech, 4.0 GPA) working on complex systems and on making AI useful in engineering. Each project shows the problem, what I built, how it was tested and where it stops.", // src: R-NV (GPA 4.0); owner-2
+      "Computer science, then aerospace engineering (M.S. Georgia Tech). I build tools that give engineers time back for decisions and check what AI says about code.", // src: R-NV; owner-3
   },
 
   nav: {
@@ -64,11 +65,12 @@ export const en = {
       { text: "Why computer science before aerospace?", href: "#about" },
       { text: "Show me a working demo", href: "/work/engineering-studio#demo-design-loop" },
       { text: "What did he ship at Air France?", href: "/work/air-france-ml" },
+      { text: "How did he decide where AI fits?", href: "/work/engineering-studio" },
       { text: "Is he available in 2027?", href: "#contact" },
     ],
     askLabel: "See the answer",
     headline: "I like working on **problems** I don't yet know how to solve.", // src: owner
-    subline: "I studied computer science at ENSEEIHT in Toulouse, then aerospace engineering at Georgia Tech. I work on the design of complex systems such as vehicles and on understanding existing software, using AI where it helps.", // src: owner, owner-2, R-NV
+    subline: "I studied computer science in Toulouse, then aerospace engineering at Georgia Tech. I start from how people work and what slows them down, from aerospace engineers to a restaurant owner, then build what helps, using AI where it is the right tool.", // src: owner, owner-3, R-NV
     facts: [
       "M.S. Georgia Tech · **4.0 GPA**", // src: R-NV
       "Available Feb 2027 · US OPT (STEM, up to 3 years)", // src: R-NV
@@ -84,7 +86,7 @@ export const en = {
     eyebrow: "Work",
     title: "What I've worked on",
     intro:
-      "Each project starts from a general problem that people face today. I explain what I built to address it, then the case study I used to test it, with its results and limits.",
+      "For each project I start with the people who have the problem and what gets in their way. Then I show what I built and why, and the tests, with their results and limits.",
     readMore: "Read more",
   },
 
@@ -115,20 +117,20 @@ export const en = {
         place: "Atlanta, GA",
         bullets: [
           "Advisors: Prof. Dimitri Mavris and Dr. Michael Balchanos. My research is on AI in model-based design and optimization (MBSE, MDAO).", // src: R-NV
-          "Engineering Studio: testing an engineering idea takes a lot of technical work before any answer. I build a workflow where AI does the technical steps, such as extracting values from a regulation and proposing design changes, and the engineer sets the goals and approves each change. Code checks every requirement.", // src: R-NV; owner-2; ES-cap
-          "Understanding existing software with AI (AE 8900): before software is changed or migrated, someone has to know what it does. My method turns an AI explanation into a rule, runs the original code and the rule on the same inputs, and lists every disagreement. Tested on a grid simulation and on NASA's DAIDALUS and ICAROUS.", // src: R-NV; owner-2; AE-paper
-          "Grand Challenges, teams of 5 with ASDL advisors. Wildfire response (SAAB): I co-led the team, added drone observation to the simulation and wrote the logic that assigns resources under uncertainty. GPS-denied navigation (ONR): I led the ORB-SLAM module and integrated the LiDAR and camera perception and sensor fusion.", // src: R-NV, R-TT; owner-2
+          "Engineering Studio: engineers already trust their simulation tools, but they spend too much time operating them, writing code, connecting tools and preparing models. I used SysML v2 as a common language between engineers, AI agents and simulation tools, and built a modular harness with LangChain and LangGraph that orchestrates the existing tools with deterministic checks and human approval. After I presented it, and the systems thinking behind it, to the lab, several industry professionals contacted the lab to explore the approach.", // src: R-NV; owner-3; ES-cap
+          "Research on checking AI explanations of existing software (AE 8900): before a company changes or modernizes software, it has to know what the software really does, and a wrong explanation carries errors into later changes. I turn the explanation into a rule, run it beside the real code on the same inputs (differential testing) and list every disagreement. It caught 13 of 14 wrong explanations (93%) in an evaluation that included NASA's collision-avoidance software.", // src: AE-paper p.8–9; owner-3
+          "Grand Challenges, teams of 5 with ASDL advisors. Wildfire response (SAAB): I co-led the team, added drone observation to the simulation and wrote the logic that assigns resources under uncertainty. I presented the work to senior industry leaders on ASDL's External Advisory Board in May 2026, and I am preparing an AIAA SciTech paper on it (in preparation, not published). GPS-denied navigation (ONR): I led the ORB-SLAM module and integrated the LiDAR and camera perception and sensor fusion.", // src: R-NV, R-TT; owner-2; EAB p.1; owner-3
         ],
         metrics: [
           {
             value: "27 of 27", // src: RESULTS §2, §5
-            label: "Values the AI found in a safety regulation, each with a quote",
-            source: "Engineering Studio, regulation test", // src: RESULTS §2
+            label: "Values a local model found in a safety regulation, each with a quote",
+            source: "Engineering Studio, one regulation test", // src: RESULTS §2
           },
           {
             value: "13 of 14", // src: AE-draft p.11
-            label: "Wrong AI explanations caught in the first three test rounds",
-            source: "AE 8900", // src: AE-draft p.11
+            label: "Wrong AI explanations caught in the first three rounds, on a grid simulation and NASA software",
+            source: "AE 8900 evaluation", // src: AE-draft p.11; AE-paper p.8–9
           },
         ],
       },
@@ -138,8 +140,8 @@ export const en = {
         period: "May 2025 – Dec 2025", // src: R-NV
         place: "Paris, France",
         bullets: [
-          "Each month, controllers assigned transport costs to business units by hand, from ten carriers' files in ten formats: 40 person-days a month. I built on a notebook my supervisor had started for two carriers.", // src: R-NV, R-TT; AF-report p.7, p.13
-          "I wrote one Python pipeline for all ten formats and explicit rules that settle about 80% of lines. Two random forests handle only the lines the rules leave open, so each allocation stays explainable. The model choice came from a literature comparison.", // src: AF-sout s.10; AF-report p.21-22, p.24
+          "Each month, controllers assigned transport costs to business units by hand, from ten carriers' files in ten formats: 40 person-days a month. I started from a notebook my supervisor had begun for two carriers.", // src: R-NV, R-TT; AF-report p.7, p.13
+          "I wrote one Python pipeline for all ten formats, with explicit rules that settle about 80% of lines, so each of those allocations can be explained line by line. Two random forests handle only the lines the rules leave open. I chose the model type after comparing options in the literature.", // src: AF-sout s.10; AF-report p.21-22, p.24
           "Trained on 350K+ historical records covering €87M+ of operations: **F1 of 0.99** on the main target and 0.88 on the harder one. A local Streamlit app runs the monthly work in **under 3 hours**, and the first deployment saved about €100K.", // src: R-NV, R-TT; AF-report p.57, p.61
         ],
         metrics: [
@@ -159,7 +161,7 @@ export const en = {
         period: "Jun 2024 – Aug 2024", // src: R-NV
         place: "Toulouse, France",
         bullets: [
-          "Showing that flight systems meet their requirements means a lot of manual analysis. I automated the compliance analysis in Python for two systems, ATA 22 (auto flight) and ATA 27 (flight controls), which cut manual processing time by 40%.", // src: R-NV; R-SE
+          "Showing that flight systems meet their requirements takes a lot of manual analysis. I automated the compliance analysis in Python for two systems, ATA 22 (auto flight) and ATA 27 (flight controls), which cut manual processing time by 40%.", // src: R-NV; R-SE
           "I left the validation team reusable data-processing and traceability tools.", // src: R-NV
         ],
         metrics: [
@@ -253,10 +255,10 @@ export const en = {
     eyebrow: "About",
     title: "Computer science first, then aerospace",
     paragraphs: [
-      "Aerospace has drawn me from the start. I was fascinated by how so many complex systems interact and work together toward a single goal.", // src: owner, owner-2
-      "I began with computer science at ENSEEIHT in Toulouse, because I wanted to master it before applying it across engineering. I then studied aerospace engineering at Georgia Tech to understand systems: how parts interact and what constrains their design. I planned the two degrees as one path.",
-      "I like to think in a structured way, driven by curiosity. When I meet a problem, I look for its source, ask why it exists, find the interactions that cause it and try several ways to solve it. I am drawn to hard problems, especially those where existing solutions fall short.",
-      "I see AI as something that extends what people can do. It speeds up learning, understanding, experiments and development. I start from a real problem and then look at which technologies can help. Engineering Studio applies this to engineering work, and PilotEat was partly a way to test how far AI can speed up my own learning and building.",
+      "I like discovering new fields and learning how the people in them think and work. What interests me most is what keeps a person or a system from being more effective: two tools that cannot talk to each other, a task done by hand every month, a step nobody can check.", // src: owner-3
+      "Aerospace was the dream from the start, because I wanted to understand how so many complex systems work together toward one goal. I chose to master computer science first, at ENSEEIHT in Toulouse, and then studied aerospace engineering at Georgia Tech to get the systems view: how parts interact and what limits their design.", // src: owner, owner-3
+      "I try to understand a problem and its causes before I pick a tool. At ASDL I looked at how engineers actually work before deciding where AI could fit, and the result is a workflow in which they keep the decisions. At Air France, plain rules came before machine learning, and the models only handle the lines the rules leave open. PilotEat is a product I founded for independent restaurants, built by working directly with my first customer. I presented Engineering Studio to my lab, and our wildfire work to senior industry leaders on ASDL's External Advisory Board.", // src: owner-3; AF-sout s.10; EAB p.1
+      "I see AI as an enabler. We decide where we want to go, from point A to point B, and AI helps us get there faster and with fewer resources, so people spend their time where their expertise and judgment matter. If a task is done better and more reliably without AI, I see no reason to add it.", // src: owner, owner-3
     ],
     languagesTitle: "Languages",
     languages: [
@@ -271,7 +273,7 @@ export const en = {
   contact: {
     eyebrow: "Contact",
     title: "Let's talk",
-    text: "I'm looking for a software, aerospace or R&D role from **February 2027**, and I can work in the US on OPT. If you have a hard problem, I'd be glad to talk.", // src: R-NV
+    text: "I'm looking for a software, aerospace or R&D role from **February 2027**, and I can work in the US on OPT. I like sitting down with people to understand what slows them down, so if you have a problem like that, I'd be glad to talk.", // src: R-NV
     email: "anishan.sebanathan@outlook.com",
     linkedin: "https://www.linkedin.com/in/anishan-sebanathan",
     github: "https://github.com/Neosilver09",
@@ -279,7 +281,7 @@ export const en = {
     copied: "Copied",
     write: "Write to Anishan…",
     writeLabel: "Email Anishan",
-    suggestions: ["Talk about a hard problem", "Ask about Engineering Studio", "Grab a coffee in Atlanta"],
+    suggestions: ["Talk about a problem that slows your team", "Ask about Engineering Studio", "Grab a coffee in Atlanta"],
   },
 
   footer: { line: "Anishan Sebanathan · Computer science and aerospace engineering" },

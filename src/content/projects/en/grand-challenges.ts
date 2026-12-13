@@ -8,10 +8,10 @@ export const grandChallenges: Project = {
     "Two research projects in teams of five at Georgia Tech: wildfire response and a GPS-free boat, both studied in simulation", // src: R-NV, R-TT
   kicker: "Team research · Georgia Tech ASDL",
   tagline:
-    "Some decisions rely on a picture that is late and partial, and some vehicles must keep working when GPS is gone. In simulation, we tested whether drones watching a wildfire help the response, and I led the camera-based position estimate for a boat without GPS.", // src: R-NV, R-TT; EAB p.20, s.21, s.50
+    "Wildfire commanders decide where to send resources from a picture that is late and partial, and an autonomous boat has to keep working when GPS is gone. In simulation, our team tested whether drones watching a fire help the response, and I led the camera-based position estimate for the boat.", // src: R-NV, R-TT; EAB p.20, s.21, s.50
   size: "medium",
   steps: [
-    "Updating a late, partial picture…",
+    "Drones watching the fire…",
     "Choosing where to send resources…",
     "11–26% less burned area (preliminary)",
   ], // src: EAB p.50 (computed from the chart)
@@ -27,13 +27,13 @@ export const grandChallenges: Project = {
     },
   ],
   meta: {
-    role: "Wildfire: co-led the team, extended COLOSSUS with UAV observation, presented to the advisory board. Navigation: led the ORB-SLAM module.", // src: R-NV, R-TT
+    role: "Wildfire: co-led the team, extended COLOSSUS with UAV observation, presented slides 39–57 to the ASDL External Advisory Board and explained the reasoning behind our engineering decisions. Navigation: led the ORB-SLAM module.", // src: R-NV, R-TT; EAB p.1, p.39-57; owner-3
     period: "2026", // src: R-TT
     team: "5 people per project. Advisors: Prof. Dimitri Mavris, Dr. Michael Balchanos", // src: R-TT
     stack: ["Python", "COLOSSUS", "ROS2", "Gazebo", "ORB-SLAM", "LiDAR and cameras"], // src: R-NV, R-TT
   },
   abstract:
-    "Two problems that share one difficulty: acting well when an important piece of information is late, partial or missing. In wildfire response, commanders send limited resources while the fire keeps spreading, and our team of five asked in simulation whether drone observation helps. In navigation, a boat has to find its position without GPS, and I led the camera-based part of that work.", // src: EAB p.20, s.21, s.22; R-NV, R-TT; owner-2
+    "Two problems that share one difficulty: acting well when an important piece of information is late, partial or missing. Wildfire commanders send limited resources while the fire keeps spreading, and our team of five asked in simulation whether drone observation helps. A boat has to find its position without GPS, and I led the camera-based part of that work.", // src: EAB p.20, s.21, s.22; R-NV, R-TT; owner-2
   summary: {
     problem:
       "Deciding where to send limited resources while the situation changes and the picture is late and partial, with wildfire as the application. And keeping a vehicle autonomous when GPS is jammed or absent.", // src: EAB p.20, s.21; owner-2
@@ -69,8 +69,8 @@ export const grandChallenges: Project = {
         {
           type: "text",
           paragraphs: [
-            "The first problem is deciding where to send limited resources while the situation changes and the information is late and partial. Imagine sending ambulances after a flood from a map that shows where the water was an hour ago. Wildfire is the application we studied. Satellites update slowly, aircraft see a narrow area in risky conditions, and ground units are slow and exposed, so commanders act on a picture that lags the fire. The stakes are large: the 2018 US wildfires caused an estimated $148.5 billion in damage. And since we cannot test tactics on real fires, simulation is the only practical way to compare them.", // src: EAB p.6, s.20, s.21, s.22
-            "The second problem is keeping a vehicle autonomous when GPS is jammed, blocked or absent, for example for a boat in contested waters. Estimating motion from wheel or inertial data alone drifts over time, so a second source is needed. Picture crossing a dark building with a flashlight: you count your steps and correct yourself when you recognize a landmark. A camera does the same for a vehicle.", // src: R-NV, R-TT (case); general reasoning
+            "The first problem is the one wildfire commanders face: deciding where to send limited resources while the fire keeps changing. Satellites update slowly, aircraft see a narrow area in risky conditions, and ground units are slow and exposed, so commanders act on a picture that lags the fire. It is like sending ambulances after a flood from a map that shows where the water was an hour ago. The stakes are large, since the 2018 US wildfires caused an estimated $148.5 billion in damage, and tactics cannot be tested on real fires, so simulation is the practical way to compare them.", // src: EAB p.6, s.20, s.21, s.22
+            "The second problem is a vehicle that must keep working when GPS is jammed, blocked or absent, for example a boat in contested waters. Estimating motion from wheel or inertial data alone drifts over time, so a second source is needed. Picture crossing a dark building with a flashlight: you count your steps and correct yourself when you recognize a landmark. A camera does the same for a vehicle.", // src: R-NV, R-TT (case); general reasoning
           ],
         },
       ],
@@ -84,7 +84,7 @@ export const grandChallenges: Project = {
             "Wildfire: build a simulation in which drones can observe the fire, so we can measure what a better picture is worth against sending more assets.", // src: EAB p.22
             "We used COLOSSUS, an agent-based toolkit, as the best compromise between realism, agent flexibility, ease of implementation and dynamic simulation, with a fire model that spreads cell to cell under wind and terrain.", // src: EAB p.33, s.34, s.35
             "A full experiment crossing every team composition with varied wind, so that each factor's effect can be measured.", // src: EAB p.42-44
-            "Navigation: estimate the boat's motion from camera images (visual odometry) and combine it with laser range data (LiDAR), so each sensor covers the weakness of the other.", // src: R-TT; general reasoning
+            "Navigation: estimate the boat's motion from camera images (visual odometry) and combine it with laser range data (LiDAR). The design intent is that each sensor covers the weakness of the other.", // src: R-TT; general reasoning (design intent)
           ],
         },
       ],
@@ -102,6 +102,7 @@ export const grandChallenges: Project = {
           type: "list",
           items: [
             "Wildfire: I co-led the team, added drone observation to COLOSSUS, wrote the logic that assigns resources under uncertainty, and was one of the two presenters to ASDL's External Advisory Board.", // src: R-NV, R-TT
+            "At the 34th review of the Board in May 2026, I presented slides 39 to 57 to senior industry leaders: the demonstration, the experiment design, the case study, the results and the future work. I also explained the reasoning behind the team's engineering decisions.", // src: EAB p.1, p.39-57; owner-3
             "Navigation: I led the ORB-SLAM module and integrated the LiDAR and camera perception and the sensor fusion.", // src: R-NV, R-TT
           ],
         },
@@ -113,7 +114,7 @@ export const grandChallenges: Project = {
         {
           type: "text",
           paragraphs: [
-            "For the wildfire, the sponsor SAAB asked us to build and simulate a framework for detecting fires and deploying firefighting assets. The reference case is the Perdiguera fire in Spain in July 2019 (three days, 868.56 hectares). The experiment crosses 2 observation tactics with 81 team configurations (3 sizes for each of 4 asset types: helicopters, amphibious aircraft, fire squads, bulldozers), giving 162 alternatives, each under 16 wind configurations (4 speeds × 4 directions): **162 × 16 = 2,592 runs**. Each run records burned area, operating and acquisition cost, mission time and CO₂ emissions. A dashboard ranks teams so a planner can weigh burned area against cost.", // src: EAB p.3, s.40-44, s.47, s.56
+            "For the wildfire, the sponsor SAAB asked us to build and simulate a framework for detecting fires and deploying firefighting assets. The reference case is the Perdiguera fire in Spain in July 2019 (three days, 868.56 hectares). The experiment crosses 2 observation tactics with 81 team configurations (3 sizes for each of 4 asset types: helicopters, amphibious aircraft, fire squads, bulldozers), giving 162 alternatives, each under 16 wind configurations (4 speeds × 4 directions): **162 × 16 = 2,592 runs**. Each run records burned area, cost, mission time and CO₂ emissions, and a dashboard ranks teams so a planner can weigh burned area against cost.", // src: EAB p.3, s.40-44, s.47, s.56
           ],
         },
         {
@@ -142,7 +143,7 @@ export const grandChallenges: Project = {
         {
           type: "list",
           items: [
-            "Drone observation **improves suppression overall**. Six drones gave a mean burned area between about 11% and 26% lower than none, depending on response time (about 11% for the small response time, 26% for the medium one and 18% for the big one). These are preliminary results on one reference fire. Larger fires raise the need, and operating cost drops consistently.", // src: EAB p.41, s.49, s.50, s.51; AE-final s.5 (26%)
+            "Drone observation **improves suppression overall**. Six drones gave a mean burned area between about 11% and 26% lower than none, depending on response time (about 11% for the small response time, 26% for the medium one and 18% for the big one). These are preliminary results on one reference fire. Operating cost also drops.", // src: EAB p.41, s.49, s.50, s.51; AE-final s.5 (26%)
             "The asset mix has a **strong effect on burned area**, so choosing it well reduces damage.", // src: EAB p.54
             "The two observation tactics gave similar burned area across wind direction, speed and fire size.", // src: EAB p.52
             "The best team is not always the right one, because it can cost too much.", // src: EAB p.56
@@ -167,8 +168,9 @@ export const grandChallenges: Project = {
             "Navigation works in the Gazebo simulator.", // src: R-NV, R-TT
           ],
           next: [
-            "Battery limits, more tactics, night operations, other terrain, other assets and fires with several ignition points.", // src: EAB p.57
+            "Battery limits for the drones, more tactics, night operations, other terrain, other assets and fires with several ignition points.", // src: EAB p.57
             "Tests on real fires or in the field.",
+            "The AIAA SciTech paper on the wildfire work, in preparation.", // src: owner-3
             "Quantitative navigation results and tests outside simulation.", // src: R-NV, R-TT
           ],
         },
@@ -176,9 +178,8 @@ export const grandChallenges: Project = {
           type: "list",
           items: [
             "The wildfire results were presented as preliminary, on one reference fire. Only two observation tactics were tested, with similar results, so which is best stays open.", // src: EAB p.41, s.49, s.52
-            "The model's drones have no battery limit yet.", // src: EAB p.57
-            "Apart from the drone comparison, the findings come from charts, so I give them in words.", // src: AE-final s.5
-            "Some suppression agents stopped making progress for reasons we could not see in the code, which became my AE 8900 project.", // src: AE-final s.5, s.6
+                        "Some suppression agents stopped making progress for reasons we could not see in the code, which became my AE 8900 project.", // src: AE-final s.5, s.6
+            "I am preparing an AIAA SciTech paper based on the wildfire work. It is in preparation and has not been published or accepted.", // src: owner-3
             "The navigation work was validated in simulation only.", // src: R-NV, R-TT
           ],
         },
@@ -196,6 +197,6 @@ export const grandChallenges: Project = {
   seo: {
     title: "ASDL Grand Challenges: wildfire response and navigation without GPS | Anishan Sebanathan",
     description:
-      "Deciding with late, partial information, with wildfire as the application: a 2,592-run simulation of drone observation. And a camera-based position estimate for a boat without GPS, in simulation.", // src: R-NV, R-TT; EAB p.43-44
+      "Wildfire commanders decide with a late, partial picture: a 2,592-run simulation of drone observation. Plus a camera-based position estimate for a boat without GPS.", // src: R-NV, R-TT; EAB p.43-44
   },
 };
